@@ -9,8 +9,8 @@ The safeguards are enforced by the tool, not left to the agent:
 
 - the test data are split into a **diag** part (the agent reads samples), a **guard** part (aggregate
   metrics only) and a sealed **holdout** part;
-- an edit is kept (`commit`) only if the guard metric (MCC, F1, accuracy or macro F1) does not fall on diag
-  and on guard;
+- an edit is kept (`commit`) only if the guard rule holds on diag and on guard: by default the guard metric
+  (MCC, F1, accuracy, macro F1 or your own metric) must not fall; your task file can give its own rule;
 - the holdout part is read once, by `finalize`, and the session is then locked;
 - every tool call, edit, commit and rollback is written to a journal.
 
@@ -72,7 +72,7 @@ def load_data():                        # the test data only
                                         # {'input_ids': ..., 'attention_mask': ...}
         'y': d['y'],                    # int labels (N,)
         # optional:
-        # 'part': ...                   # 0 diag, 1 guard, 2 holdout; else a random split is made
+        # 'part': ...                   # 0 diag, 1 guard, 2 holdout; else a split stratified by class is made
         # 'counts': {'embed.weight': c} # training count of each row of an embedding table
         # 'class_names': [...]
     }
@@ -82,7 +82,13 @@ def forward(model, batch):              # default: model(**batch) for a dict, el
     return model(batch)                 # logits (B, classes); outputs with .logits also work
 def describe(i):                        # text that show_sample and list_errors give for row i
     return '...'
+def extra_metrics(y, logits):           # your own metrics, reported everywhere; usable as --guard-metric
+    return {'recall_rare': ...}
+def guard(part, before, after):         # your own commit rule (see Guard rule)
+    return True                         # or (False, 'reason')
 ```
+
+`inputs` can also be a list of strings (or other objects): then write a `forward` that tokenizes them.
 
 Hugging Face models work without a `forward` function: give the tokenized inputs as a dict.
 `counts` is optional, but the row instruments and the `shrink` and `count_max` options need it: count how often
@@ -91,15 +97,43 @@ each token occurs in the training data, for example with `np.bincount(train_ids.
 Then:
 
 ```
-scalpel init --run runs/my --task my_task.py --guard-metric f1     # options: --split 0.3 0.2, --seed, --device
+scalpel init --run runs/my --task my_task.py --guard-metric f1
 ```
+
+Options of `init`: `--guard-metric` (default `mcc`), `--split DIAG GUARD` (default `0.3 0.2`; the rest is the
+holdout), `--seed` (default 0), `--device` (default `cuda` if available), `--batch-size` (default 64) and
+`--max-commits` (default: no limit). `init` checks the task file, the model and the data before it writes anything.
+
+## Guard rule
+
+By default, `commit` is refused if the guard metric falls on diag or on guard. For two classes `f1` is the F1
+of class 1; for more classes `f1` and `macro_f1` are the same. A name from `extra_metrics()` can also be the
+guard metric.
+
+For any other rule, define `guard(part, before, after)` in the task file. Scalpel calls it for `'diag'` and for
+`'guard'`; `before` and `after` hold all metrics (built-in and extra) of the committed and of the edited weights.
+Return `True` to allow the commit, or `False` / `(False, 'reason')` to refuse it. Examples:
+
+```python
+def guard(part, before, after):          # F1 must not fall, and accuracy may fall by at most 0.5 points
+    if after['f1'] < before['f1']:
+        return False, 'F1 falls'
+    return after['acc'] >= before['acc'] - 0.5
+
+def guard(part, before, after):          # stricter on guard than on diag
+    margin = 0.0 if part == 'guard' else 0.002
+    return after['mcc'] >= before['mcc'] - margin
+```
+
+`overview` and `FINAL.json` record which rule was used.
 
 ## Run an LLM agent
 
 `scalpel call` is the interface for any agent that can run shell commands: give the agent this README and
 tell it to use only `scalpel call`. With `--actor NAME`, the journal records the agent name.
 
-The built-in loop uses the Claude API. Set `ANTHROPIC_API_KEY` first.
+The built-in loop uses the Claude API. Set `ANTHROPIC_API_KEY` first. The model is `--llm`, else the
+environment variable `SCALPEL_LLM`, else `claude-opus-5-5`.
 
 ```
 scalpel agent --run runs/my --llm claude-opus-5-5 --max-turns 60
@@ -110,11 +144,12 @@ what to look for. `run_agent(..., system_prompt=...)` in Python uses your own pr
 
 ## Tools
 
-`scalpel tools` prints a description of each tool. The arguments are in `scalpel/tools.py`.
+`scalpel tools` prints each tool with its arguments (`*` = required) and a description. A call with an unknown
+or missing argument returns an error that lists the allowed arguments.
 
 | Kind | Tool | What it does |
 |---|---|---|
-| Read | `overview` | Parameter names and shapes, modules, classes, split sizes, metrics. |
+| Read | `overview` | Parameter names and shapes (filter with `name_filter`), modules, classes, split sizes per class, guard rule, metrics. |
 | | `metrics`, `per_class` | Metrics of diag or guard; recall and confusion row of each class. |
 | | `list_errors`, `show_sample` | Misclassified diag samples; one diag sample with logits and description. |
 | | `weight_read`, `weight_stats` | One parameter (statistics and a slice); short statistics of all parameters. |
@@ -138,6 +173,7 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 | `FINAL.json` | Holdout result: metrics before and after, McNemar test, paired bootstrap intervals and p-values, weight changes. |
 | `final_predictions.npz` | Holdout ids, labels, and logits of the original and the edited weights. |
 | `edited_model.pt` | State dict of the edited model, with the same keys as the original. |
+| `cache/` | Logits of diag and guard for each edit list. Scalpel makes them again if you delete the folder. |
 | `transcript.jsonl` | Messages of the built-in agent loop. |
 
 ## Python use
@@ -151,7 +187,7 @@ print(dispatch(s, 'overview'))
 ## Tests
 
 ```
-python tests/test_session.py        # session rules, all edits and instruments (about 30 s on a CPU)
+python tests/test_session.py        # session rules, edits, instruments, errors, guard rule (about 30 s on a CPU)
 python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
 ```
 
