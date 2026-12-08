@@ -176,6 +176,18 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 | `cache/` | Logits of diag and guard for each edit list. Scalpel makes them again if you delete the folder. |
 | `transcript.jsonl` | Messages of the built-in agent loop. |
 
+## Large models
+
+- Scalpel keeps one copy of the model in memory. An edit changes it in place; for undo it keeps a copy, on the
+  CPU, of the one parameter that the edit changed. Memory: the model, plus one copy of each edited parameter.
+- `evaluate` runs the model on diag and guard. The logits of the original, committed and working weights are
+  cached in `cache/`; old files are removed.
+- `finalize` computes the bootstrap from cell counts; 10,000 resamples of 100,000 samples take less than one second.
+- `scalpel call` starts a new process each time, so it loads the model and replays the committed edits on every
+  call. For a large model use the agent loop or the Python API, which keep the model loaded.
+- `load_model()` must give the same weights every time. Scalpel stores a fingerprint of the weights at `init`
+  and refuses to open the session if they change.
+
 ## Python use
 
 ```python
@@ -187,7 +199,7 @@ print(dispatch(s, 'overview'))
 ## Tests
 
 ```
-python tests/test_session.py        # session rules, edits, instruments, errors, guard rule (about 30 s on a CPU)
+python tests/test_session.py        # session rules, edits, undo, errors, guard rule (about 30 s; add --device cuda for a GPU)
 python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
 ```
 
