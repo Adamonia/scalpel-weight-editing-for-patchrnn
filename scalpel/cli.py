@@ -1,38 +1,36 @@
-"""Command line interface.
+"""Command line.
 
-  python -m scalpel.cli init  --run RUN --archive ARCHIVE --bundle BUNDLE --model N
-  python -m scalpel.cli call  --run RUN TOOL ['{"json": "arguments"}']
-  python -m scalpel.cli tools
-  python -m scalpel.cli agent --run RUN [--llm MODEL_ID] [--max-turns N]
-
-'call' lets a person or an external agent operate the same tools as the API loop.
+  scalpel init  --run RUN --task TASK.py [--guard-metric mcc|f1|acc|macro_f1] [--split 0.3 0.2] [--seed 0]
+  scalpel tools
+  scalpel call  --run RUN TOOL ['{"json": "arguments"}']
+  scalpel agent --run RUN [--llm MODEL_ID] [--max-turns N]
 """
 import argparse
 import json
 import sys
-import warnings
-
-warnings.filterwarnings('ignore')
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="scalpel", description="Direct weight editing of trained classifiers by an LLM agent.")
+    ap = argparse.ArgumentParser(prog='scalpel', description='Weight-Space Programming of trained classifiers: '
+                                 'an LLM agent or a person edits the weights directly, with a guard and a sealed holdout.')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('init')
-    p.add_argument('--run', required=True)
-    p.add_argument('--archive', required=True)
-    p.add_argument('--bundle', required=True)
-    p.add_argument('--model', type=int, required=True)
+    p = sub.add_parser('init', help='Create a session for one model and one dataset.')
+    p.add_argument('--run', required=True, help='New folder for the session.')
+    p.add_argument('--task', required=True, help='Task file (see scalpel/task.py and examples/).')
+    p.add_argument('--guard-metric', default='mcc', choices=['mcc', 'f1', 'acc', 'macro_f1'])
+    p.add_argument('--split', type=float, nargs=2, default=[0.3, 0.2], metavar=('DIAG', 'GUARD'),
+                   help='Shares of diag and guard; the rest is the holdout. Ignored if the task gives "part".')
+    p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--device', default=None)
+    p.add_argument('--batch-size', type=int, default=64)
     p.add_argument('--max-commits', type=int, default=None)
-    p.add_argument('--max-evaluations', type=int, default=None)
-    p.add_argument('--guard-metric', choices=['mcc', 'f1'], default=None)
-    p = sub.add_parser('call')
+    sub.add_parser('tools', help='List the tools.')
+    p = sub.add_parser('call', help='Call one tool.')
     p.add_argument('--run', required=True)
-    p.add_argument('--actor', default='operator')
+    p.add_argument('--actor', default='operator', help='Name written to the journal (for example the agent name).')
     p.add_argument('tool')
-    p.add_argument('args', nargs='?', default='{}')
-    sub.add_parser('tools')
-    p = sub.add_parser('agent')
+    p.add_argument('args', nargs='?', default='{}', help='JSON arguments.')
+    p = sub.add_parser('agent', help='Run the Claude API agent loop (needs ANTHROPIC_API_KEY).')
     p.add_argument('--run', required=True)
     p.add_argument('--llm', default=None)
     p.add_argument('--max-turns', type=int, default=60)
@@ -41,41 +39,33 @@ def main(argv=None):
     if a.cmd == 'tools':
         from .tools import TOOLS
         for t in TOOLS:
-            print('%-20s %s' % (t['name'], t['description']))
+            print('%-18s %s' % (t['name'], t['description']))
         return 0
-
-    import torch
-    torch.set_num_threads(max(1, torch.get_num_threads()))
-    from .engine import Session
-
-    if a.cmd == 'init':
-        limits = {}
-        if a.max_commits:
-            limits['max_commits'] = a.max_commits
-        if a.max_evaluations:
-            limits['max_evaluations'] = a.max_evaluations
-        if a.guard_metric:
-            limits['guard_metric'] = a.guard_metric
-        s = Session.create(a.run, a.archive, a.bundle, a.model, limits=limits)
-        s.save()
-        from .instruments import metrics
-        print(json.dumps({'run': a.run, 'model': s.label, 'diag': metrics(s, 'diag')['baseline'],
-                          'guard': metrics(s, 'guard')['baseline']}))
-        return 0
-    if a.cmd == 'call':
-        from .tools import dispatch
-        s = Session(a.run)
-        try:
-            args = json.loads(a.args)
-        except json.JSONDecodeError as exc:
-            print(json.dumps({'error': 'The arguments are not valid JSON: %s' % exc}))
-            return 2
-        print(json.dumps(dispatch(s, a.tool, args, actor=a.actor), ensure_ascii=False))
-        return 0
-    if a.cmd == 'agent':
-        from .agent import run_agent
-        run_agent(a.run, llm=a.llm, max_turns=a.max_turns)
-        return 0
+    from .session import Session, ScalpelError
+    from .task import TaskError
+    try:
+        if a.cmd == 'init':
+            s = Session.create(a.run, a.task, guard_metric=a.guard_metric, split=tuple(a.split), seed=a.seed,
+                               device=a.device, batch_size=a.batch_size, max_commits=a.max_commits)
+            print(json.dumps({'run': a.run, 'n': s.n, 'classes': s.k, 'diag': s.metrics_of('original', 'diag'),
+                              'guard': s.metrics_of('original', 'guard')}))
+            return 0
+        if a.cmd == 'call':
+            from .tools import dispatch
+            try:
+                args = json.loads(a.args)
+            except json.JSONDecodeError as exc:
+                print(json.dumps({'error': 'The arguments are not valid JSON: %s' % exc}))
+                return 2
+            print(json.dumps(dispatch(Session(a.run), a.tool, args, actor=a.actor), ensure_ascii=False, default=str))
+            return 0
+        if a.cmd == 'agent':
+            from .agent import run_agent
+            run_agent(a.run, llm=a.llm, max_turns=a.max_turns)
+            return 0
+    except (ScalpelError, TaskError) as exc:
+        print(json.dumps({'error': str(exc)}))
+        return 2
     return 1
 
 

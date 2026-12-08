@@ -1,34 +1,21 @@
 # Scalpel
 
-Scalpel is a tool for Weight-Space Programming (WSP) of trained text classifiers. An LLM agent, or a person,
-reads diagnostics of a trained network and writes new values directly into its weights. No gradient training
-is used. The safeguards are enforced by the tool, not by the agent:
+Scalpel is a tool for Weight-Space Programming (WSP) of trained classifiers. An LLM agent, or a person,
+reads diagnostics of a trained PyTorch model and writes new values directly into its weights. No gradient
+training is used. Scalpel works with any PyTorch classifier and any dataset: a short task file connects
+them to the tool.
 
-- the data are split into a **diag** part (the agent reads samples), a **guard** part (aggregate metrics only)
-  and a sealed **holdout** part;
-- an edit is kept (`commit`) only if the guard metric (MCC or F1) does not fall on diag and on guard;
+The safeguards are enforced by the tool, not left to the agent:
+
+- the test data are split into a **diag** part (the agent reads samples), a **guard** part (aggregate
+  metrics only) and a sealed **holdout** part;
+- an edit is kept (`commit`) only if the guard metric (MCC, F1, accuracy or macro F1) does not fall on diag
+  and on guard;
 - the holdout part is read once, by `finalize`, and the session is then locked;
 - every tool call, edit, commit and rollback is written to a journal.
 
-This branch (`tool`) holds the tool only. The study that used it, with all scripts and results, is in the
-branch [`experiments`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/experiments).
-
-## What it works with
-
-Scalpel loads the security-patch classifiers of the PatchRNN model archive (PatchDB data). Each model reads a
-commit (code before the change, code after the change, commit message) and gives two logits: security patch or not.
-
-| No. | Model | Input representation |
-|---|---|---|
-| 0 | LSTM (PatchRNN baseline) | word-level tables |
-| 2 | CNN | word-level tables |
-| 3, 4, 5, 8 | Transformer encoder, 1, 2, 8, 16 heads | word-level tables |
-| 12, 13 | Transformer encoder, 2 layers, 8 or 1 heads | word-level tables |
-| 6, 7 | Transformer encoder, 8 heads | BERT WordPiece, RoBERTa BPE |
-| 14 | Hybrid of models 0, 2 and 5 | word-level tables |
-| 15 | CodeBERT, fine-tuned | pre-trained RoBERTa encoder |
-
-Other models can be added (section Add a model).
+This branch (`tool`) holds the tool. The study that used it on security-patch classifiers, with all scripts
+and results, is in the branch [`experiments`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/experiments).
 
 ## Install
 
@@ -37,124 +24,142 @@ Python 3.9 or newer.
 ```
 git clone -b tool https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn scalpel
 cd scalpel
-pip install .                 # core: torch, numpy
-pip install ".[all]"          # optional: agent loop, sub-word models, stems
+pip install .               # torch and numpy
+pip install ".[agent]"      # also the anthropic package, for the built-in agent loop
 ```
 
-The optional groups are `agent` (the `anthropic` package, for `scalpel agent`), `subword` (`transformers`,
-`safetensors`, for models 6, 7 and 15) and `stem` (`nltk`). After the install, the command `scalpel` is
-available. `python -m scalpel` does the same.
+After the install, the command `scalpel` is available. `python -m scalpel` does the same.
 
-## Prepare the data (one time)
+## Quick start (example, about one minute on a CPU)
 
-1. Get the model archive. It holds one folder for each model (`Model0/`, `Model2/`, ...).
-2. Make the data bundle from the public PatchRNN data:
+The folder `examples/tiny_text` has a small text classifier with a known defect: 800 rows of its embedding
+table were never trained and keep their random start values.
 
 ```
-git clone https://github.com/shuwang127/PatchRNN
-mkdir temp
-unzip PatchRNN/temp/data.zip -d temp
-unzip PatchRNN/temp/props.zip -d temp
-unzip PatchRNN/temp/msgs.zip -d temp
-python -m scalpel.prepare temp bundle
+python examples/tiny_text/train.py                 # makes model.pt and data.npz (about 15 s)
+scalpel init --run runs/tiny --task examples/tiny_text/task.py
+scalpel call --run runs/tiny overview
+scalpel call --run runs/tiny row_stats '{"name": "embed.weight"}'
+scalpel call --run runs/tiny edit_rows '{"name": "embed.weight", "mode": "zero", "select": {"count_max": 0}}'
+scalpel call --run runs/tiny evaluate
+scalpel call --run runs/tiny commit '{"rationale": "rows that training never changed are random"}'
+scalpel call --run runs/tiny finalize
 ```
 
-The bundle holds the test arrays, the vocabularies (35,576 code tokens, 80,831 message tokens), the token
-counts of the training set and the raw text of the test samples.
+On the holdout, the accuracy changes from about 87 % to about 95 %. On Windows `cmd`, write the JSON
+arguments with double quotes outside and escaped quotes inside, for example `"{\"name\": \"embed.weight\"}"`.
 
-Models 6, 7 and 15 read sub-word tokens and need their own bundle. The tokenizer files are in `tokenizers/`:
+## Use your own model and data: the task file
+
+A task file is a Python file with two functions. It can import modules from its own folder, and relative
+paths in it are relative to its folder.
+
+```python
+# my_task.py
+import numpy as np
+import torch
+from my_model import MyClassifier
+
+def load_model():                       # a trained torch.nn.Module
+    m = MyClassifier()
+    m.load_state_dict(torch.load('model.pt', map_location='cpu'))
+    return m
+
+def load_data():                        # the test data only
+    d = np.load('test.npz')
+    return {
+        'inputs': d['x'],               # array (N, ...), or a dict of arrays, for example
+                                        # {'input_ids': ..., 'attention_mask': ...}
+        'y': d['y'],                    # int labels (N,)
+        # optional:
+        # 'part': ...                   # 0 diag, 1 guard, 2 holdout; else a random split is made
+        # 'counts': {'embed.weight': c} # training count of each row of an embedding table
+        # 'class_names': [...]
+    }
+
+# optional
+def forward(model, batch):              # default: model(**batch) for a dict, else model(batch)
+    return model(batch)                 # logits (B, classes); outputs with .logits also work
+def describe(i):                        # text that show_sample and list_errors give for row i
+    return '...'
+```
+
+Hugging Face models work without a `forward` function: give the tokenized inputs as a dict.
+`counts` is optional, but the row instruments and the `shrink` and `count_max` options need it: count how often
+each token occurs in the training data, for example with `np.bincount(train_ids.ravel(), minlength=vocab_size)`.
+
+Then:
 
 ```
-python -m scalpel.retokenize bundle bundle_bert bert tokenizers/bert/vocab.txt
-python -m scalpel.retokenize bundle bundle_roberta roberta tokenizers/roberta/vocab.json tokenizers/roberta/merges.txt
-python -m scalpel.textbundle temp bundle bundle_codebert tokenizers/roberta/vocab.json tokenizers/roberta/merges.txt
+scalpel init --run runs/my --task my_task.py --guard-metric f1     # options: --split 0.3 0.2, --seed, --device
 ```
-
-## Run a session by hand
-
-A session is one folder for one model. `init` loads the model and computes the outputs of the original
-weights. The first `init` of a model also writes a cache file into the bundle
-(a few minutes on a CPU; about one hour for model 15).
-
-```
-scalpel init --run runs/M3 --archive model-archive --bundle bundle --model 3            # guard metric: MCC
-scalpel init --run runs/M3_f1 --archive model-archive --bundle bundle --model 3 --guard-metric f1
-scalpel tools                                     # list of all tools
-scalpel call --run runs/M3 overview
-scalpel call --run runs/M3 error_census
-scalpel call --run runs/M3 weight_read '{"name": "classifier.4.bias"}'
-```
-
-An edit is pending until it is committed or rolled back:
-
-```
-scalpel call --run runs/M3 edit_tensor '{"name": "classifier.4.weight", "op": "scale", "value": 0.9, "index": [null, null]}'
-scalpel call --run runs/M3 evaluate               # effect on diag and guard
-scalpel call --run runs/M3 commit '{"rationale": "why the edit is correct", "error_type": "short name"}'
-scalpel call --run runs/M3 rollback               # or: remove the pending edits
-scalpel call --run runs/M3 finalize               # one time: holdout result, edited checkpoint, lock
-```
-
-The edit above only shows the syntax. It is not a recommended edit. Arguments are JSON.
-Windows `cmd` needs double quotes outside and escaped quotes inside, for example
-`"{\"name\": \"classifier.4.bias\"}"`.
 
 ## Run an LLM agent
 
-`scalpel call` is the interface for any external agent: give the agent a shell and tell it to use only this
-command. Use the option `--actor NAME` to record the agent name in the journal.
+`scalpel call` is the interface for any agent that can run shell commands: give the agent this README and
+tell it to use only `scalpel call`. With `--actor NAME`, the journal records the agent name.
 
 The built-in loop uses the Claude API. Set `ANTHROPIC_API_KEY` first.
 
 ```
-scalpel agent --run runs/M3 --llm claude-opus-5-5 --max-turns 60
+scalpel agent --run runs/my --llm claude-opus-5-5 --max-turns 60
 ```
 
-The loop and `scalpel call` use the same tool dispatcher (`scalpel/tools.py`). The system prompt of the loop
-is in `scalpel/agent.py`. It gives examples of hypotheses; remove them if the agent must work without hints.
+The system prompt (`scalpel/agent.py`) gives the data protocol and the procedure, but no hypothesis about
+what to look for. `run_agent(..., system_prompt=...)` in Python uses your own prompt.
 
 ## Tools
 
-| Kind | Tools |
-|---|---|
-| Read only | `overview`, `metrics`, `error_census`, `slice_metrics`, `list_errors`, `show_sample`, `branch_attribution`, `token_attribution`, `vocab_search`, `untrained_summary`, `token_effect`, `effect_by_frequency`, `solo_probe`, `row_neighbors`, `unit_report`, `bias_scan`, `weight_read` |
-| Edit | `edit_embedding_rows`, `edit_tensor`, `edit_feature_gain`, `edit_branch_gain`, `edit_recenter`, `edit_rank1` |
-| Control | `evaluate`, `commit`, `rollback`, `finalize` |
+`scalpel tools` prints a description of each tool. The arguments are in `scalpel/tools.py`.
 
-`scalpel tools` prints a description of each tool. The arguments of each tool are in `scalpel/tools.py`.
+| Kind | Tool | What it does |
+|---|---|---|
+| Read | `overview` | Parameter names and shapes, modules, classes, split sizes, metrics. |
+| | `metrics`, `per_class` | Metrics of diag or guard; recall and confusion row of each class. |
+| | `list_errors`, `show_sample` | Misclassified diag samples; one diag sample with logits and description. |
+| | `weight_read`, `weight_stats` | One parameter (statistics and a slice); short statistics of all parameters. |
+| | `row_stats` | Row norms of a 2-D parameter, grouped by training count. |
+| | `activation_stats` | Output statistics of one module on diag samples, with dead units. |
+| | `logit_shift_scan` | Diag metrics if a constant were added to one class logit. |
+| Edit | `edit_tensor` | Set, add or scale a slice of any parameter. |
+| | `edit_rows` | Zero, scale, replace by the mean, or shrink by c/(c+k) rows of a 2-D parameter. |
+| | `edit_lowrank` | Replace a 2-D parameter by its best rank-r copy (SVD). |
+| Control | `evaluate`, `commit`, `rollback`, `finalize` | Test pending edits; keep them (guard rule); remove them; holdout test. |
+
+Every edit is stored as JSON and replayed on the original weights, so a session can always be reloaded.
 
 ## Files of a session folder
 
 | File | Content |
 |---|---|
-| `config.json` | Model, paths and limits of the session. |
-| `journal.jsonl` | Each tool call, edit, commit and rollback, with arguments and results. |
-| `state.json` | Committed and pending edits. |
-| `FINAL.json` | Holdout result: metrics, McNemar test, bootstrap intervals, AUC, weight changes. |
-| `edited_model_*.pth` | Edited checkpoint, with the same keys as the original file (model 15: `edited_model.safetensors`). |
-| `final_predictions.npz` | Labels, parts, predictions and logits of the original and the edited weights. |
+| `config.json` | Task file, split, guard metric and limits. |
+| `state.json` | Committed and pending edits, counters, lock. |
+| `journal.jsonl` | Each tool call with its arguments and result. |
+| `FINAL.json` | Holdout result: metrics before and after, McNemar test, paired bootstrap intervals and p-values, weight changes. |
+| `final_predictions.npz` | Holdout ids, labels, and logits of the original and the edited weights. |
+| `edited_model.pt` | State dict of the edited model, with the same keys as the original. |
+| `transcript.jsonl` | Messages of the built-in agent loop. |
+
+## Python use
+
+```python
+from scalpel import Session, dispatch
+s = Session.create('runs/my', 'my_task.py', guard_metric='f1')
+print(dispatch(s, 'overview'))
+```
 
 ## Tests
 
-The tests need the model archive and the bundle. They use temporary session folders.
-
 ```
-python tests/test_engine.py model-archive bundle 0
-python tests/test_agent_loop.py model-archive bundle
+python tests/test_session.py        # session rules, all edits and instruments (about 30 s on a CPU)
+python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
 ```
-
-`test_agent_loop.py` uses a scripted client. It needs no network and no API key.
-
-## Add a model
-
-Add a class to `scalpel/models.py` with `STAGES`, `stage_of`, `run_stage`, `HEAD_LINEARS`, `OUT_BIAS` and
-`DESCRIPTION`, and add it to `REGISTRY` with the path of its checkpoint in the archive.
 
 ## Citation
 
-A. Mastalerz, T. Skowron, A. Czerwiński. Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent
-Study on Security-Patch Classifiers. In preparation.
+If you use Scalpel, please cite the article in `CITATION.cff`.
 
 ## License
 
-Free for noncommercial use (research, teaching, personal use) under the PolyForm Noncommercial License 1.0.0; keep the copyright notice in `LICENSE`. Commercial use needs a paid license from the author. See `LICENSE`. To cite this work, see `CITATION.cff`.
+Free for noncommercial use (research, teaching, personal use) under the PolyForm Noncommercial License 1.0.0;
+keep the copyright notice in `LICENSE`. Commercial use needs a paid license from the author. See `LICENSE`.

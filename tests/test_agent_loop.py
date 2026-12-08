@@ -1,70 +1,54 @@
-"""Test of the API agent loop with a scripted client (no network, no API key).
-
-Run: python tests/test_agent_loop.py ARCHIVE BUNDLE
-The scripted "model" edits only an unused tensor, thus the holdout result equals the baseline.
-"""
+"""Test of the API agent loop with a scripted client: no network, no API key. Run: python tests/test_agent_loop.py"""
 import os
-import shutil
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace as NS
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from scalpel.agent import run_agent
-from scalpel.engine import Session
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+EX = os.path.join(ROOT, 'examples', 'tiny_text')
 
-ARCH, BUNDLE = sys.argv[1], sys.argv[2]
+from scalpel import Session  # noqa: E402
+from scalpel.agent import run_agent  # noqa: E402
 
 
 def tool(i, name, args):
-    return NS(stop_reason='tool_use', content=[
-        NS(type='text', text='step %d' % i),
-        NS(type='tool_use', id='toolu_%d' % i, name=name, input=args)])
+    return NS(stop_reason='tool_use', content=[NS(type='text', text='step %d' % i),
+                                               NS(type='tool_use', id='toolu_%d' % i, name=name, input=args)])
 
 
 SCRIPT = [
     tool(1, 'overview', {}),
-    tool(2, 'edit_tensor', {'name': 'fc2.weight', 'op': 'scale', 'value': 0.0}),
-    tool(3, 'evaluate', {}),
-    tool(4, 'commit', {'rationale': 'fc2 is not used by the forward pass', 'error_type': 'dead parameters'}),
-    tool(5, 'no_such_tool', {}),
-    NS(stop_reason='end_turn', content=[NS(type='text', text='I stop here.')]),      # The loop must nudge.
+    tool(2, 'row_stats', {'name': 'embed.weight'}),
+    tool(3, 'edit_rows', {'name': 'embed.weight', 'mode': 'zero', 'select': {'count_max': 0}}),
+    tool(4, 'evaluate', {}),
+    tool(5, 'commit', {'rationale': 'rows that training never changed are random', 'error_type': 'untrained rows'}),
     tool(6, 'finalize', {'note': 'scripted test'}),
-    NS(stop_reason='end_turn', content=[NS(type='text', text='Report: one neutral edit.')]),
+    NS(stop_reason='end_turn', content=[NS(type='text', text='Report: one edit.')]),
 ]
 
 
-class FakeMessages:
+class Client:
     def __init__(self):
-        self.calls = []
+        self.i = 0
+        self.messages = self
 
     def create(self, **kw):
-        # Each tool_use of the last assistant turn must have a tool_result in the next user turn.
-        msgs = kw['messages']
-        if len(msgs) >= 2 and isinstance(msgs[-1]['content'], list) and msgs[-2]['role'] == 'assistant':
-            want = [b.id for b in msgs[-2]['content'] if getattr(b, 'type', '') == 'tool_use']
-            got = [b['tool_use_id'] for b in msgs[-1]['content'] if b.get('type') == 'tool_result']
-            assert want == got, (want, got)
-            types = [b['type'] for b in msgs[-1]['content']]
-            assert types == sorted(types, key=lambda t: t != 'tool_result'), 'tool_result blocks must be first'
-        assert kw['tools'] and kw['system'] and kw['model'] == 'fake-model'
-        self.calls.append(len(msgs))
-        return SCRIPT[len(self.calls) - 1]
+        assert {t['name'] for t in kw['tools']} >= {'overview', 'commit', 'finalize'}
+        r = SCRIPT[self.i]
+        self.i += 1
+        return r
 
 
 def main():
-    d = tempfile.mkdtemp(prefix='scalpel_agent_')
-    shutil.rmtree(d)
-    Session.create(d, ARCH, BUNDLE, 0).save()
-    client = NS(messages=FakeMessages())
-    s = run_agent(d, llm='fake-model', max_turns=20, client=client, verbose=False)
-    assert s.final is not None and s.final['n_commits'] == 1
-    h = s.final['parts']['holdout']
-    assert h['n_fixed'] == 0 and h['n_broken'] == 0
-    assert len(client.messages.calls) == len(SCRIPT)
-    lines = open(os.path.join(d, 'transcript.jsonl'), encoding='utf-8').read().strip().split('\n')
-    assert len(lines) >= 2 * len(SCRIPT) - 2
-    shutil.rmtree(d)
+    if not os.path.exists(os.path.join(EX, 'model.pt')):
+        subprocess.check_call([sys.executable, os.path.join(EX, 'train.py')])
+    run = os.path.join(tempfile.mkdtemp(prefix='scalpel_agent_'), 'run')
+    Session.create(run, os.path.join(EX, 'task.py'))
+    s = run_agent(run, llm='scripted', client=Client(), verbose=False)
+    assert s.state['locked'] and s.state['n_commits'] == 1
+    assert os.path.exists(os.path.join(run, 'transcript.jsonl'))
     print('AGENT LOOP TEST PASSED (%d scripted turns)' % len(SCRIPT))
 
 

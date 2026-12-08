@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scalpel-wsp"
-version = "1.0.0"
-description = "Weight-Space Programming for trained text classifiers: an LLM agent edits the weights directly, with a guard rule and a sealed holdout enforced in code."
+version = "2.0.0"
+description = "Weight-Space Programming of trained PyTorch classifiers: an LLM agent or a person edits the weights directly, with a guard rule and a sealed holdout enforced in code."
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "PolyForm-Noncommercial-1.0.0"}
@@ -15,10 +15,7 @@ authors = [
 dependencies = ["torch>=2.1", "numpy"]
 
 [project.optional-dependencies]
-agent = ["anthropic"]                         # autonomous loop: scalpel agent
-subword = ["transformers", "safetensors"]     # Model6, Model7, Model15 (BERT, RoBERTa, CodeBERT)
-stem = ["nltk"]                               # Porter stems in the "compose" recipe of edit_embedding_rows
-all = ["anthropic", "transformers", "safetensors", "nltk"]
+agent = ["anthropic"]                         # built-in agent loop: scalpel agent
 
 [project.scripts]
 scalpel = "scalpel.cli:main"

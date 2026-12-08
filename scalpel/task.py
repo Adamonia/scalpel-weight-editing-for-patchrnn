@@ -1,0 +1,135 @@
+"""The task file: the only place where a model and a dataset are connected to Scalpel.
+
+A task file is a Python file with two required functions and some optional ones:
+
+    def load_model():
+        '''Return a trained torch.nn.Module (weights loaded).'''
+
+    def load_data():
+        '''Return a dict:
+             'inputs': array or tensor of shape (N, ...), or a dict of such arrays (all with N rows)
+             'y':      int labels, shape (N,)
+           optional:
+             'part':   ints 0 (diag), 1 (guard), 2 (holdout), shape (N,); else a random split is made
+             'counts': {parameter name: array of training counts, one value for each row}
+             'class_names': list of str
+        '''
+
+    # optional
+    def forward(model, batch):      # default: model(**batch) for a dict, else model(batch)
+        return logits               # shape (B, n_classes)
+    def describe(i):                # text shown by show_sample for row i
+        return '...'
+
+Only the test data are given to Scalpel. 'counts' is how often each row of an embedding
+table occurred in the training data; the edits and instruments for rows use it.
+"""
+import importlib.util
+import os
+import sys
+
+import numpy as np
+import torch
+
+
+class TaskError(Exception):
+    pass
+
+
+def load_task(path):
+    path = os.path.abspath(path)
+    if not os.path.exists(path):
+        raise TaskError('Task file not found: %s' % path)
+    spec = importlib.util.spec_from_file_location('scalpel_task_%d' % abs(hash(path)), path)
+    mod = importlib.util.module_from_spec(spec)
+    folder = os.path.dirname(path)
+    if folder not in sys.path:
+        sys.path.insert(0, folder)        # the task file can import modules next to it
+    cwd = os.getcwd()
+    os.chdir(folder)                      # relative paths in the task file are relative to it
+    try:
+        spec.loader.exec_module(mod)
+    finally:
+        os.chdir(cwd)
+    for fn in ('load_model', 'load_data'):
+        if not hasattr(mod, fn):
+            raise TaskError('The task file must define %s().' % fn)
+    return Task(mod, path)
+
+
+def _rows(x, idx):
+    if isinstance(x, dict):
+        return {k: _rows(v, idx) for k, v in x.items()}
+    if isinstance(x, torch.Tensor):
+        return x[torch.as_tensor(idx)]
+    return torch.as_tensor(np.asarray(x)[idx])
+
+
+def _n_rows(x):
+    if isinstance(x, dict):
+        ns = {len(v) for v in x.values()}
+        if len(ns) != 1:
+            raise TaskError('All input arrays must have the same number of rows.')
+        return ns.pop()
+    return len(x)
+
+
+class Task:
+    def __init__(self, mod, path):
+        self.mod, self.path = mod, path
+        self._data = None
+
+    def _in_dir(self, fn, *a):
+        cwd = os.getcwd()
+        os.chdir(os.path.dirname(self.path))
+        try:
+            return fn(*a)
+        finally:
+            os.chdir(cwd)
+
+    def model(self):
+        m = self._in_dir(self.mod.load_model)
+        if not isinstance(m, torch.nn.Module):
+            raise TaskError('load_model() must return a torch.nn.Module.')
+        return m.eval()
+
+    @property
+    def data(self):
+        if self._data is None:
+            d = self._in_dir(self.mod.load_data)
+            if 'inputs' not in d or 'y' not in d:
+                raise TaskError("load_data() must return a dict with 'inputs' and 'y'.")
+            d['y'] = np.asarray(d['y']).astype(np.int64)
+            if _n_rows(d['inputs']) != len(d['y']):
+                raise TaskError("'inputs' and 'y' have a different number of rows.")
+            d.setdefault('counts', {})
+            d['counts'] = {k: np.asarray(v) for k, v in d['counts'].items()}
+            self._data = d
+        return self._data
+
+    @property
+    def n(self):
+        return len(self.data['y'])
+
+    def batch(self, idx):
+        return _rows(self.data['inputs'], idx)
+
+    def forward(self, model, batch):
+        if hasattr(self.mod, 'forward'):
+            out = self.mod.forward(model, batch)
+        elif isinstance(batch, dict):
+            out = model(**batch)
+        else:
+            out = model(batch)
+        if hasattr(out, 'logits'):
+            out = out.logits
+        if isinstance(out, (tuple, list)):
+            out = out[0]
+        if out.dim() != 2:
+            raise TaskError('The model must give logits of shape (batch, classes); got %s.' % (tuple(out.shape),))
+        return out
+
+    def describe(self, i):
+        if hasattr(self.mod, 'describe'):
+            return str(self._in_dir(self.mod.describe, int(i)))
+        return None

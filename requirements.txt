@@ -1,7 +1,4 @@
 torch>=2.1
 numpy
 # Optional
-anthropic       # autonomous loop (scalpel agent)
-transformers    # Model6, Model7, Model15
-safetensors     # Model15
-nltk            # Porter stems in the 'compose' recipe of edit_embedding_rows
+anthropic       # built-in agent loop (scalpel agent)

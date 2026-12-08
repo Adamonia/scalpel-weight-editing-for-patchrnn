@@ -1,11 +1,7 @@
 __pycache__/
 *.pyc
 runs/
-bundle*/
-model-archive/
-temp/
-*.pth
-*.npz
-work/
 build/
 *.egg-info/
+examples/tiny_text/model.pt
+examples/tiny_text/data.npz
