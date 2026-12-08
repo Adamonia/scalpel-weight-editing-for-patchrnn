@@ -254,3 +254,7 @@ Add a class to `scalpel/models.py` with `STAGES`, `stage_of`, `run_stage`, `HEAD
 `scalpel.textbundle` (Model15) build their bundles from the files in `tokenizers/`. Model15 needs the checkpoint
 at `<archive>/Model15/content/results/checkpoint-4760/model.safetensors`. One pass over the test set takes about
 one hour on two CPU cores.
+
+## License
+
+Free for noncommercial use (research, teaching, personal use) under the PolyForm Noncommercial License 1.0.0; keep the copyright notice in `LICENSE`. Commercial use needs a paid license from the authors. See `LICENSE`. To cite this work, see `CITATION.cff`.
