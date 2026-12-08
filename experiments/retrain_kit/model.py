@@ -81,7 +81,3 @@ def build_arch(name, v_twin, v_msg, dropout=0.2):
     nhead, n_layers = ARCHS[name]
     return TwinTransformer(v_twin, v_msg, nhead, n_layers, dropout)
 
-
-def arch_table():
-    """List of dicts {arch, heads, layers} in ARCHS order."""
-    return [{'arch': a, 'heads': h, 'layers': n} for a, (h, n) in ARCHS.items()]

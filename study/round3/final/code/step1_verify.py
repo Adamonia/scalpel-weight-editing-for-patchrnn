@@ -1,6 +1,6 @@
 """Step 1: re-run the diag+guard numbers of the frozen recipe and compare with decisions.json.
 Only rows with part < 2 are forwarded. Holdout is not touched here."""
-import hashlib, time
+import time
 from fwd import *
 
 FIN = os.path.dirname(HERE)   # final/

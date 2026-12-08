@@ -9,7 +9,7 @@ import sys, json, datetime
 import numpy as np
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from scalpel.report import compare, paired_bootstrap, roc_auc, mcnemar_exact, N_BOOT
+from scalpel.report import compare, roc_auc, mcnemar_exact, N_BOOT
 from scalpel.engine import confusion_metrics
 
 OUTD = os.path.join(_HERE, '..', 'out') + '/'
