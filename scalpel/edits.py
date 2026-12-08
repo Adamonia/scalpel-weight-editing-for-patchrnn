@@ -68,6 +68,19 @@ def select_rows(edit, n_rows, counts):
     return np.arange(n_rows)
 
 
+def region(model, edit, counts_of):
+    """Index of the part of the parameter that the edit can change: undo needs a copy of this part only."""
+    p = param(model, edit.get('name'))
+    op = edit.get('op')
+    if op == 'tensor':
+        idx = parse_index(edit.get('index'), p.shape)
+        return tuple(i.to(p.device) if isinstance(i, torch.Tensor) else i for i in idx)
+    if op == 'rows' and p.dim() == 2 and (edit.get('select') or {}):
+        ids = select_rows(edit, p.shape[0], counts_of(edit['name']))
+        return (torch.as_tensor(ids, device=p.device),)
+    return (slice(None),)
+
+
 def _need_value(edit):
     if 'value' not in edit or edit['value'] is None:
         raise EditError('mode %r needs a value.' % edit.get('mode'))
