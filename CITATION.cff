@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Scalpel: Weight-Space Programming of trained text classifiers"
+authors:
+  - family-names: Mastalerz
+    given-names: Adam
+    orcid: "https://orcid.org/0009-0004-3199-069X"
+  - family-names: Skowron
+    given-names: Tomasz
+  - family-names: Czerwiński
+    given-names: Arkadiusz
+repository-code: "https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn"
+license: LicenseRef-PolyForm-Noncommercial-1.0.0

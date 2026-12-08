@@ -8,6 +8,7 @@ version = "1.0.0"
 description = "Weight-Space Programming for trained text classifiers: an LLM agent edits the weights directly, with a guard rule and a sealed holdout enforced in code."
 readme = "README.md"
 requires-python = ">=3.9"
+license = {text = "PolyForm-Noncommercial-1.0.0"}
 authors = [
   {name = "Adam Mastalerz"},
   {name = "Tomasz Skowron"},

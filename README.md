@@ -154,3 +154,7 @@ Add a class to `scalpel/models.py` with `STAGES`, `stage_of`, `run_stage`, `HEAD
 
 A. Mastalerz, T. Skowron, A. Czerwiński. Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent
 Study on Security-Patch Classifiers. In preparation.
+
+## License
+
+Free for noncommercial use (research, teaching, personal use) under the PolyForm Noncommercial License 1.0.0; keep the copyright notice in `LICENSE`. Commercial use needs a paid license from the authors. See `LICENSE`. To cite this work, see `CITATION.cff`.
