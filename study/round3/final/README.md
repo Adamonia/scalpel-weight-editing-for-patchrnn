@@ -9,8 +9,7 @@ Files:
 - `code/step2b_stats.py`: metrics, paired bootstrap, McNemar test, Holm correction. Writes `out/round3_holdout.json`.
 - `code/step3_report.py`: builds `out/REPORT.md`.
 - `code/fwd.py`, `code/r3lib.py`: helpers.
-- `code/tmp/scalpel_project/`: an old copy of the tool (`scalpel/`, `tests/`). It is not used. The scripts import `scalpel` from the repository root.
-- `code/tmp/S_M*/config.json`: temporary session configs. They are scratch files.
+- `code/tmp/S_M*/`: temporary session folders, made when the scripts run. They are not in the repository.
 
 How to run: `step1_verify.py`, `step2a_forward.py`, `step2b_stats.py`, `step3_report.py` in order. Paths come from `SCALPEL_*` variables (see the root `README.md`).
 
