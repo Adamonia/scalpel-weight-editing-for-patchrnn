@@ -10,8 +10,10 @@ select (rows): {"ids": [...]}, {"count_max": k}, {"count_min": k}, or {} (all ro
 import numpy as np
 import torch
 
+from .errors import ScalpelError
 
-class EditError(Exception):
+
+class EditError(ScalpelError):
     pass
 
 
@@ -66,14 +68,29 @@ def select_rows(edit, n_rows, counts):
     return np.arange(n_rows)
 
 
-@torch.no_grad()
+def _need_value(edit):
+    if 'value' not in edit or edit['value'] is None:
+        raise EditError('mode %r needs a value.' % edit.get('mode'))
+    return float(edit['value'])
+
+
 def apply(model, edit, counts_of):
+    """Apply one edit in place. Errors from bad arguments (index, shape) become EditError."""
+    try:
+        return _apply(model, edit, counts_of)
+    except (IndexError, RuntimeError, ValueError, KeyError) as exc:
+        raise EditError('The edit cannot be applied: %s: %s' % (type(exc).__name__, exc))
+
+
+@torch.no_grad()
+def _apply(model, edit, counts_of):
     op = edit.get('op')
     p = param(model, edit.get('name'))
     before = p.detach().clone()
     if op == 'tensor':
         idx = parse_index(edit.get('index'), p.shape)
-        v = torch.as_tensor(edit['value'], dtype=p.dtype)
+        idx = tuple(i.to(p.device) if isinstance(i, torch.Tensor) else i for i in idx)
+        v = torch.as_tensor(_need_value(edit), dtype=p.dtype, device=p.device)
         mode = edit.get('mode', 'set')
         if mode == 'set':
             p[idx] = v
@@ -87,17 +104,17 @@ def apply(model, edit, counts_of):
         if p.dim() != 2:
             raise EditError('rows edits need a 2-D parameter (for example an embedding table).')
         counts = counts_of(edit['name'])
-        ids = torch.as_tensor(select_rows(edit, p.shape[0], counts))
+        ids = torch.as_tensor(select_rows(edit, p.shape[0], counts), device=p.device)
         mode = edit.get('mode', 'zero')
         if mode == 'zero':
             p[ids] = 0
         elif mode == 'scale':
-            p[ids] *= float(edit['value'])
+            p[ids] *= _need_value(edit)
         elif mode == 'mean':
-            keep = torch.ones(p.shape[0], dtype=torch.bool)
+            keep = torch.ones(p.shape[0], dtype=torch.bool, device=p.device)
             keep[ids] = False
             if counts is not None:
-                keep &= torch.as_tensor(counts > 0)
+                keep &= torch.as_tensor(counts > 0, device=p.device)
             if keep.sum() == 0:
                 raise EditError('No rows left to take the mean from.')
             p[ids] = before[keep].mean(0)
@@ -105,7 +122,7 @@ def apply(model, edit, counts_of):
             if counts is None:
                 raise EditError('shrink needs training counts for %r.' % edit['name'])
             k = float(edit.get('value', 3))
-            c = torch.as_tensor(counts, dtype=p.dtype)[ids]
+            c = torch.as_tensor(counts, dtype=p.dtype, device=p.device)[ids]
             p[ids] *= (c / (c + k)).unsqueeze(1)
         else:
             raise EditError('mode must be zero, scale, mean or shrink.')

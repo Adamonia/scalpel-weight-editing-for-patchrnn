@@ -13,6 +13,8 @@ EX = os.path.join(ROOT, 'examples', 'tiny_text')
 TASK = os.path.join(EX, 'task.py')
 
 from scalpel import Session, ScalpelError, dispatch  # noqa: E402
+from scalpel.session import HOLDOUT  # noqa: E402
+from scalpel.tools import api_tools  # noqa: E402
 
 
 def ok(n, msg):
@@ -27,7 +29,11 @@ def main():
 
     # 1. Parts are disjoint and cover all rows; the holdout cannot be read.
     d, g = s.rows('diag'), s.rows('guard')
-    assert len(set(d) & set(g)) == 0 and len(d) + len(g) + (s.part == 2).sum() == s.n
+    assert len(set(d) & set(g)) == 0 and len(d) + len(g) + (s.part == HOLDOUT).sum() == s.n
+    sizes = s.part_sizes()
+    for part in ('diag', 'guard', 'holdout'):            # stratified: same class shares in every part
+        share = sizes[part]['per_class'][1] / sizes[part]['n']
+        assert abs(share - s.y.mean()) < 0.01, (part, share)
     try:
         s.rows('holdout')
         raise AssertionError('holdout rows were readable')
@@ -78,14 +84,102 @@ def main():
     ok(5, 'all edits and instruments run and give JSON')
 
     # 6. finalize reads the holdout once and locks the session.
+    # 6. Bad calls return an error, are journaled, and do not stop the session.
+    n_before = sum(1 for _ in open(os.path.join(run, 'journal.jsonl')))
+    for name, args in [('weight_read', {'name': 'no_such_parameter'}),
+                       ('edit_rows', {'name': 'embed.weight', 'mode': 'scale'}),
+                       ('edit_tensor', {'name': 'head.bias', 'value': 1.0, 'index': [99]}),
+                       ('edit_tensor', {'name': 'head.bias', 'value': 1.0, 'index': [0, 0]}),
+                       ('weight_read', {'nme': 'head.bias'}),
+                       ('no_such_tool', {})]:
+        r = dispatch(s, name, args)
+        assert 'error' in r, (name, r)
+    assert sum(1 for _ in open(os.path.join(run, 'journal.jsonl'))) == n_before + 6
+    assert s.state['pending'] == [] and 'error' not in dispatch(s, 'evaluate')
+    ok(6, 'bad calls give an error, are journaled, and the session goes on')
+
     f = dispatch(s, 'finalize')
     assert f['holdout']['after']['acc'] > f['holdout']['before']['acc']
     assert 'error' in dispatch(s, 'edit_tensor', {'name': 'head.bias', 'value': 0.0})
     assert 'error' in dispatch(s, 'finalize')
     for fn in ('FINAL.json', 'final_predictions.npz', 'edited_model.pt', 'journal.jsonl'):
         assert os.path.exists(os.path.join(run, fn)), fn
-    ok(6, 'finalize writes the result files and locks the session')
+    ok(7, 'finalize writes the result files and locks the session')
+    custom_guard_and_init()
     print('ALL TESTS PASSED')
+
+
+CUSTOM = '''
+import os, sys
+EX = %r
+sys.path.insert(0, EX)
+import task as base
+
+
+def _in_ex(fn):
+    cwd = os.getcwd()
+    os.chdir(EX)
+    try:
+        return fn()
+    finally:
+        os.chdir(cwd)
+
+
+def load_model():
+    return _in_ex(base.load_model)
+
+
+def load_data():
+    return _in_ex(base.load_data)
+
+def extra_metrics(y, logits):
+    pred = logits.argmax(1)
+    return {'recall_class_0': 100.0 * float((pred[y == 0] == 0).mean())}
+
+def guard(part, before, after):
+    if after['recall_class_0'] < before['recall_class_0'] - 1:
+        return False, 'recall of class 0 falls'
+    return True
+'''
+
+
+def custom_guard_and_init():
+    tmp = tempfile.mkdtemp(prefix='scalpel_custom_')
+    # 8. A failed init leaves no session folder behind, and a second init works.
+    run = os.path.join(tmp, 'run')
+    r = subprocess.run([sys.executable, '-m', 'scalpel', 'init', '--run', run, '--task', os.path.join(tmp, 'missing.py')],
+                       capture_output=True, text=True, cwd=ROOT)
+    assert r.returncode == 2 and json.loads(r.stdout)['error'] and not os.path.exists(run), r.stdout + r.stderr
+    try:
+        Session.create(run, TASK, guard_metric='no_such_metric')
+        raise AssertionError('unknown guard metric was accepted')
+    except ScalpelError:
+        pass
+    assert not os.path.exists(run)
+    ok(8, 'a failed init writes nothing')
+
+    # 9. The task guard() replaces the default rule; extra metrics are reported and usable as guard metric.
+    with open(os.path.join(tmp, 'task_custom.py'), 'w') as fp:
+        fp.write(CUSTOM % EX)
+    s = Session.create(run, os.path.join(tmp, 'task_custom.py'), guard_metric='recall_class_0')
+    assert s.cfg['guard_rule'] == 'task guard()' and 'recall_class_0' in s.metrics_of('original', 'diag')
+    dispatch(s, 'edit_tensor', {'name': 'head.bias', 'value': 3.0, 'mode': 'add', 'index': [1]})
+    r = dispatch(s, 'commit', {'rationale': 'push to class 1'})
+    assert 'recall of class 0 falls' in r.get('error', ''), r
+    dispatch(s, 'rollback')
+    f = dispatch(s, 'finalize')
+    assert 'recall_class_0' in f['holdout']['after'] and f['guard_rule'] == 'task guard()'
+    ok(9, 'custom guard and extra metrics work')
+
+    # 10. The tool schemas are valid JSON Schema (strict validators of other agent APIs need this).
+    try:
+        import jsonschema
+    except ImportError:
+        print('skip 10: jsonschema is not installed')
+        return
+    for t in api_tools():
+        jsonschema.Draft202012Validator.check_schema(t['input_schema'])
+    ok(10, 'all tool schemas are valid JSON Schema')
 
 
 if __name__ == '__main__':

@@ -3,26 +3,27 @@ import numpy as np
 import torch
 
 from . import edits as E
+from .errors import ScalpelError
 from .metrics import margin, metrics
-from .session import ScalpelError
 
 
 def _r(x, d=4):
     return round(float(x), d)
 
 
-def overview(s):
+def overview(s, name_filter=None, max_parameters=300):
     params = []
     for name, p in s.original.named_parameters():
+        if name_filter and name_filter not in name:
+            continue
         params.append({'name': name, 'shape': list(p.shape), 'numel': int(p.numel()),
                        'has_training_counts': name in s.task.data['counts']})
     mods = [{'name': n, 'type': type(m).__name__} for n, m in s.original.named_modules() if n and not list(m.children())]
     return {'model': type(s.original).__name__, 'n_parameters': int(sum(p.numel() for p in s.original.parameters())),
-            'parameters': params, 'leaf_modules': mods[:200], 'classes': s.k,
+            'parameters': params[:max_parameters], 'n_parameter_tensors_listed': len(params),
+            'leaf_modules': mods[:200], 'n_leaf_modules': len(mods), 'classes': s.k,
             'class_names': s.task.data.get('class_names'),
-            'parts': {'diag': int(len(s.rows('diag'))), 'guard': int(len(s.rows('guard'))),
-                      'holdout': int((s.part == 2).sum())},
-            'guard_metric': s.cfg['guard_metric'],
+            'parts': s.part_sizes(), 'guard_rule': s.cfg.get('guard_rule'), 'guard_metric': s.cfg['guard_metric'],
             'metrics': {p: {'original': s.metrics_of('original', p), 'committed': s.metrics_of('committed', p),
                             'working': s.metrics_of('working', p)} for p in ('diag', 'guard')},
             'committed_edits': len(s.state['committed']), 'pending_edits': len(s.state['pending'])}
@@ -83,11 +84,11 @@ def weight_read(s, name, index=None, max_values=50):
             'values': [_r(v) for v in flat[:max_values].tolist()], 'n_values_in_slice': int(flat.numel())}
 
 
-def weight_stats(s, min_numel=1):
+def weight_stats(s, min_numel=1, name_filter=None):
     """Short statistics of every parameter tensor: norm, spread, zeros, and for 2-D tensors the dead rows."""
     out = []
     for name, p in s.working().named_parameters():
-        if p.numel() < min_numel:
+        if p.numel() < min_numel or (name_filter and name_filter not in name):
             continue
         w = p.detach().float()
         d = {'name': name, 'shape': list(w.shape), 'l2': _r(w.norm()), 'mean': _r(w.mean()),
@@ -115,13 +116,10 @@ def row_stats(s, name, buckets=(0, 1, 2, 5, 10, 50)):
     edges = list(buckets) + [np.inf]
     groups = []
     for a, b in zip(edges[:-1], edges[1:]):
-        m = (c >= a) & (c < b) if a != b else c == a
-        if a == 0:
-            m = c == 0
+        m = (c >= a) & (c < b)
         if m.any():
             groups.append({'count_from': a, 'count_below': None if b == np.inf else b, 'n_rows': int(m.sum()),
                            'row_norm_mean': _r(rn[m].mean())})
-    # how much of the diag input uses rows of each kind is task-specific; report the counts only
     out.update({'groups': groups, 'rows_with_count_0': int((c == 0).sum()),
                 'changed_rows_vs_original': int(((w - w0).abs().sum(1) > 0).sum())})
     return out
@@ -136,6 +134,8 @@ def activation_stats(s, module, max_samples=512):
     acts = []
 
     def hook(_, __, out):
+        if isinstance(out, dict):
+            out = next(iter(out.values()))           # Hugging Face outputs: first field
         o = out[0] if isinstance(out, (tuple, list)) else out
         acts.append(o.detach().float().reshape(-1, o.shape[-1]).cpu())
     h = mods[module].register_forward_hook(hook)

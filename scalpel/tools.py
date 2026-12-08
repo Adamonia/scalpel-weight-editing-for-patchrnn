@@ -1,9 +1,18 @@
 """Tool registry. The command line and the agent loop use the same dispatcher."""
 from . import instruments as I
-from .session import ScalpelError
+from .errors import ScalpelError
 
 _PART = {'type': 'string', 'enum': ['diag', 'guard'], 'description': 'Data part. Default diag.'}
-_INDEX = {'type': 'array', 'description': 'One entry for each dimension: int, list of ints, {"range":[a,b]} or null (all).'}
+_INDEX = {'type': 'array', 'description': 'One entry for each dimension: int, list of ints, {"range":[a,b]} or null (all).',
+          'items': {'anyOf': [{'type': 'integer'}, {'type': 'null'},
+                              {'type': 'array', 'items': {'type': 'integer'}},
+                              {'type': 'object', 'properties': {'range': {'type': 'array', 'items': {'type': 'integer'},
+                                                                          'minItems': 2, 'maxItems': 2}},
+                               'required': ['range']}]}}
+_NUMBERS = {'type': 'array', 'items': {'type': 'number'}}
+_SELECT = {'type': 'object', 'description': 'Rows to change. Empty = all rows.',
+           'properties': {'ids': {'type': 'array', 'items': {'type': 'integer'}},
+                          'count_max': {'type': 'number'}, 'count_min': {'type': 'number'}}}
 
 
 def _spec(name, fn, desc, props=None, required=()):
@@ -34,7 +43,9 @@ def _edit_lowrank(s, name, rank=None, rho=None):
 
 
 TOOLS = [
-    _spec('overview', I.overview, 'Parameters (names, shapes, training counts), modules, classes, split sizes and metrics.'),
+    _spec('overview', I.overview, 'Parameters (names, shapes, training counts), modules, classes, split sizes and metrics.',
+          {'name_filter': {'type': 'string', 'description': 'List only parameters whose name contains this text.'},
+           'max_parameters': {'type': 'integer'}}),
     _spec('metrics', I.get_metrics, 'Metrics of one part: original, committed and working weights.', {'part': _PART}),
     _spec('per_class', I.per_class, 'Recall and confusion row of each class.', {'part': _PART}),
     _spec('list_errors', I.list_errors, 'Misclassified diag samples with margin and a preview.',
@@ -46,13 +57,13 @@ TOOLS = [
     _spec('weight_read', I.weight_read, 'Statistics of one parameter and the values of a slice.',
           {'name': {'type': 'string'}, 'index': _INDEX, 'max_values': {'type': 'integer'}}, ['name']),
     _spec('weight_stats', I.weight_stats, 'Short statistics of all parameters, with dead rows of 2-D tensors.',
-          {'min_numel': {'type': 'integer'}}),
+          {'min_numel': {'type': 'integer'}, 'name_filter': {'type': 'string'}}),
     _spec('row_stats', I.row_stats, 'Row norms of a 2-D parameter, grouped by training count if the task gives counts.',
-          {'name': {'type': 'string'}, 'buckets': {'type': 'array'}}, ['name']),
+          {'name': {'type': 'string'}, 'buckets': _NUMBERS}, ['name']),
     _spec('activation_stats', I.activation_stats, 'Output statistics of one module on diag samples; dead units.',
           {'module': {'type': 'string'}, 'max_samples': {'type': 'integer'}}, ['module']),
     _spec('logit_shift_scan', I.logit_shift_scan, 'Diag metrics if a constant were added to one class logit. No change.',
-          {'class_index': {'type': 'integer'}, 'shifts': {'type': 'array'}}),
+          {'class_index': {'type': 'integer'}, 'shifts': _NUMBERS}),
     _spec('edit_tensor', _edit_tensor, 'EDIT. Write into a slice of a parameter. mode: set, add or scale.',
           {'name': {'type': 'string'}, 'value': {'type': 'number'},
            'mode': {'type': 'string', 'enum': ['set', 'add', 'scale']}, 'index': _INDEX}, ['name', 'value']),
@@ -60,7 +71,7 @@ TOOLS = [
           'EDIT. Change rows of a 2-D parameter. mode: zero, scale (value), mean (mean of the other trained rows), '
           'shrink (row x c/(c+value), c = training count). select: {"ids":[...]}, {"count_max":k}, {"count_min":k} or {} (all).',
           {'name': {'type': 'string'}, 'mode': {'type': 'string', 'enum': ['zero', 'scale', 'mean', 'shrink']},
-           'select': {'type': 'object'}, 'value': {'type': 'number'}}, ['name']),
+           'select': _SELECT, 'value': {'type': 'number'}}, ['name']),
     _spec('edit_lowrank', _edit_lowrank, 'EDIT. Replace a 2-D parameter by its best rank-r copy (SVD). rank, or rho = share of the full rank.',
           {'name': {'type': 'string'}, 'rank': {'type': 'integer'}, 'rho': {'type': 'number'}}, ['name']),
     _spec('evaluate', lambda s: s.evaluate(), 'Effect of the pending edits on diag and guard.'),
@@ -81,14 +92,26 @@ def dispatch(s, name, args=None, actor='operator'):
     if t is None:
         res = {'error': 'Unknown tool %r. Known: %s' % (name, ', '.join(BY_NAME))}
     else:
-        try:
-            res = t['fn'](s, **args)
-        except ScalpelError as exc:
-            res = {'error': str(exc)}
-        except TypeError as exc:
-            res = {'error': 'Bad arguments for %s: %s' % (name, exc)}
+        unknown = set(args) - set(t['input_schema']['properties'])
+        missing = set(t['input_schema']['required']) - set(args)
+        if unknown or missing:
+            res = {'error': 'Bad arguments for %s. Unknown: %s. Missing: %s. Allowed: %s.'
+                   % (name, sorted(unknown), sorted(missing), sorted(t['input_schema']['properties']))}
+        else:
+            try:
+                res = t['fn'](s, **args)
+            except ScalpelError as exc:
+                res = {'error': str(exc)}
+            except Exception as exc:                     # any other failure: report it, journal it, go on
+                res = {'error': '%s: %s' % (type(exc).__name__, str(exc)[:500])}
     s.log('tool', {'actor': actor, 'tool': name, 'args': args, 'result': res})
     return res
+
+
+def usage(t):
+    """One line with the argument names; * marks required ones."""
+    props, req = t['input_schema']['properties'], set(t['input_schema']['required'])
+    return ', '.join(('%s*' % k) if k in req else k for k in props) or '-'
 
 
 def api_tools():

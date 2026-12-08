@@ -7,9 +7,7 @@ METRICS = ('acc', 'f1', 'mcc', 'macro_f1')
 
 
 def confusion(y, pred, k):
-    c = np.zeros((k, k), dtype=np.int64)
-    np.add.at(c, (y, pred), 1)
-    return c
+    return np.bincount(np.asarray(y) * k + np.asarray(pred), minlength=k * k).reshape(k, k)
 
 
 def metrics(y, pred, k=None):

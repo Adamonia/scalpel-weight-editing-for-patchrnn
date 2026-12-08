@@ -17,6 +17,11 @@ def load_data():
             'class_names': ['class 0', 'class 1']}
 
 
+_X = None
+
+
 def describe(i):
-    x = np.load('data.npz')['x'][i]
-    return 'tokens: ' + ' '.join(str(t) for t in x)
+    global _X
+    if _X is None:
+        _X = np.load('data.npz')['x']
+    return 'tokens: ' + ' '.join(str(t) for t in _X[i])

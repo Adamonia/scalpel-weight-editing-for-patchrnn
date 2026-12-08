@@ -10,7 +10,7 @@ A task file is a Python file with two required functions and some optional ones:
              'inputs': array or tensor of shape (N, ...), or a dict of such arrays (all with N rows)
              'y':      int labels, shape (N,)
            optional:
-             'part':   ints 0 (diag), 1 (guard), 2 (holdout), shape (N,); else a random split is made
+             'part':   ints 0 (diag), 1 (guard), 2 (holdout), shape (N,); else a split stratified by class is made
              'counts': {parameter name: array of training counts, one value for each row}
              'class_names': list of str
         '''
@@ -20,6 +20,10 @@ A task file is a Python file with two required functions and some optional ones:
         return logits               # shape (B, n_classes)
     def describe(i):                # text shown by show_sample for row i
         return '...'
+    def extra_metrics(y, logits):   # more metrics: {name: float}; usable as --guard-metric
+        return {'recall_class_3': ...}
+    def guard(part, before, after): # own commit rule; before/after are metric dicts of 'diag' or 'guard'
+        return True                 # or (False, 'reason')
 
 Only the test data are given to Scalpel. 'counts' is how often each row of an embedding
 table occurred in the training data; the edits and instruments for rows use it.
@@ -31,8 +35,10 @@ import sys
 import numpy as np
 import torch
 
+from .errors import ScalpelError
 
-class TaskError(Exception):
+
+class TaskError(ScalpelError):
     pass
 
 
@@ -45,16 +51,21 @@ def load_task(path):
     folder = os.path.dirname(path)
     if folder not in sys.path:
         sys.path.insert(0, folder)        # the task file can import modules next to it
-    cwd = os.getcwd()
-    os.chdir(folder)                      # relative paths in the task file are relative to it
-    try:
-        spec.loader.exec_module(mod)
-    finally:
-        os.chdir(cwd)
+    _in_dir(folder, spec.loader.exec_module, mod)
     for fn in ('load_model', 'load_data'):
         if not hasattr(mod, fn):
             raise TaskError('The task file must define %s().' % fn)
     return Task(mod, path)
+
+
+def _in_dir(folder, fn, *a):
+    """Run fn in the folder of the task file, so relative paths in the task file work."""
+    cwd = os.getcwd()
+    os.chdir(folder)
+    try:
+        return fn(*a)
+    finally:
+        os.chdir(cwd)
 
 
 def _rows(x, idx):
@@ -62,7 +73,10 @@ def _rows(x, idx):
         return {k: _rows(v, idx) for k, v in x.items()}
     if isinstance(x, torch.Tensor):
         return x[torch.as_tensor(idx)]
-    return torch.as_tensor(np.asarray(x)[idx])
+    a = np.asarray(x, dtype=object) if isinstance(x, list) else np.asarray(x)
+    if a.dtype.kind in 'biuf':
+        return torch.as_tensor(a[idx])
+    return [a[i] for i in idx]          # text or other objects: the task forward() handles them
 
 
 def _n_rows(x):
@@ -80,12 +94,7 @@ class Task:
         self._data = None
 
     def _in_dir(self, fn, *a):
-        cwd = os.getcwd()
-        os.chdir(os.path.dirname(self.path))
-        try:
-            return fn(*a)
-        finally:
-            os.chdir(cwd)
+        return _in_dir(os.path.dirname(self.path), fn, *a)
 
     def model(self):
         m = self._in_dir(self.mod.load_model)
@@ -107,10 +116,6 @@ class Task:
             self._data = d
         return self._data
 
-    @property
-    def n(self):
-        return len(self.data['y'])
-
     def batch(self, idx):
         return _rows(self.data['inputs'], idx)
 
@@ -128,6 +133,17 @@ class Task:
         if out.dim() != 2:
             raise TaskError('The model must give logits of shape (batch, classes); got %s.' % (tuple(out.shape),))
         return out
+
+    def extra_metrics(self, y, logits):
+        """Metrics from the optional task function extra_metrics(y, logits) -> {name: float}."""
+        if not hasattr(self.mod, 'extra_metrics'):
+            return {}
+        out = self._in_dir(self.mod.extra_metrics, y, logits)
+        return {str(k): float(v) for k, v in out.items()}
+
+    @property
+    def custom_guard(self):
+        return getattr(self.mod, 'guard', None)
 
     def describe(self, i):
         if hasattr(self.mod, 'describe'):

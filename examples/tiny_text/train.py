@@ -1,4 +1,4 @@
-"""Make a synthetic dataset and train the example model (about 10 seconds on a CPU).
+"""Make a synthetic dataset and train the example model (about 15 seconds on a CPU).
 
 Words 0-49 point to class 1, words 50-99 to class 0, the other words are noise. The training data use
 noise words 100-1199 only, the test data use noise words 100-1999. Thus about 800 rows of the embedding
