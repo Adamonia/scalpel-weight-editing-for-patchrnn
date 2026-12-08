@@ -16,7 +16,7 @@ warnings.filterwarnings('ignore')
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='scalpel')
+    ap = argparse.ArgumentParser(prog="scalpel", description="Direct weight editing of trained classifiers by an LLM agent.")
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('init')
     p.add_argument('--run', required=True)

@@ -7,3 +7,5 @@ temp/
 *.pth
 *.npz
 work/
+build/
+*.egg-info/
