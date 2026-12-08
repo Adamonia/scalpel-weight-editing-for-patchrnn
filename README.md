@@ -257,4 +257,4 @@ one hour on two CPU cores.
 
 ## License
 
-Free for noncommercial use (research, teaching, personal use) under the PolyForm Noncommercial License 1.0.0; keep the copyright notice in `LICENSE`. Commercial use needs a paid license from the authors. See `LICENSE`. To cite this work, see `CITATION.cff`.
+Free for noncommercial use (research, teaching, personal use) under the PolyForm Noncommercial License 1.0.0; keep the copyright notice in `LICENSE`. Commercial use needs a paid license from the author. See `LICENSE`. To cite this work, see `CITATION.cff`.
