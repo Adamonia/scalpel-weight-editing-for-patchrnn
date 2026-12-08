@@ -4,6 +4,8 @@ This branch (`experiments`) holds the code, the records and the results of the s
 "Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers"
 (A. Mastalerz, T. Skowron, A. Czerwiński; in preparation). The tool alone, to install and use on other
 work, is in the branch [`tool`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/tool).
+That version works with any PyTorch classifier and dataset; the `scalpel/` folder here is the version
+used in the study, made for the twelve archive models.
 
 > Run records (`runs/`), data bundles (`bundle*/`), the model archive and model checkpoints are not in this
 > repository because of their size. Paths in this file that point to them are for a local copy.
@@ -28,7 +30,7 @@ gain is positive in all models (mean +0.93 F1), and each doubling of the heads l
 
 ```
 .
-|-- scalpel/             The tool, in the version used for the study.
+|-- scalpel/             The tool in the version used for the study (made for the PatchRNN archive models).
 |-- tests/               Engine tests and a scripted test of the agent loop.
 |-- study/               Rounds 1, 2 and 3 of agentic weight editing (round 3 in study/round3/).
 |-- results/             Final tables of rounds 1 and 2 (summary_all.md, summary_all.json, verify_final.json).
@@ -249,7 +251,8 @@ Control: `evaluate`, `commit`, `rollback`, `finalize`.
 
 ## Add a model
 
-See the README of the branch [`tool`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/tool).
+Add a class to `scalpel/models.py` with `STAGES`, `stage_of`, `run_stage`, `HEAD_LINEARS`, `OUT_BIAS` and
+`DESCRIPTION`, and add it to `REGISTRY`.
 
 ## License
 
