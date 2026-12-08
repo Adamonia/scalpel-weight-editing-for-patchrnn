@@ -1,64 +1,78 @@
-# Scalpel: direct weight editing of security-patch classifiers by an LLM agent
+# Scalpel experiments: Weight-Space Programming of security-patch classifiers
 
-> Run records (`runs/`), data bundles (`bundle*/`), the model archive and model checkpoints are not in this repository because of their size. Paths in this file that point to them are for a local copy.
+This branch (`experiments`) holds the code, the records and the results of the study in the article
+"Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers"
+(A. Mastalerz, T. Skowron, A. Czerwiński; in preparation). The tool alone, to install and use on other
+work, is in the branch [`tool`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/tool).
 
-## Summary
+> Run records (`runs/`), data bundles (`bundle*/`), the model archive and model checkpoints are not in this
+> repository because of their size. Paths in this file that point to them are for a local copy.
 
-Scalpel lets an LLM agent find the parts of a trained network that do the task incorrectly and correct them
-with direct edits of the weights. There is no gradient training. The agent reads diagnostics, writes
-values into weight tensors, and each edit must pass a guard before it is kept.
+## What the study did
 
-The tool works on 12 trained security-patch classifiers from the PatchRNN archive (PatchDB data):
-Model0 (LSTM, PatchRNN), Model2 (Conv2D-E), Model3/4/5/8/12/13 (Transformer encoders), and the models M6, M7, M14, M15.
-The data are split in three parts: diag (2,282 patches), guard (1,522) and a sealed holdout (3,804).
+1. Twelve trained security-patch classifiers of the PatchRNN model archive (PatchDB data) were loaded. The test
+   set (7,608 patches) was split into diag (2,282), guard (1,522) and a sealed holdout (3,804).
+2. An LLM agent (`claude-fable-5-2`) edited the weights of each model through Scalpel, in three rounds.
+   An edit was kept only if the guard metric did not fall. The holdout was read once per session.
+3. Control tests checked if the gains are real: placebo rows, simpler fixes, bootstrap intervals, Holm correction.
+4. 50 new Transformers (10 architectures, 5 seeds) were trained to test the edit, its mechanism and the
+   comparison with retraining on an UNK token.
 
-Main finding. The embedding rows of message tokens that were never seen in training are random noise.
-Zeroing these rows raises F1, mostly for models with few attention heads (round 3: M3 +2.33 F1, M4 +1.50).
-The noise goes through the attention weights. Many heads average it away.
-The effect was confirmed on 50 newly trained models (10 architectures x 5 seeds). The gain is positive in all 50 models,
-the mean gain is +0.93 F1, and each doubling of the heads lowers the gain by 0.185 F1 (exact permutation p = 0.0004).
-
-## Three rounds
-
-- Round 1: guard rule MCC. The agent chose the edits. See the table below.
-- Round 2: guard rule F1. The agent chose the edits. See the table below.
-- Round 3: one fixed recipe for all models. Every message-embedding row is multiplied by c/(c+3), where c is the training count of the token. See `study/round3/`.
+Main finding. The embedding rows of message tokens that were never seen in training keep their random start
+values and add noise to the decision. Zeroing these rows, or scaling every row by c/(c+3) (c = training count),
+raises F1, mostly for models with few attention heads (round 3: M3 +2.33 F1, M4 +1.50). On the 50 new models the
+gain is positive in all models (mean +0.93 F1), and each doubling of the heads lowers the gain by 0.185 F1
+(exact permutation p = 0.0004). The noise goes through the attention weights; many heads appear to average it away.
 
 ## Layout
 
 ```
 .
-|-- scalpel/             The tool: engine, tool functions, edits, agent loop, model classes, report code.
+|-- scalpel/             The tool, in the version used for the study.
 |-- tests/               Engine tests and a scripted test of the agent loop.
-|-- study/               The three rounds of agentic direct weight editing: scripts of rounds 1, 2 and 3.
-|-- tokenizers/          Tokenizer files for Model6, Model7 and Model15.
+|-- study/               Rounds 1, 2 and 3 of agentic weight editing (round 3 in study/round3/).
 |-- results/             Final tables of rounds 1 and 2 (summary_all.md, summary_all.json, verify_final.json).
-|-- experiments/         All later studies. See experiments/README.md.
-|   |-- controls/        Placebo rows, threshold-only, least-squares head, 50 splits, Holm correction.
+|-- experiments/         All later studies, one folder each. See experiments/README.md.
+|   |-- controls/        Placebo rows, threshold only, least-squares head, 50 splits, Holm correction.
 |   |-- m6_m7_input/     Can M6 and M7 be repaired by a change of the input format?
 |   |-- fresh_noise/     Fresh random rows in place of the untrained rows.
 |   |-- stage_trace/     Where the noise grows inside the network.
-|   |-- retrain_kit/     Training and analysis of the 50 new models (10 architectures x 5 seeds).
+|   |-- retrain_kit/     Training and analysis of the 50 new models, and the UNK retraining.
+|   |-- laser/           Deeper edits: low-rank copies of weight matrices, pruning.
 |   |-- figures/         Scripts and images of the figures.
 |   `-- tools/           Helper scripts that rebuild and check the models and start earlier steps.
-|-- requirements.txt     Python packages.
-`-- .gitignore
+|-- tokenizers/          Tokenizer files for Model6, Model7 and Model15.
+`-- requirements.txt     Python packages.
 ```
 
-Local only (not in the repository): `runs/` (session records), `bundle/`, `bundle_bert/`, `bundle_roberta/`,
-`bundle_codebert/` (data bundles), `model-archive/` (original models).
+## Set up
 
-## How to start
+1. Install the packages: `pip install -r requirements.txt`. `study/verify_final.py` also needs scikit-learn,
+   `experiments/figures` needs matplotlib, models 6, 7 and 15 need `transformers` and `safetensors`.
+2. Get the model archive (one folder for each model, `Model0/`, `Model2/`, ...).
+3. Make the data bundle (section Prepare the data bundle).
+4. Set the paths. The scripts read these environment variables; each one has a default relative to the repository
+   root: `SCALPEL_ARCHIVE` (model archive, default `../model-archive`), `SCALPEL_BUNDLE` (data bundle, default
+   `bundle/`), `SCALPEL_RUNS` (session records, default `runs/`), `SCALPEL_WORK` (work and output files, default
+   `work/`), `SCALPEL_PUB_TEMP` (PatchDB source files, default `work/pub_temp`). The shell scripts also use
+   `PYTHON` (default `python3`).
+5. Check the tool: `python tests/test_engine.py ARCHIVE BUNDLE 0` and
+   `python tests/test_agent_loop.py ARCHIVE BUNDLE`.
 
-1. To read the results, open the round tables below (rounds 1, 2 and 3) and `experiments/README.md` (all later studies).
-2. To run the tool, install the packages (`pip install -r requirements.txt`), get the model archive and make the data bundle (next sections), then run a session.
-3. To check the tool, run the tests (section Tests).
-4. To train and test the 50 models, read `experiments/retrain_kit/README.md`.
+## How to reproduce the study (in order)
 
-Paths. The scripts read these environment variables. Each one has a default relative to the repository root:
-`SCALPEL_ARCHIVE` (model archive, default `../model-archive`), `SCALPEL_BUNDLE` (data bundle, default `bundle/`),
-`SCALPEL_RUNS` (session records, default `runs/`), `SCALPEL_WORK` (work and output files, default `work/`),
-`SCALPEL_PUB_TEMP` (PatchDB source files, default `work/pub_temp`). The shell scripts also use `PYTHON` (default `python3`).
+| Step | What | Where |
+|---|---|---|
+| 1 | Check that the archive models reproduce their predictions. | `experiments/tools/verify_models.py` |
+| 2 | Rounds 1 and 2: agent sessions (records), then the tables. | `study/` (`protocol.py`, `r2_protocol.py`, `aggregate2.py`) |
+| 3 | Round 3: choose the recipe on diag, then the frozen holdout run. | `study/round3/README.md` |
+| 4 | Control tests. | `experiments/controls/README.md` |
+| 5 | 50 new models, mechanism tests, round 3 on them, UNK retraining. | `experiments/retrain_kit/README.md` |
+| 6 | Other studies (M6 and M7 input, fresh noise, stage trace, deeper edits). | `experiments/*/README.md` |
+| 7 | Figures. | `experiments/figures/README.md` |
+
+Each folder has a README with the question, the commands and the result files. The results that the article
+reports are already in the `out/` folders and in `results/`, so the steps are needed only to check them.
 
 ## Data protocol
 
@@ -69,13 +83,6 @@ The original test set (7,608 samples, split seed 10) is divided one time with a 
 | diag | 2,282 | The agent reads samples, labels and model outputs. |
 | guard | 1,522 | Aggregate metrics only. A commit is refused if the MCC of diag or guard decreases. |
 | holdout | 3,804 | Sealed. `finalize` reads it one time and locks the session. |
-
-## Install
-
-```
-pip install -r requirements.txt                 # scikit-learn is needed only for study/verify_final.py
-# experiments/figures also needs matplotlib
-```
 
 ## Prepare the data bundle (one time)
 
@@ -240,17 +247,6 @@ Control: `evaluate`, `commit`, `rollback`, `finalize`.
 | `edited_model_*.pth` | Edited checkpoint. Same keys as the original file. |
 | `final_predictions.npz` | Labels, parts, predictions and logits of the original and edited weights. |
 
-## Tests
-
-```
-python tests/test_engine.py ARCHIVE BUNDLE 0
-python tests/test_agent_loop.py ARCHIVE BUNDLE
-```
-
 ## Add a model
 
-Add a class to `scalpel/models.py` with `STAGES`, `stage_of`, `run_stage`, `HEAD_LINEARS`, `OUT_BIAS`,
-`DESCRIPTION`, and add it to `REGISTRY`. The modules `scalpel.retokenize` (Model6, Model7) and
-`scalpel.textbundle` (Model15) build their bundles from the files in `tokenizers/`. Model15 needs the checkpoint
-at `<archive>/Model15/content/results/checkpoint-4760/model.safetensors`. One pass over the test set takes about
-one hour on two CPU cores.
+See the README of the branch [`tool`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/tool).
