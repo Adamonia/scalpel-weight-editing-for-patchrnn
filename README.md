@@ -11,7 +11,7 @@ is used. The safeguards are enforced by the tool, not by the agent:
 - every tool call, edit, commit and rollback is written to a journal.
 
 This branch (`tool`) holds the tool only. The study that used it, with all scripts and results, is in the
-branch [`experiments`](../../tree/experiments).
+branch [`experiments`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/experiments).
 
 ## What it works with
 
