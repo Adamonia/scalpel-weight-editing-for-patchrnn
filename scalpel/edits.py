@@ -77,7 +77,7 @@ def _need_value(edit):
 def apply(model, edit, counts_of):
     """Apply one edit in place. Errors from bad arguments (index, shape) become EditError."""
     try:
-        return _apply(model, edit, counts_of)
+        _apply(model, edit, counts_of)
     except (IndexError, RuntimeError, ValueError, KeyError) as exc:
         raise EditError('The edit cannot be applied: %s: %s' % (type(exc).__name__, exc))
 
@@ -86,7 +86,6 @@ def apply(model, edit, counts_of):
 def _apply(model, edit, counts_of):
     op = edit.get('op')
     p = param(model, edit.get('name'))
-    before = p.detach().clone()
     if op == 'tensor':
         idx = parse_index(edit.get('index'), p.shape)
         idx = tuple(i.to(p.device) if isinstance(i, torch.Tensor) else i for i in idx)
@@ -117,7 +116,7 @@ def _apply(model, edit, counts_of):
                 keep &= torch.as_tensor(counts > 0, device=p.device)
             if keep.sum() == 0:
                 raise EditError('No rows left to take the mean from.')
-            p[ids] = before[keep].mean(0)
+            p[ids] = p[keep].mean(0)
         elif mode == 'shrink':
             if counts is None:
                 raise EditError('shrink needs training counts for %r.' % edit['name'])
@@ -129,11 +128,9 @@ def _apply(model, edit, counts_of):
     elif op == 'lowrank':
         if p.dim() != 2:
             raise EditError('lowrank needs a 2-D parameter.')
-        u, s, vh = torch.linalg.svd(before.float(), full_matrices=False)
+        u, s, vh = torch.linalg.svd(p.detach().float(), full_matrices=False)
         r = int(edit['rank']) if 'rank' in edit else max(1, int(round(float(edit['rho']) * s.numel())))
         r = max(1, min(r, s.numel()))
         p.copy_(((u[:, :r] * s[:r]) @ vh[:r]).to(p.dtype))
     else:
         raise EditError('op must be tensor, rows or lowrank.')
-    d = (p - before).float()
-    return {'n_elements_changed': int((d != 0).sum()), 'l2_change': round(float(d.norm()), 6)}

@@ -8,7 +8,6 @@ Run folder:
   FINAL.json        holdout result (written by finalize; the session is then locked)
   final_predictions.npz, edited_model.pt
 """
-import copy
 import hashlib
 import json
 import os
@@ -47,6 +46,20 @@ def edits_key(edit_list):
     return hashlib.sha1(json.dumps(edit_list, sort_keys=True).encode()).hexdigest()[:16]
 
 
+@torch.no_grad()
+def fingerprint(model):
+    """Cheap hash of all weights (shape, sum and sum of squares of each tensor), to see if load_model() changed."""
+    h = hashlib.sha1()
+    for name, t in model.state_dict().items():
+        s1 = s2 = 0.0
+        for chunk in t.detach().reshape(-1).split(1 << 20):      # chunks: no full copy of a large tensor
+            c = chunk.double()
+            s1 += float(c.sum())
+            s2 += float((c * c).sum())
+        h.update(('%s|%s|%.10e|%.10e' % (name, tuple(t.shape), s1, s2)).encode())
+    return h.hexdigest()[:16]
+
+
 class Session:
     @staticmethod
     def create(run_dir, task_path, guard_metric=None, split=None, seed=None, device=None,
@@ -64,8 +77,9 @@ class Session:
         if sum(cfg['split']) >= 1 or min(cfg['split']) <= 0:
             raise ScalpelError('split gives the shares of diag and guard; both > 0 and their sum < 1.')
         s = Session(run_dir, cfg=cfg)                 # loads the task, model and data; nothing written yet
+        cfg['fingerprint'] = fingerprint(s.model)
         probe = s.rows('diag')[:256]
-        names = set(s.score(s.y[probe], s.logits(s.original, probe)))
+        names = set(s.score(s.y[probe], s.logits(s.model, probe)))
         if cfg['guard_metric'] not in names:
             raise ScalpelError('guard_metric must be one of %s.' % sorted(names))
         cfg['guard_rule'] = 'task guard()' if s.task.custom_guard else 'metric %s must not fall' % cfg['guard_metric']
@@ -101,13 +115,17 @@ class Session:
         if len(self.part) != self.n:
             raise ScalpelError("'part' and 'y' have a different number of rows.")
         self.device = torch.device(cfg['device'])
-        self.original = self.task.model().to(self.device)
-        self.original_state = {k: v.detach().cpu().clone() for k, v in self.original.state_dict().items()}
+        # One model in memory. Edits change it in place; each applied edit keeps a CPU copy of the
+        # parameter it changed, so it can be undone. No full copy of the model is made.
+        self.model = self.task.model().to(self.device).eval()
+        if 'fingerprint' in cfg and fingerprint(self.model) != cfg['fingerprint']:
+            raise ScalpelError('load_model() gives other weights than when the session was made. '
+                               'The task must load the same trained model every time.')
+        self._applied, self._undo, self._orig = [], [], {}
         self.state = {'committed': [], 'pending': [], 'n_commits': 0, 'n_evaluations': 0, 'locked': False}
         if os.path.exists(self._p('state.json')):
             with open(self._p('state.json')) as fp:
                 self.state = json.load(fp)
-        self._model, self._model_key = None, None
 
     # ---------- files
     def _p(self, name):
@@ -148,15 +166,49 @@ class Session:
         return {'original': [], 'committed': self.state['committed'],
                 'working': self.state['committed'] + self.state['pending']}[which]
 
+    def _push(self, edit):
+        """Apply one edit in place and keep what is needed to undo it."""
+        p = E.param(self.model, edit.get('name'))
+        before = p.detach().cpu().clone()
+        self._orig.setdefault(edit['name'], before)
+        try:
+            E.apply(self.model, edit, self.counts_of)
+        except Exception:
+            with torch.no_grad():
+                p.copy_(before.to(p.device))
+            raise
+        self._applied.append(edit)
+        self._undo.append((edit['name'], before))
+        n, ss = 0, 0.0                                           # size of the change, in chunks
+        for a, b in zip(p.detach().reshape(-1).split(1 << 20), before.reshape(-1).split(1 << 20)):
+            d = a.cpu().double() - b.double()
+            n += int((d != 0).sum())
+            ss += float((d * d).sum())
+        return {'n_elements_changed': n, 'l2_change': round(ss ** 0.5, 6)}
+
+    @torch.no_grad()
+    def _pop(self):
+        name, before = self._undo.pop()
+        self._applied.pop()
+        p = E.param(self.model, name)
+        p.copy_(before.to(p.device))
+
     def model_with(self, edit_list):
-        key = edits_key(edit_list)
-        if key != self._model_key:
-            self._model, self._model_key = None, None          # free the old copy first
-            m = copy.deepcopy(self.original)
-            for e in edit_list:
-                E.apply(m, e, self.counts_of)
-            self._model, self._model_key = m.eval(), key
-        return self._model
+        """Bring the one model to the state 'original weights + edit_list' with the fewest undo/apply steps."""
+        i = 0
+        while i < min(len(self._applied), len(edit_list)) and self._applied[i] == edit_list[i]:
+            i += 1
+        while len(self._applied) > i:
+            self._pop()
+        for e in edit_list[i:]:
+            self._push(e)
+        return self.model
+
+    def original_param(self, name):
+        """Original value of a parameter (on the CPU)."""
+        if name in self._orig:
+            return self._orig[name]
+        return E.param(self.model, name).detach().cpu()
 
     def working(self):
         return self.model_with(self.edits('working'))
@@ -174,14 +226,21 @@ class Session:
         return np.concatenate(out) if out else np.zeros((0, self.k))
 
     def cached_logits(self, which, part):
-        """Logits of 'original', 'committed' or 'working' weights on diag or guard, cached on disk."""
+        """Logits of 'original', 'committed' or 'working' weights on diag or guard, cached on disk.
+        Only the files of the three current states are kept."""
         edit_list = self.edits(which)
-        path = self._p(os.path.join('cache', '%s_%s.npy' % (part, edits_key(edit_list))))
+        folder = self._p('cache')
+        path = os.path.join(folder, '%s_%s.npy' % (part, edits_key(edit_list)))
         if os.path.exists(path):
             return np.load(path)
         lg = self.logits(self.model_with(edit_list), self.rows(part))
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        os.makedirs(folder, exist_ok=True)
         np.save(path, lg)
+        keep = {'%s_%s.npy' % (pt, edits_key(self.edits(w))) for pt in PART_NAMES
+                for w in ('original', 'committed', 'working')}
+        for f in os.listdir(folder):
+            if f not in keep:
+                os.remove(os.path.join(folder, f))
         return lg
 
     def metrics_of(self, which, part):
@@ -191,14 +250,9 @@ class Session:
     def add_edit(self, edit):
         """Apply the edit to the working model in place; it stays pending until commit or rollback."""
         self.check_open()
-        m = self.working()
-        try:
-            info = E.apply(m, edit, self.counts_of)
-        except Exception:
-            self._model, self._model_key = None, None          # the copy may be half changed: rebuild it
-            raise
+        self.working()
+        info = self._push(edit)                                 # on an error the parameter is restored
         self.state['pending'].append(edit)
-        self._model_key = edits_key(self.edits('working'))
         self._write_state()
         return {'pending_edits': len(self.state['pending']), **info}
 
@@ -263,7 +317,7 @@ class Session:
         idx = np.where(self.part == HOLDOUT)[0]
         y = self.y[idx]
         b_lg = self.logits(self.committed(), idx)
-        a_lg = self.logits(self.original, idx)
+        a_lg = self.logits(self.model_with([]), idx)
         a, b = a_lg.argmax(1), b_lg.argmax(1)
         tested = [m for m in dict.fromkeys([self.cfg['guard_metric'], 'acc', 'f1']) if m in METRICS]
         res = {'note': note, 'n_commits': self.state['n_commits'], 'edits': self.state['committed'],
@@ -275,18 +329,18 @@ class Session:
         with open(self._p('FINAL.json'), 'w') as fp:
             json.dump(res, fp, indent=1)
         np.savez_compressed(self._p('final_predictions.npz'), ids=idx, y=y, logits_original=a_lg, logits_edited=b_lg)
-        torch.save(self.committed().state_dict(), self._p('edited_model.pt'))
+        torch.save({k: v.detach().cpu() for k, v in self.committed().state_dict().items()},
+                   self._p('edited_model.pt'))
         self.state['locked'] = True
         self._write_state()
         return res
 
     def weight_diff(self):
         out = []
-        cur = self.committed().state_dict()
-        for name, w0 in self.original_state.items():
-            if not torch.is_floating_point(w0):
-                continue
-            d = cur[name].detach().float().cpu() - w0.float()
+        m = self.committed()
+        for name in sorted({e['name'] for e in self.state['committed']}):
+            w0 = self.original_param(name)
+            d = E.param(m, name).detach().float().cpu() - w0.float()
             n = int((d != 0).sum())
             if n:
                 out.append({'name': name, 'elements_changed': n, 'share_changed_pct': round(100 * n / d.numel(), 3),

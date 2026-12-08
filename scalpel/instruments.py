@@ -13,13 +13,13 @@ def _r(x, d=4):
 
 def overview(s, name_filter=None, max_parameters=300):
     params = []
-    for name, p in s.original.named_parameters():
+    for name, p in s.model.named_parameters():
         if name_filter and name_filter not in name:
             continue
         params.append({'name': name, 'shape': list(p.shape), 'numel': int(p.numel()),
                        'has_training_counts': name in s.task.data['counts']})
-    mods = [{'name': n, 'type': type(m).__name__} for n, m in s.original.named_modules() if n and not list(m.children())]
-    return {'model': type(s.original).__name__, 'n_parameters': int(sum(p.numel() for p in s.original.parameters())),
+    mods = [{'name': n, 'type': type(m).__name__} for n, m in s.model.named_modules() if n and not list(m.children())]
+    return {'model': type(s.model).__name__, 'n_parameters': int(sum(p.numel() for p in s.model.parameters())),
             'parameters': params[:max_parameters], 'n_parameter_tensors_listed': len(params),
             'leaf_modules': mods[:200], 'n_leaf_modules': len(mods), 'classes': s.k,
             'class_names': s.task.data.get('class_names'),
@@ -68,14 +68,14 @@ def show_sample(s, id):
     if id not in set(s.rows('diag').tolist()):
         raise ScalpelError('Only diag samples can be shown.')
     lg = s.logits(s.working(), np.array([id]))[0]
-    lg0 = s.logits(s.original, np.array([id]))[0]
+    lg0 = s.logits(s.model_with([]), np.array([id]))[0]
     return {'id': id, 'label': int(s.y[id]), 'logits': [_r(v) for v in lg], 'logits_original': [_r(v) for v in lg0],
             'pred': int(lg.argmax()), 'description': s.task.describe(id)}
 
 
 def weight_read(s, name, index=None, max_values=50):
-    p = E.param(s.working(), name).detach().float()
-    p0 = E.param(s.original, name).detach().float()
+    p = E.param(s.working(), name).detach().float().cpu()
+    p0 = s.original_param(name).float()
     sl = p[E.parse_index(index, p.shape)] if index is not None else p
     flat = sl.flatten()
     return {'name': name, 'shape': list(p.shape), 'mean': _r(p.mean()), 'std': _r(p.std()) if p.numel() > 1 else 0.0,
@@ -103,11 +103,11 @@ def weight_stats(s, min_numel=1, name_filter=None):
 
 def row_stats(s, name, buckets=(0, 1, 2, 5, 10, 50)):
     """Row norms of a 2-D parameter. With training counts: grouped by how often the row was trained."""
-    w = E.param(s.working(), name).detach().float()
+    w = E.param(s.working(), name).detach().float().cpu()
     if w.dim() != 2:
         raise ScalpelError('row_stats needs a 2-D parameter.')
     rn = w.norm(dim=1).cpu().numpy()
-    w0 = E.param(s.original, name).detach().float()
+    w0 = s.original_param(name).float()
     out = {'name': name, 'rows': int(w.shape[0]), 'row_norm_mean': _r(rn.mean()), 'row_norm_std': _r(rn.std())}
     c = s.counts_of(name)
     if c is None:
@@ -131,24 +131,40 @@ def activation_stats(s, module, max_samples=512):
     mods = dict(s.working().named_modules())
     if module not in mods:
         raise ScalpelError('No module %r. See leaf_modules in overview.' % module)
-    acts = []
+    acc = {}                                             # running sums: memory does not grow with the data
 
     def hook(_, __, out):
         if isinstance(out, dict):
             out = next(iter(out.values()))           # Hugging Face outputs: first field
         o = out[0] if isinstance(out, (tuple, list)) else out
-        acts.append(o.detach().float().reshape(-1, o.shape[-1]).cpu())
+        o = o.detach().double().reshape(-1, o.shape[-1])
+        for k, v in (('n', torch.tensor(float(o.shape[0]))), ('s', o.sum(0)), ('ss', (o * o).sum(0)),
+                     ('zero', (o == 0).sum(0).double()), ('mn', o.min(0).values), ('mx', o.max(0).values)):
+            v = v.cpu()
+            if k not in acc:
+                acc[k] = v
+            elif k == 'mn':
+                acc[k] = torch.minimum(acc[k], v)
+            elif k == 'mx':
+                acc[k] = torch.maximum(acc[k], v)
+            else:
+                acc[k] = acc[k] + v
     h = mods[module].register_forward_hook(hook)
     try:
         s.logits(s.working(), s.rows('diag')[:max_samples])
     finally:
         h.remove()
-    a = torch.cat(acts)
-    std = a.std(0)
-    return {'module': module, 'units': int(a.shape[1]), 'n_vectors': int(a.shape[0]), 'mean': _r(a.mean()),
-            'std': _r(a.std()), 'dead_units': int((std < 1e-6).sum()),
-            'frac_zero': _r((a == 0).float().mean()),
-            'largest_mean_units': torch.argsort(a.mean(0).abs(), descending=True)[:10].tolist()}
+    if not acc:
+        raise ScalpelError('The module %r was not used in the forward pass.' % module)
+    n = float(acc['n'])
+    mean = acc['s'] / n
+    var = (acc['ss'] / n - mean ** 2).clamp(min=0)
+    return {'module': module, 'units': int(mean.numel()), 'n_vectors': int(n), 'mean': _r(mean.mean()),
+            'std': _r((acc['ss'].sum() / (n * mean.numel()) - mean.mean() ** 2).clamp(min=0).sqrt()),
+            'dead_units': int((acc['mx'] - acc['mn'] < 1e-6).sum()),
+            'frac_zero': _r(acc['zero'].sum() / (n * mean.numel())),
+            'unit_std_median': _r(var.sqrt().median()),
+            'largest_mean_units': torch.argsort(mean.abs(), descending=True)[:10].tolist()}
 
 
 def logit_shift_scan(s, class_index=1, shifts=(-2, -1, -0.5, -0.25, 0, 0.25, 0.5, 1, 2)):

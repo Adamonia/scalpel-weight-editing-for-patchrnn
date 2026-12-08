@@ -1,4 +1,7 @@
-"""Tests of the session rules with the example task. Run: python tests/test_session.py  (about 30 seconds on a CPU)."""
+"""Tests of the session rules with the example task.
+
+Run: python tests/test_session.py [--device cuda]   (about 30 seconds on a CPU)
+"""
 import json
 import os
 import subprocess
@@ -6,11 +9,13 @@ import sys
 import tempfile
 
 import numpy as np
+import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 EX = os.path.join(ROOT, 'examples', 'tiny_text')
 TASK = os.path.join(EX, 'task.py')
+DEVICE = sys.argv[sys.argv.index('--device') + 1] if '--device' in sys.argv else 'cpu'
 
 from scalpel import Session, ScalpelError, dispatch  # noqa: E402
 from scalpel.session import HOLDOUT  # noqa: E402
@@ -25,7 +30,9 @@ def main():
     if not os.path.exists(os.path.join(EX, 'model.pt')):
         subprocess.check_call([sys.executable, os.path.join(EX, 'train.py')])
     run = os.path.join(tempfile.mkdtemp(prefix='scalpel_test_'), 'run')
-    s = Session.create(run, TASK, guard_metric='mcc')
+    s = Session.create(run, TASK, guard_metric='mcc', device=DEVICE)
+    print('device: %s' % s.device)
+    w_orig = {k: v.detach().cpu().clone() for k, v in s.model.state_dict().items()}
 
     # 1. Parts are disjoint and cover all rows; the holdout cannot be read.
     d, g = s.rows('diag'), s.rows('guard')
@@ -74,6 +81,10 @@ def main():
         r = dispatch(s, name, args)
         assert 'error' not in r, (name, r)
     dispatch(s, 'rollback')
+    s.model_with([])
+    assert all(torch.equal(v.detach().cpu(), w_orig[k]) for k, v in s.model.state_dict().items())
+    s.working()
+    assert len(os.listdir(os.path.join(run, 'cache'))) <= 6
     for name, args in [('overview', {}), ('metrics', {'part': 'guard'}), ('per_class', {}), ('list_errors', {'limit': 3}),
                        ('show_sample', {'id': int(d[0])}), ('weight_read', {'name': 'head.bias'}), ('weight_stats', {}),
                        ('row_stats', {'name': 'embed.weight'}), ('activation_stats', {'module': 'encoder.linear1'}),
@@ -81,7 +92,7 @@ def main():
         r = dispatch(s, name, args)
         assert 'error' not in r, (name, r)
     json.dumps(r)
-    ok(5, 'all edits and instruments run and give JSON')
+    ok(5, 'all edits and instruments run; undo gives the exact original weights; old cache files are removed')
 
     # 6. finalize reads the holdout once and locks the session.
     # 6. Bad calls return an error, are journaled, and do not stop the session.
@@ -161,7 +172,7 @@ def custom_guard_and_init():
     # 9. The task guard() replaces the default rule; extra metrics are reported and usable as guard metric.
     with open(os.path.join(tmp, 'task_custom.py'), 'w') as fp:
         fp.write(CUSTOM % EX)
-    s = Session.create(run, os.path.join(tmp, 'task_custom.py'), guard_metric='recall_class_0')
+    s = Session.create(run, os.path.join(tmp, 'task_custom.py'), guard_metric='recall_class_0', device=DEVICE)
     assert s.cfg['guard_rule'] == 'task guard()' and 'recall_class_0' in s.metrics_of('original', 'diag')
     dispatch(s, 'edit_tensor', {'name': 'head.bias', 'value': 3.0, 'mode': 'add', 'index': [1]})
     r = dispatch(s, 'commit', {'rationale': 'push to class 1'})
@@ -171,15 +182,25 @@ def custom_guard_and_init():
     assert 'recall_class_0' in f['holdout']['after'] and f['guard_rule'] == 'task guard()'
     ok(9, 'custom guard and extra metrics work')
 
-    # 10. The tool schemas are valid JSON Schema (strict validators of other agent APIs need this).
+    # 10. A session refuses to open if load_model() now gives other weights.
+    with open(os.path.join(tmp, 'task_custom.py'), 'a') as fp:
+        fp.write('\n_lm = load_model\n\ndef load_model():\n    m = _lm()\n    m.head.bias.data += 1\n    return m\n')
+    try:
+        Session(run)
+        raise AssertionError('changed weights were not found')
+    except ScalpelError:
+        pass
+    ok(10, 'changed weights of the task are found')
+
+    # 11. The tool schemas are valid JSON Schema (strict validators of other agent APIs need this).
     try:
         import jsonschema
     except ImportError:
-        print('skip 10: jsonschema is not installed')
+        print('skip 11: jsonschema is not installed')
         return
     for t in api_tools():
         jsonschema.Draft202012Validator.check_schema(t['input_schema'])
-    ok(10, 'all tool schemas are valid JSON Schema')
+    ok(11, 'all tool schemas are valid JSON Schema')
 
 
 if __name__ == '__main__':

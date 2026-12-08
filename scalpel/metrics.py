@@ -44,15 +44,42 @@ def margin(logits, y):
     return true - other.max(1)
 
 
+def _metric_from_conf(c, metric):
+    """One metric from a confusion matrix (rows: true class, columns: predicted class)."""
+    n = c.sum()
+    tp = np.diag(c).astype(float)
+    p_sum, t_sum = c.sum(0).astype(float), c.sum(1).astype(float)
+    if metric == 'acc':
+        return 100 * tp.sum() / max(n, 1)
+    if metric == 'mcc':
+        den = np.sqrt(max(n * n - (p_sum ** 2).sum(), 0) * max(n * n - (t_sum ** 2).sum(), 0))
+        return (n * tp.sum() - (p_sum * t_sum).sum()) / den if den else 0.0
+    with np.errstate(divide='ignore', invalid='ignore'):
+        prec = np.where(p_sum > 0, tp / p_sum, 0.0)
+        rec = np.where(t_sum > 0, tp / t_sum, 0.0)
+        f1 = np.where(prec + rec > 0, 2 * prec * rec / (prec + rec), 0.0)
+    if metric == 'f1' and len(c) == 2:
+        return 100 * f1[1]
+    return 100 * f1.mean()
+
+
 def bootstrap_delta(y, pred_a, pred_b, k, metric, n_boot=10000, seed=12345):
-    """Paired bootstrap of metric(b) - metric(a): 95 % interval and two-sided p."""
+    """Paired bootstrap of metric(b) - metric(a): 95 % interval and two-sided p.
+    The samples are resampled through the counts of the (label, pred_a, pred_b) cells, so the cost does not
+    grow with the number of samples."""
     rng = np.random.default_rng(seed)
     n = len(y)
     base = metrics(y, pred_b, k)[metric] - metrics(y, pred_a, k)[metric]
+    cells, counts = np.unique((np.asarray(y) * k + pred_a) * k + pred_b, return_counts=True)
+    t, a = cells // (k * k), (cells // k) % k
+    b = cells % k
+    draws = rng.multinomial(n, counts / n, size=n_boot)
     d = np.empty(n_boot)
     for i in range(n_boot):
-        s = rng.integers(0, n, n)
-        d[i] = metrics(y[s], pred_b[s], k)[metric] - metrics(y[s], pred_a[s], k)[metric]
+        w = draws[i]
+        ca = np.bincount(t * k + a, weights=w, minlength=k * k).reshape(k, k)
+        cb = np.bincount(t * k + b, weights=w, minlength=k * k).reshape(k, k)
+        d[i] = _metric_from_conf(cb, metric) - _metric_from_conf(ca, metric)
     p = min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()))
     return {'delta': round(base, 4), 'ci95': [round(float(np.percentile(d, 2.5)), 4),
                                               round(float(np.percentile(d, 97.5)), 4)],
