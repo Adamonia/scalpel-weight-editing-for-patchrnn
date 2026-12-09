@@ -121,7 +121,7 @@ class Session:
         if 'fingerprint' in cfg and fingerprint(self.model) != cfg['fingerprint']:
             raise ScalpelError('load_model() gives other weights than when the session was made. '
                                'The task must load the same trained model every time.')
-        self._applied, self._undo, self._orig = [], [], {}
+        self._applied, self._undo = [], []
         self.state = {'committed': [], 'pending': [], 'n_commits': 0, 'n_evaluations': 0, 'locked': False}
         if os.path.exists(self._p('state.json')):
             with open(self._p('state.json')) as fp:
@@ -169,18 +169,19 @@ class Session:
     def _push(self, edit):
         """Apply one edit in place and keep what is needed to undo it."""
         p = E.param(self.model, edit.get('name'))
-        before = p.detach().cpu().clone()
-        self._orig.setdefault(edit['name'], before)
+        idx = E.region(self.model, edit, self.counts_of)      # only the part that the edit can change
+        before = p.detach()[idx].cpu().clone()
         try:
             E.apply(self.model, edit, self.counts_of)
         except Exception:
             with torch.no_grad():
-                p.copy_(before.to(p.device))
+                p[idx] = before.to(p.device)
             raise
         self._applied.append(edit)
-        self._undo.append((edit['name'], before))
+        self._undo.append((edit['name'], idx, before))
         n, ss = 0, 0.0                                           # size of the change, in chunks
-        for a, b in zip(p.detach().reshape(-1).split(1 << 20), before.reshape(-1).split(1 << 20)):
+        after = p.detach()[idx]
+        for a, b in zip(after.reshape(-1).split(1 << 20), before.reshape(-1).split(1 << 20)):
             d = a.cpu().double() - b.double()
             n += int((d != 0).sum())
             ss += float((d * d).sum())
@@ -188,10 +189,10 @@ class Session:
 
     @torch.no_grad()
     def _pop(self):
-        name, before = self._undo.pop()
+        name, idx, before = self._undo.pop()
         self._applied.pop()
         p = E.param(self.model, name)
-        p.copy_(before.to(p.device))
+        p[idx] = before.to(p.device)
 
     def model_with(self, edit_list):
         """Bring the one model to the state 'original weights + edit_list' with the fewest undo/apply steps."""
@@ -205,10 +206,13 @@ class Session:
         return self.model
 
     def original_param(self, name):
-        """Original value of a parameter (on the CPU)."""
-        if name in self._orig:
-            return self._orig[name]
-        return E.param(self.model, name).detach().cpu()
+        """Original value of a parameter (on the CPU). Undoes the edits for a moment if needed."""
+        if not any(e['name'] == name for e in self._applied):
+            return E.param(self.model, name).detach().cpu().clone()
+        current = list(self._applied)
+        w0 = E.param(self.model_with([]), name).detach().cpu().clone()
+        self.model_with(current)
+        return w0
 
     def working(self):
         return self.model_with(self.edits('working'))
