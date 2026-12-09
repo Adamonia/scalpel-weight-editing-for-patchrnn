@@ -80,6 +80,8 @@ def main():
                                         'index': [{'range': [0, 8]}, None]})]:
         r = dispatch(s, name, args)
         assert 'error' not in r, (name, r)
+        if args.get('select', {}).get('ids') == [1500, 1501]:
+            assert s._undo[-1][2].shape[0] == 2          # undo keeps the two changed rows only
     dispatch(s, 'rollback')
     s.model_with([])
     assert all(torch.equal(v.detach().cpu(), w_orig[k]) for k, v in s.model.state_dict().items())
