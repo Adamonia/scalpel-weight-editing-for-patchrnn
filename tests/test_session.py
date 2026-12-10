@@ -67,7 +67,7 @@ def main():
     s2 = Session(run)
     assert s2.state['committed'] == s.state['committed']
     assert s2.metrics_of('committed', 'diag') == s.metrics_of('committed', 'diag')
-    w = s2.committed().embed.weight.detach().numpy()
+    w = s2.committed().embed.weight.detach().cpu().numpy()
     counts = np.load(os.path.join(EX, 'data.npz'))['counts']
     assert np.all(w[counts == 0] == 0) and np.all(np.linalg.norm(w[counts > 0], axis=1) > 0)
     ok(4, 'commit works and the state replays after a reload')
@@ -98,7 +98,7 @@ def main():
 
     # 6. finalize reads the holdout once and locks the session.
     # 6. Bad calls return an error, are journaled, and do not stop the session.
-    n_before = sum(1 for _ in open(os.path.join(run, 'journal.jsonl')))
+    n_before = sum(1 for _ in open(os.path.join(run, 'journal.jsonl'), encoding='utf-8'))
     for name, args in [('weight_read', {'name': 'no_such_parameter'}),
                        ('edit_rows', {'name': 'embed.weight', 'mode': 'scale'}),
                        ('edit_tensor', {'name': 'head.bias', 'value': 1.0, 'index': [99]}),
@@ -107,7 +107,7 @@ def main():
                        ('no_such_tool', {})]:
         r = dispatch(s, name, args)
         assert 'error' in r, (name, r)
-    assert sum(1 for _ in open(os.path.join(run, 'journal.jsonl'))) == n_before + 6
+    assert sum(1 for _ in open(os.path.join(run, 'journal.jsonl'), encoding='utf-8')) == n_before + 6
     assert s.state['pending'] == [] and 'error' not in dispatch(s, 'evaluate')
     ok(6, 'bad calls give an error, are journaled, and the session goes on')
 
@@ -172,7 +172,7 @@ def custom_guard_and_init():
     ok(8, 'a failed init writes nothing')
 
     # 9. The task guard() replaces the default rule; extra metrics are reported and usable as guard metric.
-    with open(os.path.join(tmp, 'task_custom.py'), 'w') as fp:
+    with open(os.path.join(tmp, 'task_custom.py'), 'w', encoding='utf-8') as fp:
         fp.write(CUSTOM % EX)
     s = Session.create(run, os.path.join(tmp, 'task_custom.py'), guard_metric='recall_class_0', device=DEVICE)
     assert s.cfg['guard_rule'] == 'task guard()' and 'recall_class_0' in s.metrics_of('original', 'diag')
@@ -185,7 +185,7 @@ def custom_guard_and_init():
     ok(9, 'custom guard and extra metrics work')
 
     # 10. A session refuses to open if load_model() now gives other weights.
-    with open(os.path.join(tmp, 'task_custom.py'), 'a') as fp:
+    with open(os.path.join(tmp, 'task_custom.py'), 'a', encoding='utf-8') as fp:
         fp.write('\n_lm = load_model\n\ndef load_model():\n    m = _lm()\n    m.head.bias.data += 1\n    return m\n')
     try:
         Session(run)

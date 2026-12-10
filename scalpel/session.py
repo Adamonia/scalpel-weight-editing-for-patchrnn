@@ -89,7 +89,7 @@ class Session:
             s._write_state()
             s.log('session_created', {'task': cfg['task'], 'n': s.n, 'classes': s.k, 'parts': s.part_sizes(),
                                       'guard_rule': cfg['guard_rule']})
-            with open(s._p('config.json'), 'w') as fp:       # written last: its presence marks a valid session
+            with open(s._p('config.json'), 'w', encoding='utf-8') as fp:       # written last: its presence marks a valid session
                 json.dump(cfg, fp, indent=1)
         except Exception:
             if made:
@@ -102,7 +102,7 @@ class Session:
         if cfg is None:
             if not os.path.exists(self._p('config.json')):
                 raise ScalpelError('No session in %s. Run scalpel init first.' % run_dir)
-            with open(self._p('config.json')) as fp:
+            with open(self._p('config.json'), encoding='utf-8') as fp:
                 cfg = json.load(fp)
         self.cfg = cfg
         self.task = load_task(cfg['task'])
@@ -124,7 +124,7 @@ class Session:
         self._applied, self._undo = [], []
         self.state = {'committed': [], 'pending': [], 'n_commits': 0, 'n_evaluations': 0, 'locked': False}
         if os.path.exists(self._p('state.json')):
-            with open(self._p('state.json')) as fp:
+            with open(self._p('state.json'), encoding='utf-8') as fp:
                 self.state = json.load(fp)
 
     # ---------- files
@@ -132,7 +132,7 @@ class Session:
         return os.path.join(self.dir, name)
 
     def _write_state(self):
-        with open(self._p('state.json'), 'w') as fp:
+        with open(self._p('state.json'), 'w', encoding='utf-8') as fp:
             json.dump(self.state, fp, indent=1)
 
     def log(self, kind, payload):
@@ -330,7 +330,7 @@ class Session:
                            'mcnemar': mcnemar(y, a, b),
                            'bootstrap': {m: bootstrap_delta(y, a, b, self.k, m, n_boot=n_boot) for m in tested}},
                'weight_diff': self.weight_diff()}
-        with open(self._p('FINAL.json'), 'w') as fp:
+        with open(self._p('FINAL.json'), 'w', encoding='utf-8') as fp:
             json.dump(res, fp, indent=1)
         np.savez_compressed(self._p('final_predictions.npz'), ids=idx, y=y, logits_original=a_lg, logits_edited=b_lg)
         torch.save({k: v.detach().cpu() for k, v in self.committed().state_dict().items()},

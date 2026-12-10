@@ -7,7 +7,7 @@ from model import TinyText
 
 def load_model():
     m = TinyText()
-    m.load_state_dict(torch.load('model.pt', map_location='cpu'))
+    m.load_state_dict(torch.load('model.pt', map_location='cpu', weights_only=True))
     return m
 
 
