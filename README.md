@@ -179,7 +179,8 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 ## Large models
 
 - Scalpel keeps one copy of the model in memory. An edit changes it in place; for undo it keeps a copy, on the
-  CPU, of the one parameter that the edit changed. Memory: the model, plus one copy of each edited parameter.
+  CPU, of only the part that the edit can change: the selected rows of `edit_rows`, the slice of `edit_tensor`,
+  the whole matrix for `edit_lowrank` and for `edit_rows` without a selection.
 - `evaluate` runs the model on diag and guard. The logits of the original, committed and working weights are
   cached in `cache/`; old files are removed.
 - `finalize` computes the bootstrap from cell counts; 10,000 resamples of 100,000 samples take less than one second.
