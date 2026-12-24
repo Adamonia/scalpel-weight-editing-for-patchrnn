@@ -156,9 +156,11 @@ or missing argument returns an error that lists the allowed arguments.
 | | `row_stats` | Row norms of a 2-D parameter, grouped by training count. |
 | | `activation_stats` | Output statistics of one module on diag samples, with dead units. |
 | | `logit_shift_scan` | Diag metrics if a constant were added to one class logit. |
-| Edit | `edit_tensor` | Set, add or scale a slice of any parameter. |
+| Edit | `edit_tensor` | Set, add or scale a slice of any parameter. The value is one number or a list with the shape of the slice. |
 | | `edit_rows` | Zero, scale, replace by the mean, or shrink by c/(c+k) rows of a 2-D parameter. |
 | | `edit_lowrank` | Replace a 2-D parameter by its best rank-r copy (SVD). |
+| | `edit_vector` | One value for each entry of one dimension, for example one factor for each channel. Works on buffers too, for example batch-norm statistics. |
+| | `edit_layers` | A list of edits over many layers in one step. If one edit is wrong, none is kept. |
 | Control | `evaluate`, `commit`, `rollback`, `finalize` | Test pending edits; keep them (guard rule); remove them; holdout test. |
 
 Every edit is stored as JSON and replayed on the original weights, so a session can always be reloaded.

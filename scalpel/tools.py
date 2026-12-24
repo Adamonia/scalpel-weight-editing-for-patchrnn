@@ -42,6 +42,26 @@ def _edit_lowrank(s, name, rank=None, rho=None):
     return s.add_edit(e)
 
 
+def _edit_vector(s, name, values, axis=0, mode='scale'):
+    return s.add_edit({'op': 'vector', 'name': name, 'axis': axis, 'mode': mode, 'values': values})
+
+
+def _edit_layers(s, edits):
+    """All edits or none: a wrong edit removes the earlier ones of the same call."""
+    start = len(s.state['pending'])
+    n = 0
+    try:
+        for e in edits:
+            n += s.add_edit(e)['n_elements_changed']
+    except Exception:
+        s.state['pending'] = s.state['pending'][:start]
+        s._write_state()
+        s.working()
+        raise
+    return {'pending_edits': len(s.state['pending']), 'parameters_edited': len({e['name'] for e in edits}),
+            'n_elements_changed': n}
+
+
 TOOLS = [
     _spec('overview', I.overview, 'Parameters (names, shapes, training counts), modules, classes, split sizes and metrics.',
           {'name_filter': {'type': 'string', 'description': 'List only parameters whose name contains this text.'},
@@ -64,8 +84,9 @@ TOOLS = [
           {'module': {'type': 'string'}, 'max_samples': {'type': 'integer'}}, ['module']),
     _spec('logit_shift_scan', I.logit_shift_scan, 'Diag metrics if a constant were added to one class logit. No change.',
           {'class_index': {'type': 'integer'}, 'shifts': _NUMBERS}),
-    _spec('edit_tensor', _edit_tensor, 'EDIT. Write into a slice of a parameter. mode: set, add or scale.',
-          {'name': {'type': 'string'}, 'value': {'type': 'number'},
+    _spec('edit_tensor', _edit_tensor, 'EDIT. Write into a slice of a parameter. mode: set, add or scale. '
+          'value: one number, or a nested list with the shape of the slice.',
+          {'name': {'type': 'string'}, 'value': {'anyOf': [{'type': 'number'}, {'type': 'array'}]},
            'mode': {'type': 'string', 'enum': ['set', 'add', 'scale']}, 'index': _INDEX}, ['name', 'value']),
     _spec('edit_rows', _edit_rows,
           'EDIT. Change rows of a 2-D parameter. mode: zero, scale (value), mean (mean of the other trained rows), '
@@ -74,6 +95,15 @@ TOOLS = [
            'select': _SELECT, 'value': {'type': 'number'}}, ['name']),
     _spec('edit_lowrank', _edit_lowrank, 'EDIT. Replace a 2-D parameter by its best rank-r copy (SVD). rank, or rho = share of the full rank.',
           {'name': {'type': 'string'}, 'rank': {'type': 'integer'}, 'rho': {'type': 'number'}}, ['name']),
+    _spec('edit_vector', _edit_vector,
+          'EDIT. Set, add or scale one value for each entry of one dimension of any parameter or buffer '
+          '(for example one factor for each channel).',
+          {'name': {'type': 'string'}, 'values': _NUMBERS, 'axis': {'type': 'integer'},
+           'mode': {'type': 'string', 'enum': ['set', 'add', 'scale']}}, ['name', 'values']),
+    _spec('edit_layers', _edit_layers,
+          'EDIT. One coordinated edit over many layers: a list of edit objects (tensor, rows, lowrank, vector), '
+          'applied in order. If one is wrong, none is kept.',
+          {'edits': {'type': 'array', 'items': {'type': 'object'}}}, ['edits']),
     _spec('evaluate', lambda s: s.evaluate(), 'Effect of the pending edits on diag and guard.'),
     _spec('commit', lambda s, rationale, error_type='': s.commit(rationale, error_type),
           'Accept the pending edits. Refused if the guard metric falls on diag or guard. Give your hypothesis.',

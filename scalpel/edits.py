@@ -3,7 +3,12 @@
     {"op": "tensor", "name": P, "mode": "set"|"add"|"scale", "value": v, "index": [...]}
     {"op": "rows",   "name": P, "select": {...}, "mode": "zero"|"scale"|"mean"|"shrink", "value": v}
     {"op": "lowrank", "name": P, "rank": r}            (or "rho": fraction of the full rank)
+    {"op": "vector", "name": P, "axis": d, "mode": "set"|"add"|"scale", "values": [...]}
 
+vector: one value for each entry of dimension d, for example one factor for each channel or each neuron. It also
+works on buffers, for example the running mean and variance of a batch normalization layer.
+
+value (tensor): a number, or a nested list with the shape of the indexed region.
 index: one entry for each dimension: an int, a list of ints, {"range": [a, b]} or null (all).
 select (rows): {"ids": [...]}, {"count_max": k}, {"count_min": k}, or {} (all rows). Counts come from the task.
 """
@@ -102,7 +107,14 @@ def _apply(model, edit, counts_of):
     if op == 'tensor':
         idx = parse_index(edit.get('index'), p.shape)
         idx = tuple(i.to(p.device) if isinstance(i, torch.Tensor) else i for i in idx)
-        v = torch.as_tensor(_need_value(edit), dtype=p.dtype, device=p.device)
+        if isinstance(edit.get('value'), list):                  # one number for each element of the region
+            v = torch.as_tensor(edit['value'], dtype=p.dtype, device=p.device)
+            if v.shape != p[idx].shape:
+                raise EditError('value has shape %s, the region has shape %s.' % (tuple(v.shape), tuple(p[idx].shape)))
+            if not torch.isfinite(v).all():
+                raise EditError('values must be finite.')
+        else:
+            v = torch.as_tensor(_need_value(edit), dtype=p.dtype, device=p.device)
         mode = edit.get('mode', 'set')
         if mode == 'set':
             p[idx] = v
@@ -145,5 +157,24 @@ def _apply(model, edit, counts_of):
         r = int(edit['rank']) if 'rank' in edit else max(1, int(round(float(edit['rho']) * s.numel())))
         r = max(1, min(r, s.numel()))
         p.copy_(((u[:, :r] * s[:r]) @ vh[:r]).to(p.dtype))
+    elif op == 'vector':
+        axis = int(edit.get('axis', 0))
+        if not 0 <= axis < p.dim():
+            raise EditError('axis must be 0..%d.' % (p.dim() - 1))
+        v = torch.as_tensor(edit.get('values') or [], dtype=p.dtype, device=p.device)
+        if v.shape != (p.shape[axis],):
+            raise EditError('values needs %d numbers, got %d.' % (p.shape[axis], v.numel()))
+        if not torch.isfinite(v).all():
+            raise EditError('values must be finite.')
+        v = v.reshape([-1 if i == axis else 1 for i in range(p.dim())])
+        mode = edit.get('mode', 'scale')
+        if mode == 'scale':
+            p *= v
+        elif mode == 'add':
+            p += v
+        elif mode == 'set':
+            p.copy_(v.expand_as(p))
+        else:
+            raise EditError('mode must be set, add or scale.')
     else:
-        raise EditError('op must be tensor, rows or lowrank.')
+        raise EditError('op must be tensor, rows, lowrank or vector.')
