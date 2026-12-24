@@ -1,0 +1,6 @@
+efficientnet_lite0|relu|float|0 60.5 agent 85.5 p=1.6e-23
+efficientnet_lite0|relu6|float|0 85.8 agent 85.5 p=1.0e+00
+efficientnet_lite0|relu6|channel|7 85.2 agent 85.5 p=1.0e+00
+efficientnet_lite0|relu6|channel|6 84.8 agent 85.5 p=6.8e-01
+efficientnet_lite0|relu6|tensor|7 63.2 agent 85.5 p=1.5e-20
+efficientnet_lite0|relu6|tensor|6 10.2 agent 85.5 p=3.7e-86
