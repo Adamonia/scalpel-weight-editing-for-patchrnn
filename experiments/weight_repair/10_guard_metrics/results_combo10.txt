@@ -1,0 +1,16 @@
+natural 300 all four must not fall harm difference -5.0 points per model, p=8e-05
+natural 300 all four must rise harm difference -5.3 points per model, p=8e-05
+natural 100 all four must not fall harm difference -6.4 points per model, p=8e-05
+natural 100 all four must rise harm difference -8.4 points per model, p=8e-05
+unbalanced 300 all four must not fall harm difference -9.6 points per model, p=8e-05
+unbalanced 300 all four must rise harm difference -10.7 points per model, p=8e-05
+unbalanced 100 all four must not fall harm difference -8.5 points per model, p=8e-05
+unbalanced 100 all four must rise harm difference -12.1 points per model, p=8e-05
+natural 300 all four must not fall use difference -3.2 points per model, p=8e-05
+natural 300 all four must rise use difference -3.6 points per model, p=8e-05
+natural 100 all four must not fall use difference -5.0 points per model, p=8e-05
+natural 100 all four must rise use difference -7.4 points per model, p=8e-05
+unbalanced 300 all four must not fall use difference -7.2 points per model, p=8e-05
+unbalanced 300 all four must rise use difference -9.3 points per model, p=8e-05
+unbalanced 100 all four must not fall use difference -11.1 points per model, p=8e-05
+unbalanced 100 all four must rise use difference -16.2 points per model, p=8e-05
