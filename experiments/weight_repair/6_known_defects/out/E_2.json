@@ -1,0 +1,1 @@
+{"tag": "E_2", "repair": "statistics", "commit": "accepted", "parameters_edited": 8, "elements": 640, "orig": 39.444, "after": 54.222, "mcnemar": {"fixed": 200, "broken": 67, "p": 0.0}, "options_guard": {"statistics": 0.5566666666666666}, "finetune": ["all", 0.0003, 30]}

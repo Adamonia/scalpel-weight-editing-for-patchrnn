@@ -1,0 +1,1 @@
+{"tag": "D_char_2", "repair": "align 2 shift 3", "commit": "accepted", "parameters_edited": 2, "elements": 24672, "orig": 56.475, "after": 69.85, "mcnemar": {"fixed": 675, "broken": 140, "p": 0.0}, "options_guard": {"align 2 shift 3": 0.68}, "finetune": ["all", 0.0001, 30]}

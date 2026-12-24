@@ -1,0 +1,1 @@
+{"tag": "D_word_2", "repair": "align 1 shift 3", "commit": "accepted", "parameters_edited": 2, "elements": 24672, "orig": 57.2, "after": 70.9, "mcnemar": {"fixed": 618, "broken": 70, "p": 0.0}, "options_guard": {"align 1 shift 3": 0.71}, "finetune": ["all", 0.0001, 10]}

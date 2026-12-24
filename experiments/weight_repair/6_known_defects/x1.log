@@ -1,0 +1,8 @@
+   A:efficientnet_lite0:6 1e-05 guard 4.3 76s
+   A:efficientnet_lite0:6 0.0001 guard 52.7 76s
+   A:efficientnet_lite0:6 0.001 guard 0.0 74s
+X1 A:efficientnet_lite0:6 fine-tuned holdout 43.0 (lr 0.0001) | Scalpel 47.2 | p=0.17
+   A:mobilenetv2_100:6 1e-05 guard 37.3 61s
+   A:mobilenetv2_100:6 0.0001 guard 54.0 62s
+   A:mobilenetv2_100:6 0.001 guard 0.0 63s
+X1 A:mobilenetv2_100:6 fine-tuned holdout 55.0 (lr 0.0001) | Scalpel 31.5 | p=3.6e-17

@@ -1,0 +1,1 @@
+{"tag": "B_4", "repair": "prior 1", "commit": "accepted", "parameters_edited": 1, "elements": 10, "orig": 72.8, "after": 82.44, "mcnemar": {"fixed": 680, "broken": 198, "p": 0.0}, "options_guard": {"prior 1": 0.8266666666666667}, "finetune": ["all", 0.0001, 10]}

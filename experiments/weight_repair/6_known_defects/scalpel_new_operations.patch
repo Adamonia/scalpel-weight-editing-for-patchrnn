@@ -1,0 +1,294 @@
+diff --git a/scalpel/edits.py b/scalpel/edits.py
+index fdaebef..db7c4e6 100644
+--- a/scalpel/edits.py
++++ b/scalpel/edits.py
+@@ -3,6 +3,17 @@
+     {"op": "tensor", "name": P, "mode": "set"|"add"|"scale", "value": v, "index": [...]}
+     {"op": "rows",   "name": P, "select": {...}, "mode": "zero"|"scale"|"mean"|"shrink", "value": v}
+     {"op": "lowrank", "name": P, "rank": r}            (or "rho": fraction of the full rank)
++    {"op": "compose", "name": P, "left": [...], "right": [...], "ridge": r, "weights": [...], "protect": k}
++
++    {"op": "vector", "name": P, "axis": d, "mode": "set"|"add"|"scale", "values": [...]}
++
++vector: one value for each entry of dimension d, for example one factor for each channel or each neuron. It also
++works on buffers, for example the running mean and variance of a batch normalization layer.
++
++compose: each item of left and right is a weighted sum of rows, [[row, weight], ...]. The rows in left are
++changed so that left[i] = right[i], with the smallest possible change of the rows (ridge regression in closed
++form). right uses the row values before the edit. A larger ridge gives a smaller change. protect = k > 0: a row
++with training count c changes less, by the factor k/(k+c).
+ 
+ index: one entry for each dimension: an int, a list of ints, {"range": [a, b]} or null (all).
+ select (rows): {"ids": [...]}, {"count_max": k}, {"count_min": k}, or {} (all rows). Counts come from the task.
+@@ -78,9 +89,59 @@ def region(model, edit, counts_of):
+     if op == 'rows' and p.dim() == 2 and (edit.get('select') or {}):
+         ids = select_rows(edit, p.shape[0], counts_of(edit['name']))
+         return (torch.as_tensor(ids, device=p.device),)
++    if op == 'compose' and p.dim() == 2:
++        return (torch.as_tensor(left_rows(edit), device=p.device),)
+     return (slice(None),)
+ 
+ 
++def left_rows(edit):
++    """Sorted ids of the rows that a compose edit can change."""
++    return sorted({int(r) for item in edit.get('left') or [] for r, _ in item})
++
++
++def combination(p, items):
++    """Matrix with one weighted sum of rows of p for each item."""
++    out = torch.zeros(len(items), p.shape[1], dtype=torch.float64)
++    for i, item in enumerate(items):
++        if item:
++            ids = torch.as_tensor([int(r) for r, _ in item], device=p.device)
++            w = torch.as_tensor([float(v) for _, v in item], dtype=torch.float64)
++            out[i] = (p[ids].cpu().double() * w[:, None]).sum(0)
++    return out
++
++
++def compose(p, edit, counts):
++    """Smallest weighted change D of the left rows with A (p + D) close to the right side (dual ridge solution)."""
++    left, right = edit.get('left') or [], edit.get('right') or []
++    if not left or len(left) != len(right):
++        raise EditError('left and right need the same number of items, at least one.')
++    used = [int(r) for item in left + right for r, _ in item]
++    if min(used) < 0 or max(used) >= p.shape[0]:
++        raise EditError('Row id out of range 0..%d.' % (p.shape[0] - 1))
++    ridge = float(edit.get('ridge', 1e-6))
++    if ridge <= 0:
++        raise EditError('ridge must be > 0.')
++    ids = left_rows(edit)
++    col = {r: j for j, r in enumerate(ids)}
++    a = torch.zeros(len(left), len(ids), dtype=torch.float64)
++    for i, item in enumerate(left):
++        for r, w in item:
++            a[i, col[int(r)]] += float(w)
++    free = torch.ones(len(ids), dtype=torch.float64)           # how freely each row can move
++    k = float(edit.get('protect') or 0)
++    if k > 0:
++        if counts is None:
++            raise EditError('protect needs training counts for %r.' % edit['name'])
++        free = k / (k + torch.as_tensor(counts, dtype=torch.float64)[ids])
++    c = torch.as_tensor(edit.get('weights') or [1.0] * len(left), dtype=torch.float64)
++    if len(c) != len(left) or float(c.min()) <= 0:
++        raise EditError('weights needs one value > 0 for each item.')
++    gap = combination(p, right) - combination(p, left)
++    af = a * free
++    d = af.T @ torch.linalg.solve(af @ a.T + ridge * torch.diag(1 / c), gap)
++    p[torch.as_tensor(ids, device=p.device)] += d.to(p.dtype).to(p.device)
++
++
+ def _need_value(edit):
+     if 'value' not in edit or edit['value'] is None:
+         raise EditError('mode %r needs a value.' % edit.get('mode'))
+@@ -145,5 +206,28 @@ def _apply(model, edit, counts_of):
+         r = int(edit['rank']) if 'rank' in edit else max(1, int(round(float(edit['rho']) * s.numel())))
+         r = max(1, min(r, s.numel()))
+         p.copy_(((u[:, :r] * s[:r]) @ vh[:r]).to(p.dtype))
++    elif op == 'compose':
++        if p.dim() != 2:
++            raise EditError('compose needs a 2-D parameter (for example an embedding table).')
++        compose(p, edit, counts_of(edit['name']))
++    elif op == 'vector':
++        axis = int(edit.get('axis', 0))
++        if not 0 <= axis < p.dim():
++            raise EditError('axis must be 0..%d.' % (p.dim() - 1))
++        v = torch.as_tensor(edit.get('values') or [], dtype=p.dtype, device=p.device)
++        if v.shape != (p.shape[axis],):
++            raise EditError('values needs %d numbers, got %d.' % (p.shape[axis], v.numel()))
++        if not torch.isfinite(v).all():
++            raise EditError('values must be finite.')
++        v = v.reshape([-1 if i == axis else 1 for i in range(p.dim())])
++        mode = edit.get('mode', 'scale')
++        if mode == 'scale':
++            p *= v
++        elif mode == 'add':
++            p += v
++        elif mode == 'set':
++            p.copy_(v.expand_as(p))
++        else:
++            raise EditError('mode must be set, add or scale.')
+     else:
+-        raise EditError('op must be tensor, rows or lowrank.')
++        raise EditError('op must be tensor, rows, lowrank, compose or vector.')
+diff --git a/scalpel/tools.py b/scalpel/tools.py
+index a08830e..754071c 100644
+--- a/scalpel/tools.py
++++ b/scalpel/tools.py
+@@ -9,6 +9,8 @@ _INDEX = {'type': 'array', 'description': 'One entry for each dimension: int, li
+                               {'type': 'object', 'properties': {'range': {'type': 'array', 'items': {'type': 'integer'},
+                                                                           'minItems': 2, 'maxItems': 2}},
+                                'required': ['range']}]}}
++_SUMS = {'type': 'array', 'items': {'type': 'array', 'items': {'type': 'array', 'items': {'type': 'number'},
++                                                               'minItems': 2, 'maxItems': 2}}}
+ _NUMBERS = {'type': 'array', 'items': {'type': 'number'}}
+ _SELECT = {'type': 'object', 'description': 'Rows to change. Empty = all rows.',
+            'properties': {'ids': {'type': 'array', 'items': {'type': 'integer'}},
+@@ -42,6 +44,35 @@ def _edit_lowrank(s, name, rank=None, rho=None):
+     return s.add_edit(e)
+ 
+ 
++def _compose_rows(s, name, left, right, ridge=1e-6, weights=None, protect=None):
++    e = {'op': 'compose', 'name': name, 'left': left, 'right': right, 'ridge': ridge}
++    if weights is not None:
++        e['weights'] = weights
++    if protect is not None:
++        e['protect'] = protect
++    return s.add_edit(e)
++
++
++def _edit_vector(s, name, values, axis=0, mode='scale'):
++    return s.add_edit({'op': 'vector', 'name': name, 'axis': axis, 'mode': mode, 'values': values})
++
++
++def _edit_layers(s, edits):
++    """All edits or none: a wrong edit removes the earlier ones of the same call."""
++    start = len(s.state['pending'])
++    n = 0
++    try:
++        for e in edits:
++            n += s.add_edit(e)['n_elements_changed']
++    except Exception:
++        s.state['pending'] = s.state['pending'][:start]
++        s._write_state()
++        s.working()
++        raise
++    return {'pending_edits': len(s.state['pending']), 'parameters_edited': len({e['name'] for e in edits}),
++            'n_elements_changed': n}
++
++
+ TOOLS = [
+     _spec('overview', I.overview, 'Parameters (names, shapes, training counts), modules, classes, split sizes and metrics.',
+           {'name_filter': {'type': 'string', 'description': 'List only parameters whose name contains this text.'},
+@@ -74,6 +105,21 @@ TOOLS = [
+            'select': _SELECT, 'value': {'type': 'number'}}, ['name']),
+     _spec('edit_lowrank', _edit_lowrank, 'EDIT. Replace a 2-D parameter by its best rank-r copy (SVD). rank, or rho = share of the full rank.',
+           {'name': {'type': 'string'}, 'rank': {'type': 'integer'}, 'rho': {'type': 'number'}}, ['name']),
++    _spec('edit_vector', _edit_vector,
++          'EDIT. Set, add or scale one value for each entry of one dimension of any parameter or buffer '
++          '(for example one factor for each channel).',
++          {'name': {'type': 'string'}, 'values': _NUMBERS, 'axis': {'type': 'integer'},
++           'mode': {'type': 'string', 'enum': ['set', 'add', 'scale']}}, ['name', 'values']),
++    _spec('edit_layers', _edit_layers,
++          'EDIT. One coordinated edit over many layers: a list of edit objects (tensor, rows, lowrank, compose, vector), '
++          'applied in order. If one is wrong, none is kept.',
++          {'edits': {'type': 'array', 'items': {'type': 'object'}}}, ['edits']),
++    _spec('compose_rows', _compose_rows,
++          'EDIT. Write meaning into rows of a 2-D parameter: change the rows in left so that left[i] = right[i]. Each item is '
++          'a weighted sum of rows, [[row, weight], ...]. Smallest change, closed form; larger ridge = smaller change. '
++          'protect = k: a row with training count c changes less, by k/(k+c).',
++          {'name': {'type': 'string'}, 'left': _SUMS, 'right': _SUMS, 'ridge': {'type': 'number'},
++           'weights': _NUMBERS, 'protect': {'type': 'number'}}, ['name', 'left', 'right']),
+     _spec('evaluate', lambda s: s.evaluate(), 'Effect of the pending edits on diag and guard.'),
+     _spec('commit', lambda s, rationale, error_type='': s.commit(rationale, error_type),
+           'Accept the pending edits. Refused if the guard metric falls on diag or guard. Give your hypothesis.',
+diff --git a/tests/test_compose.py b/tests/test_compose.py
+new file mode 100644
+index 0000000..a03fd58
+--- /dev/null
++++ b/tests/test_compose.py
+@@ -0,0 +1,51 @@
++"""Tests of compose_rows. Run: python tests/test_compose.py (a few seconds)"""
++import os
++import sys
++
++import numpy as np
++import torch
++
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from scalpel import edits as E  # noqa: E402
++from scalpel.tools import BY_NAME  # noqa: E402
++
++torch.manual_seed(0)
++m = torch.nn.Module()
++m.emb = torch.nn.Embedding(50, 8)
++w0 = m.emb.weight.detach().clone()
++counts = np.arange(50)
++
++
++def run(**kw):
++    with torch.no_grad():
++        m.emb.weight.copy_(w0)
++    E.apply(m, {'op': 'compose', 'name': 'emb.weight', **kw}, lambda n: counts)
++    return m.emb.weight.detach()
++
++
++w = run(left=[[[3, 1]]], right=[[[7, .5], [8, .5]]], ridge=1e-9)
++assert torch.allclose(w[3], (w0[7] + w0[8]) / 2, atol=1e-5) and torch.equal(w[4:], w0[4:])
++print('ok 1: one row becomes the mean of two rows; no other row changes')
++left, right = [[[1, .5], [2, .5]], [[2, .5], [4, .5]]], [[[9, 1]], [[10, 1]]]
++w = run(left=left, right=right, ridge=1e-9)
++assert torch.allclose((w[1] + w[2]) / 2, w0[9], atol=1e-4) and torch.allclose((w[2] + w[4]) / 2, w0[10], atol=1e-4)
++print('ok 2: shared rows satisfy two meanings at the same time')
++a = torch.zeros(2, 3, dtype=torch.float64)
++a[0, 0] = a[0, 1] = a[1, 1] = a[1, 2] = .5
++t = torch.stack([w0[9], w0[10]]).double()
++e0 = w0[[1, 2, 4]].double()
++primal = e0 + torch.linalg.solve(a.T @ a + .3 * torch.eye(3).double(), a.T @ (t - a @ e0))
++w = run(left=left, right=right, ridge=.3)
++assert torch.allclose(w[[1, 2, 4]].double(), primal, atol=1e-5)
++print('ok 3: equal to the primal ridge solution')
++w = run(left=[[[1, .5], [40, .5]]], right=[[[9, 1]]], ridge=1e-9, protect=1.0)
++assert (w[40] - w0[40]).norm() < (w[1] - w0[1]).norm() / 10
++print('ok 4: protect keeps rows with many training uses')
++for bad in [dict(left=[], right=[]), dict(left=[[[99, 1]]], right=[[[1, 1]]]), dict(left=[[[1, 1]]], right=[[[1, 1]]], ridge=0)]:
++    try:
++        run(**bad)
++        raise AssertionError(bad)
++    except E.EditError:
++        pass
++assert torch.equal(m.emb.weight.detach(), w0) and 'compose_rows' in BY_NAME
++print('ok 5: bad calls give an error and change nothing')
+diff --git a/tests/test_layers.py b/tests/test_layers.py
+new file mode 100644
+index 0000000..c2e1d92
+--- /dev/null
++++ b/tests/test_layers.py
+@@ -0,0 +1,48 @@
++"""Tests of edit_vector and edit_layers. Run: python tests/test_layers.py (a few seconds)"""
++import os
++import sys
++import tempfile
++
++import torch
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++sys.path.insert(0, ROOT)
++from scalpel import Session, dispatch  # noqa: E402
++
++TASK = """
++import torch
++def load_model():
++    torch.manual_seed(0)
++    return torch.nn.Sequential(torch.nn.Linear(6, 8), torch.nn.BatchNorm1d(8), torch.nn.ReLU(), torch.nn.Linear(8, 3)).eval()
++def load_data():
++    torch.manual_seed(1)
++    x = torch.randn(300, 6)
++    return {'inputs': x.numpy(), 'y': (x[:, 0] > 0).long().numpy() + (x[:, 1] > 1).long().numpy()}
++def forward(m, x):
++    return m(torch.as_tensor(x))
++def guard(part, before, after):
++    return True
++"""
++d = tempfile.mkdtemp()
++open(os.path.join(d, 't.py'), 'w').write(TASK)
++s = Session.create(os.path.join(d, 'r'), os.path.join(d, 't.py'), device='cpu')
++w0 = {k: v.clone() for k, v in s.model.state_dict().items()}
++x = torch.randn(20, 6)
++y0 = s.model(x).detach()
++f = [.5, 2., 1., 4., .25, 1., 3., .1]
++r = dispatch(s, 'edit_layers', {'edits': [
++    {'op': 'vector', 'name': '0.weight', 'axis': 0, 'mode': 'scale', 'values': f},
++    {'op': 'vector', 'name': '0.bias', 'axis': 0, 'mode': 'scale', 'values': f},
++    {'op': 'vector', 'name': '1.running_mean', 'axis': 0, 'mode': 'scale', 'values': f},
++    {'op': 'vector', 'name': '1.running_var', 'axis': 0, 'mode': 'scale', 'values': [v * v for v in f]}]})
++assert r['parameters_edited'] == 4 and torch.allclose(s.model(x), y0, atol=1e-3)
++print('ok 1: a coordinated edit of weights and buffers keeps the function')
++dispatch(s, 'rollback')
++assert all(torch.equal(v, w0[k]) for k, v in s.working().state_dict().items())
++print('ok 2: rollback restores every layer and buffer')
++r = dispatch(s, 'edit_layers', {'edits': [{'op': 'vector', 'name': '0.bias', 'values': f}, {'op': 'vector', 'name': '3.bias', 'values': f}]})
++assert 'error' in r and all(torch.equal(v, w0[k]) for k, v in s.working().state_dict().items())
++print('ok 3: if one layer edit is wrong, none is kept')
++r = dispatch(s, 'edit_vector', {'name': '3.weight', 'axis': 1, 'values': f})
++assert torch.allclose(s.working()[3].weight, w0['3.weight'] * torch.tensor(f))
++print('ok 4: edit_vector on the second dimension')

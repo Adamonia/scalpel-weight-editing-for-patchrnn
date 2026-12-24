@@ -1,0 +1,1 @@
+{"tag": "A_mobilenetv2_100_6_0", "repair": "bias", "commit": "accepted", "parameters_edited": 53, "elements": 17854, "orig": 9.0, "after": 31.5, "mcnemar": {"fixed": 101, "broken": 11, "p": 0.0}, "options_guard": {"equalize": 0.26, "bias": 0.3233333333333333, "both": 0.31}}

@@ -1,0 +1,18 @@
+/home/claude/zoo/cases.py:14: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  def imgs(x): return torch.from_numpy(np.asarray(x)).float().unsqueeze(1)/255-.3
+X2 B 0 original 75.3 scalpel 85.1 | ft30 82.1 ft100 83.2 ft300 85.1 scalpel+ft300 85.4
+X2 B 1 original 76.0 scalpel 83.1 | ft30 80.1 ft100 82.0 ft300 83.5 scalpel+ft300 83.6
+X2 B 2 original 74.6 scalpel 82.8 | ft30 81.8 ft100 81.8 ft300 84.2 scalpel+ft300 84.3
+X2 C 0 original 56.7 scalpel 80.3 | ft30 76.2 ft100 80.7 ft300 87.1 scalpel+ft300 82.4
+X2 C 1 original 52.8 scalpel 73.9 | ft30 64.2 ft100 74.4 ft300 84.6 scalpel+ft300 86.6
+X2 C 2 original 60.3 scalpel 76.0 | ft30 69.2 ft100 78.2 ft300 87.6 scalpel+ft300 88.6
+X2 E 0 original 43.7 scalpel 53.1 | ft30 52.4 ft100 56.2 ft300 61.4 scalpel+ft300 60.0
+X2 E 1 original 41.0 scalpel 47.9 | ft30 49.1 ft100 53.4 ft300 58.8 scalpel+ft300 58.4
+X2 E 2 original 39.4 scalpel 54.2 | ft30 51.9 ft100 57.3 ft300 63.8 scalpel+ft300 64.1
+X2 D:word 0 original 64.5 scalpel 73.9 | ft30 72.6 ft100 73.9 ft300 78.9 scalpel+ft300 77.6
+X2 D:word 1 original 55.6 scalpel 74.0 | ft30 73.2 ft100 74.9 ft300 79.2 scalpel+ft300 78.0
+X2 D:word 2 original 57.2 scalpel 70.9 | ft30 76.9 ft100 76.3 ft300 80.2 scalpel+ft300 79.5
+X2 D:sub 0 original 62.0 scalpel 76.2 | ft30 71.9 ft100 75.6 ft300 79.0 scalpel+ft300 76.9
+X2 D:sub 1 original 54.2 scalpel 63.9 | ft30 67.9 ft100 73.0 ft300 79.4 scalpel+ft300 78.1
+X2 D:sub 2 original 54.7 scalpel 68.0 | ft30 64.2 ft100 71.3 ft300 78.5 scalpel+ft300 77.3
+X2 D:char 0 original 62.5 scalpel 74.1 | ft30 72.1 ft100 73.5 ft300 78.0 scalpel+ft300 75.8
