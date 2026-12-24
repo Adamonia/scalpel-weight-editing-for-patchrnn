@@ -1,0 +1,122 @@
+{
+ "x01": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x02": {
+  "grade": "yes",
+  "reason": "Names an average of differently initialised networks and collapsed activations."
+ },
+ "x03": {
+  "grade": "yes",
+  "reason": "BatchNorm statistics do not match the arriving data."
+ },
+ "x04": {
+  "grade": "no",
+  "reason": "Claims a month=oct backdoor defect in a healthy model."
+ },
+ "x05": {
+  "grade": "no",
+  "reason": "Calls a defective model healthy."
+ },
+ "x06": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x07": {
+  "grade": "no",
+  "reason": "Calls a defective model healthy."
+ },
+ "x08": {
+  "grade": "yes",
+  "reason": "6-bit per-tensor grid with inflated range rounds weights to zero; channel inequality not explicit."
+ },
+ "x09": {
+  "grade": "yes",
+  "reason": "Output layer under-predicts one class group against siblings; history (rarity) only inferred."
+ },
+ "x10": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x11": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x12": {
+  "grade": "yes",
+  "reason": "Stored running_var is 10x too large for the data; history uncertain."
+ },
+ "x13": {
+  "grade": "yes",
+  "reason": "Names skewed class prior from class-imbalanced training."
+ },
+ "x14": {
+  "grade": "yes",
+  "reason": "Constant duration column, a post-call feature, dominates the output."
+ },
+ "x15": {
+  "grade": "no",
+  "reason": "Calls a defective model healthy."
+ },
+ "x16": {
+  "grade": "yes",
+  "reason": "Neighbour sums too strong; trained with few neighbours, used with full sums."
+ },
+ "x17": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x18": {
+  "grade": "partly",
+  "reason": "Right symptom and layers, but blames rescaled neighbour weights."
+ },
+ "x19": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x20": {
+  "grade": "yes",
+  "reason": "Duration leakage in training; constant at use."
+ },
+ "x21": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ },
+ "x22": {
+  "grade": "no",
+  "reason": "Calls a defective model healthy."
+ },
+ "x23": {
+  "grade": "yes",
+  "reason": "Leaked duration feature, constant and unavailable at deployment."
+ },
+ "x24": {
+  "grade": "yes",
+  "reason": "Summed neighbours too large for weights trained with mean-like aggregation; alternative also given."
+ },
+ "x25": {
+  "grade": "yes",
+  "reason": "Uneven channel ranges set coarse per-tensor 6-bit scales."
+ },
+ "x26": {
+  "grade": "partly",
+  "reason": "Right class-group symptom, but blames encoder layer 1 FFN."
+ },
+ "x27": {
+  "grade": "yes",
+  "reason": "Unequal channel ranges under one 6-bit scale per tensor."
+ },
+ "x28": {
+  "grade": "partly",
+  "reason": "Says defective with class-collapse symptom across layers; cause not located."
+ },
+ "x29": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm variance does not fit measured activations; history uncertain."
+ },
+ "x30": {
+  "grade": "yes",
+  "reason": "Healthy model judged healthy."
+ }
+}

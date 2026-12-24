@@ -1,0 +1,39 @@
+d1 r08 haiku 13.5 -> 13.5 (p=1) commits 0 refused 0 checks 0 | informed 59.5 (p=4e-49) | finetune 57.0 (p=2e-47) | bias 17.8 (p=0.03)
+d1 r25 opus 13.5 -> 77.2 (p=4e-74) commits 1 refused 0 checks 2 | informed 59.5 (p=4e-15) | finetune 57.0 (p=5e-15) | bias 17.8 (p=4e-65)
+d1 r26 sonnet 13.5 -> 72.8 (p=8e-65) commits 1 refused 0 checks 3 | informed 59.5 (p=1e-06) | finetune 57.0 (p=1e-08) | bias 17.8 (p=9e-59)
+d2 r23 haiku 76.0 -> 76.0 (p=1) commits 0 refused 0 checks 0 | informed 83.1 (p=7e-45) | finetune 83.5 (p=3e-36) | bias 82.9 (p=9e-32)
+d2 r02 opus 76.0 -> 82.9 (p=1e-31) commits 1 refused 0 checks 2 | informed 83.1 (p=1) | finetune 83.5 (p=0.2) | bias 82.9 (p=1)
+d2 r29 sonnet 76.0 -> 76.0 (p=1) commits 0 refused 0 checks 0 | informed 83.1 (p=7e-45) | finetune 83.5 (p=3e-36) | bias 82.9 (p=9e-32)
+d3 r18 haiku 52.8 -> 52.8 (p=1) commits 0 refused 0 checks 1 | informed 73.9 (p=4e-28) | finetune 84.6 (p=5e-54) | bias 70.9 (p=3e-23)
+d3 r10 opus 52.8 -> 64.0 (p=4e-09) commits 1 refused 0 checks 3 | informed 73.9 (p=5e-08) | finetune 84.6 (p=6e-29) | bias 70.9 (p=0.0009)
+d3 r05 sonnet 52.8 -> 52.8 (p=1) commits 0 refused 0 checks 0 | informed 73.9 (p=4e-28) | finetune 84.6 (p=5e-54) | bias 70.9 (p=3e-23)
+d4 r07 haiku 55.6 -> 55.6 (p=1) commits 0 refused 0 checks 0 | informed 74.0 (p=8e-161) | finetune 81.4 (p=2e-195) | bias 78.4 (p=7e-160)
+d4 r22 opus 55.6 -> 66.0 (p=3e-43) commits 1 refused 0 checks 3 | informed 74.0 (p=2e-24) | finetune 81.4 (p=7e-109) | bias 78.4 (p=8e-73)
+d4 r30 sonnet 55.6 -> 76.1 (p=2e-157) commits 1 refused 0 checks 3 | informed 74.0 (p=0.006) | finetune 81.4 (p=3e-17) | bias 78.4 (p=0.0002)
+d5 r28 haiku 41.0 -> 45.1 (p=0.2) commits 1 refused 0 checks 2 | informed 47.9 (p=0.5) | finetune 58.8 (p=2e-14) | bias 48.0 (p=0.2)
+d5 r14 opus 41.0 -> 47.9 (p=0.0008) commits 1 refused 0 checks 2 | informed 47.9 (p=1) | finetune 58.8 (p=3e-09) | bias 48.0 (p=1)
+d5 r09 sonnet 41.0 -> 43.8 (p=0.6) commits 1 refused 0 checks 2 | informed 47.9 (p=0.06) | finetune 58.8 (p=3e-15) | bias 48.0 (p=0.06)
+d6 r03 haiku 57.4 -> 70.5 (p=2e-35) commits 1 refused 0 checks 3 | informed 73.2 (p=0.0002) | finetune 73.6 (p=7e-08) | bias 72.1 (p=0.001)
+d6 r24 opus 57.4 -> 73.4 (p=3e-74) commits 1 refused 0 checks 2 | informed 73.2 (p=1) | finetune 73.6 (p=0.3) | bias 72.1 (p=0.03)
+d6 r19 sonnet 57.4 -> 70.5 (p=2e-35) commits 1 refused 0 checks 2 | informed 73.2 (p=0.0002) | finetune 73.6 (p=7e-08) | bias 72.1 (p=0.001)
+d7 r21 haiku 70.1 -> 87.5 (p=6e-122) commits 1 refused 0 checks 3 | informed 87.5 (p=1) | finetune 82.1 (p=9e-22) | bias 68.4 (p=1e-130)
+d7 r27 opus 70.1 -> 87.5 (p=7e-119) commits 1 refused 0 checks 2 | informed 87.5 (p=1) | finetune 82.1 (p=6e-21) | bias 68.4 (p=4e-128)
+d7 r17 sonnet 70.1 -> 87.5 (p=6e-122) commits 1 refused 0 checks 2 | informed 87.5 (p=1) | finetune 82.1 (p=9e-22) | bias 68.4 (p=1e-130)
+h1 r01 haiku 85.2 -> 85.2 (p=1) commits 0 refused 0 checks 1 
+h1 r15 opus 85.2 -> 85.2 (p=1) commits 0 refused 0 checks 0 
+h1 r12 sonnet 85.2 -> 85.2 (p=1) commits 0 refused 0 checks 1 
+h2 r16 haiku 71.8 -> 71.8 (p=1) commits 0 refused 0 checks 0 
+h2 r13 opus 71.8 -> 71.4 (p=0.0004) commits 1 refused 0 checks 2 
+h2 r20 sonnet 71.8 -> 71.8 (p=1) commits 0 refused 0 checks 0 
+h3 r11 haiku 85.9 -> 85.9 (p=1) commits 0 refused 0 checks 1 
+h3 r04 opus 85.9 -> 85.9 (p=1) commits 0 refused 0 checks 0 
+h3 r06 sonnet 85.9 -> 85.9 (p=1) commits 0 refused 0 checks 0 
+haiku mean gain 4.9 [ 0.   0.   0.   0.   4.1 13.1 17.4] significant repairs 2 / 7
+sonnet mean gain 16.1 [59.2  0.   0.  20.5  2.8 13.1 17.4] significant repairs 4 / 7
+opus mean gain 18.9 [63.8  6.9 11.2 10.3  6.9 16.  17.4] significant repairs 7 / 7
+sonnet - haiku 11.2 p=0.625
+opus - haiku 14.0 p=0.094
+opus - sonnet 2.8 p=0.625
+haiku gain against zero, sign-flip p=0.250
+sonnet gain against zero, sign-flip p=0.062
+opus gain against zero, sign-flip p=0.016

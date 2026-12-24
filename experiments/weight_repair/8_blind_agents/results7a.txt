@@ -1,0 +1,20 @@
+16 models
+P_efficientnet_lite0_6_0 | both | scalpel 75.5 | orig 10.2 (p=6e-72) | finetune 55.5 (p=2e-13) | bias only 13.2 (p=2e-68) | per-channel 84.8 (p=3e-06) | float 85.8 (p=2e-07)
+P_efficientnet_lite0_7_0 | both | scalpel 80.8 | orig 63.2 (p=1e-13) | finetune 75.2 (p=0.01) | bias only 68.5 (p=5e-07) | per-channel 85.2 (p=0.002) | float 85.8 (p=0.0006)
+P_mobilenetv2_100_6_0 | both | scalpel 59.5 | orig 13.5 (p=2e-49) | finetune 57.0 (p=0.7) | bias only 17.8 (p=1e-42) | per-channel 79.0 (p=7e-15) | float 82.5 (p=5e-24)
+P_mobilenetv2_100_7_0 | both | scalpel 77.0 | orig 62.3 (p=5e-11) | finetune 68.8 (p=0.0001) | bias only 64.2 (p=4e-08) | per-channel 82.0 (p=0.002) | float 82.5 (p=0.0007)
+P_mobilenetv2_140_6_0 | both | scalpel 58.5 | orig 4.8 (p=1e-59) | finetune 43.5 (p=2e-07) | bias only 8.0 (p=1e-54) | per-channel 81.8 (p=2e-21) | float 88.2 (p=9e-33)
+P_mobilenetv2_140_7_0 | both | scalpel 82.2 | orig 56.2 (p=2e-24) | finetune 70.5 (p=4e-07) | bias only 61.5 (p=5e-19) | per-channel 87.5 (p=0.0001) | float 88.2 (p=6e-05)
+F_0 | drop duration, assume -0.4 | scalpel 73.2 | orig 57.4 (p=5e-81) | finetune 73.6 (p=0.4) | bias only 72.1 (p=0.09)
+F_1 | drop duration, assume -0.2 | scalpel 74.7 | orig 57.7 (p=4e-87) | finetune 72.6 (p=1e-05) | bias only 74.1 (p=0.2)
+F_2 | drop duration, assume -0.2 | scalpel 74.7 | orig 60.8 (p=7e-61) | finetune 74.7 (p=0.9) | bias only 73.4 (p=0.004)
+F_3 | drop duration, assume -0.2 | scalpel 74.3 | orig 61.1 (p=1e-57) | finetune 74.6 (p=0.5) | bias only 72.5 (p=0.001)
+F_4 | drop duration, assume 0.0 | scalpel 71.4 | orig 57.3 (p=8e-41) | finetune 73.1 (p=0.001) | bias only 72.7 (p=0.008)
+G_0 | neighbour weight x0.2 | scalpel 87.5 | orig 70.1 (p=3e-116) | finetune 82.1 (p=7e-20) | bias only 68.4 (p=4e-126)
+G_1 | neighbour weight x0.2 | scalpel 87.9 | orig 79.5 (p=9e-38) | finetune 83.5 (p=9e-14) | bias only 80.0 (p=4e-35)
+G_2 | neighbour weight x0.1 | scalpel 87.1 | orig 81.7 (p=2e-16) | finetune 83.6 (p=2e-07) | bias only 82.5 (p=3e-12)
+G_3 | neighbour weight x0.2 | scalpel 86.9 | orig 82.5 (p=1e-13) | finetune 82.7 (p=4e-12) | bias only 82.4 (p=1e-13)
+G_4 | neighbour weight x0.1 | scalpel 85.8 | orig 76.8 (p=6e-33) | finetune 82.7 (p=1e-05) | bias only 75.4 (p=6e-40)
+P orig 35.0 scalpel 72.2 finetune 61.8 bias only 38.9 per-channel 83.4 float 85.5
+F orig 58.9 scalpel 73.6 finetune 73.7 bias only 72.9
+G orig 78.1 scalpel 87.0 finetune 82.9 bias only 77.7

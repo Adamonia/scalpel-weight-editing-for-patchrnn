@@ -1,0 +1,1 @@
+{"tag": "P_mobilenetv2_100_7_0", "repair": "both", "commit": "accepted", "parameters_edited": 105, "finetune": ["all", 1e-05, 4]}

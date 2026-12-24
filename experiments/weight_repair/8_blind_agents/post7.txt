@@ -1,0 +1,20 @@
+r25 opus 77.2 per-channel 79.0 p=0.35
+r25 opus 77.2 float 82.5 p=0.0001
+r26 sonnet 72.8 per-channel 79.0 p=0.0019
+r26 sonnet 72.8 float 82.5 p=8.1e-08
+r02 d2 opus guard 76.0 -> 84.3 | rule "must rise": accept
+r03 d6 haiku guard 55.7 -> 76.7 | rule "must rise": accept
+r09 d5 sonnet guard 39.7 -> 46.0 | rule "must rise": accept
+r10 d3 opus guard 55.3 -> 69.0 | rule "must rise": accept
+r13 h2 opus guard 80.3 -> 80.3 | rule "must rise": REFUSE
+r14 d5 opus guard 39.7 -> 50.7 | rule "must rise": accept
+r17 d7 sonnet guard 72.0 -> 88.7 | rule "must rise": accept
+r19 d6 sonnet guard 55.7 -> 76.7 | rule "must rise": accept
+r21 d7 haiku guard 72.0 -> 88.7 | rule "must rise": accept
+r22 d4 opus guard 51.0 -> 64.7 | rule "must rise": accept
+r24 d6 opus guard 55.7 -> 75.0 | rule "must rise": accept
+r25 d1 opus guard 15.7 -> 81.0 | rule "must rise": accept
+r26 d1 sonnet guard 15.7 -> 69.7 | rule "must rise": accept
+r27 d7 opus guard 72.0 -> 88.7 | rule "must rise": accept
+r28 d5 haiku guard 39.7 -> 49.7 | rule "must rise": accept
+r30 d4 sonnet guard 51.0 -> 73.3 | rule "must rise": accept

@@ -1,0 +1,1 @@
+{"tag": "F_2", "repair": "drop duration, assume -0.2", "commit": "accepted", "parameters_edited": 2, "finetune": ["out", 0.001, 30]}

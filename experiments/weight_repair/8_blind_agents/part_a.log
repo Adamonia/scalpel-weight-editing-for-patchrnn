@@ -1,0 +1,16 @@
+F_0 | drop duration, assume -0.4 accepted | orig 57.4 bias only 72.1 opt drop duration, assume -0.4 73.2 scalpel 73.2 finetune 73.6 3s
+F_1 | drop duration, assume -0.2 accepted | orig 57.7 bias only 74.1 opt drop duration, assume -0.2 74.7 scalpel 74.7 finetune 72.6 3s
+F_2 | drop duration, assume -0.2 accepted | orig 60.8 bias only 73.4 opt drop duration, assume -0.2 74.7 scalpel 74.7 finetune 74.7 3s
+F_3 | drop duration, assume -0.2 accepted | orig 61.1 bias only 72.5 opt drop duration, assume -0.2 74.3 scalpel 74.3 finetune 74.6 2s
+F_4 | drop duration, assume 0.0 accepted | orig 57.3 bias only 72.7 opt drop duration, assume 0.0 71.4 scalpel 71.4 finetune 73.1 3s
+G_0 | neighbour weight x0.2 accepted | orig 70.1 bias only 68.4 opt neighbour weight x0.2 87.5 scalpel 87.5 finetune 82.1 539s
+G_1 | neighbour weight x0.2 accepted | orig 79.5 bias only 80.0 opt neighbour weight x0.2 87.9 scalpel 87.9 finetune 83.5 674s
+G_2 | neighbour weight x0.1 accepted | orig 81.7 bias only 82.5 opt neighbour weight x0.1 87.1 scalpel 87.1 finetune 83.6 635s
+G_3 | neighbour weight x0.2 accepted | orig 82.5 bias only 82.4 opt neighbour weight x0.2 86.9 scalpel 86.9 finetune 82.7 577s
+G_4 | neighbour weight x0.1 accepted | orig 76.8 bias only 75.4 opt neighbour weight x0.1 85.8 scalpel 85.8 finetune 82.7 605s
+P_efficientnet_lite0_6_0 | both accepted | orig 10.2 bias only 13.2 opt equalize 19.0 opt bias 53.8 opt both 75.5 scalpel 75.5 per-channel 84.8 float 85.8 finetune 55.5 522s
+P_efficientnet_lite0_7_0 | both accepted | orig 63.2 bias only 68.5 opt equalize 74.0 opt bias 81.5 opt both 80.8 scalpel 80.8 per-channel 85.2 float 85.8 finetune 75.2 543s
+P_mobilenetv2_100_6_0 | both accepted | orig 13.5 bias only 17.8 opt equalize 29.5 opt bias 55.2 opt both 59.5 scalpel 59.5 per-channel 79.0 float 82.5 finetune 57.0 443s
+P_mobilenetv2_100_7_0 | both accepted | orig 62.3 bias only 64.2 opt equalize 63.2 opt bias 73.8 opt both 77.0 scalpel 77.0 per-channel 82.0 float 82.5 finetune 68.8 429s
+P_mobilenetv2_140_6_0 | both accepted | orig 4.8 bias only 8.0 opt equalize 16.2 opt bias 51.2 opt both 58.5 scalpel 58.5 per-channel 81.8 float 88.2 finetune 43.5 653s
+P_mobilenetv2_140_7_0 | both accepted | orig 56.2 bias only 61.5 opt equalize 50.2 opt bias 80.5 opt both 82.2 scalpel 82.2 per-channel 87.5 float 88.2 finetune 70.5 665s
