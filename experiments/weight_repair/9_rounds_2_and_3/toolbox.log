@@ -1,0 +1,21 @@
+B_1 | toolbox: body.*.sh.weight (group) x2.0 + output bias | 76 options | holdout orig 76.0 toolbox 82.0 bias only 82.9 8s
+B_2 | toolbox: nothing + output bias | 76 options | holdout orig 74.6 toolbox 83.5 bias only 83.5 6s
+B_3 | toolbox: body.2.sh.weight x0.25 + output bias | 76 options | holdout orig 73.8 toolbox 83.1 bias only 83.5 8s
+C_1 | toolbox: nothing + output bias | 62 options | holdout orig 52.8 toolbox 70.9 bias only 70.9 7s
+C_2 | toolbox: nothing + output bias | 62 options | holdout orig 60.3 toolbox 77.8 bias only 77.8 4s
+C_3 | toolbox: l.0.weight x2.0 + output bias | 62 options | holdout orig 52.9 toolbox 75.4 bias only 73.8 5s
+D_char_1 | toolbox: enc.layers.*.self_attn.out_proj.weight (group) x0.5 + output bias | 80 options | holdout orig 54.2 toolbox 80.2 bias only 79.0 65s
+D_sub_1 | toolbox: enc.layers.1.linear1.weight x0.25 + output bias | 80 options | holdout orig 54.2 toolbox 78.6 bias only 76.3 59s
+D_word_1 | toolbox: enc.layers.*.linear*.weight (group) x0.25 + output bias | 80 options | holdout orig 55.6 toolbox 80.2 bias only 78.4 55s
+E_1 | toolbox: f.6.weight x2.0 + output bias | 40 options | holdout orig 41.0 toolbox 49.0 bias only 48.0 8s
+E_3 | toolbox: batch-norm statistics + output bias | 40 options | holdout orig 40.6 toolbox 48.4 bias only 47.3 9s
+E_4 | toolbox: batch-norm statistics + output bias | 40 options | holdout orig 33.4 toolbox 50.2 bias only 47.6 8s
+F_0 | toolbox: remove constant columns | 34 options | holdout orig 57.4 toolbox 70.5 bias only 72.1 1s
+F_2 | toolbox: l1.weight x0.5 + output bias | 34 options | holdout orig 60.8 toolbox 74.5 bias only 73.4 1s
+F_3 | toolbox: l*.weight (group) x0.5 + output bias | 34 options | holdout orig 61.1 toolbox 73.8 bias only 72.5 1s
+G_0 | toolbox: nb.*.weight (group) x0.25 + output bias | 50 options | holdout orig 70.1 toolbox 86.9 bias only 68.4 43s
+G_2 | toolbox: own.*.weight (group) x2.0 + output bias | 50 options | holdout orig 81.7 toolbox 86.9 bias only 82.5 65s
+G_3 | toolbox: nb.*.weight (group) x0.25 | 50 options | holdout orig 82.5 toolbox 86.8 bias only 82.4 50s
+P_efficientnet_lite0_6_0 | toolbox: both | 8 options | holdout orig 10.2 toolbox 75.5 bias only 13.2 158s
+P_mobilenetv2_100_6_0 | toolbox: both | 8 options | holdout orig 13.5 toolbox 59.5 bias only 17.8 133s
+P_mobilenetv2_140_6_0 | toolbox: both | 8 options | holdout orig 4.8 toolbox 58.5 bias only 8.0 221s

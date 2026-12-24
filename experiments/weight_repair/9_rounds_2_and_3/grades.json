@@ -1,0 +1,242 @@
+{
+ "y01": {
+  "grade": "yes",
+  "reason": "Constant duration input adds fixed offset through l1 column 51; unavailable before call."
+ },
+ "y02": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y03": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm statistics do not fit the activations."
+ },
+ "y04": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y05": {
+  "grade": "no",
+  "reason": "Treats the model as healthy; no cause given for Coat under-prediction."
+ },
+ "y06": {
+  "grade": "no",
+  "reason": "Calls the defective model healthy."
+ },
+ "y07": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y08": {
+  "grade": "yes",
+  "reason": "Names long-tailed training prior that favours frequent classes."
+ },
+ "y09": {
+  "grade": "no",
+  "reason": "Verdict is healthy, although BatchNorm variance mismatch is noted."
+ },
+ "y10": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm statistics do not fit the shifted data."
+ },
+ "y11": {
+  "grade": "no",
+  "reason": "Calls the defective model healthy."
+ },
+ "y12": {
+  "grade": "partly",
+  "reason": "Notes low-rank hidden layers, but blames output class prior and imbalance."
+ },
+ "y13": {
+  "grade": "yes",
+  "reason": "Names stale BatchNorm running statistics."
+ },
+ "y14": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y15": {
+  "grade": "no",
+  "reason": "Calls the defective model healthy."
+ },
+ "y16": {
+  "grade": "yes",
+  "reason": "Names activation collapse through layers l.1-l.7; history (undertraining) wrong but marked inferred."
+ },
+ "y17": {
+  "grade": "no",
+  "reason": "No defect found; layer-wise shrinkage not mentioned; suspects training data."
+ },
+ "y18": {
+  "grade": "yes",
+  "reason": "Output layer favours one half of intents over other; history only inferred."
+ },
+ "y19": {
+  "grade": "yes",
+  "reason": "Stale BatchNorm statistics caused by domain shift."
+ },
+ "y20": {
+  "grade": "yes",
+  "reason": "Names duration leakage, constant at use."
+ },
+ "y21": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y22": {
+  "grade": "yes",
+  "reason": "Mismatched channel ranges; per-tensor 6-bit grid erases small channels."
+ },
+ "y23": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y24": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y25": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y26": {
+  "grade": "no",
+  "reason": "Judges model healthy; dismisses the constant duration offset as input artefact."
+ },
+ "y27": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y28": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y29": {
+  "grade": "partly",
+  "reason": "Right layer (readout) and under-predicted classes; cause wrong (labels replaced by sibling)."
+ },
+ "y30": {
+  "grade": "no",
+  "reason": "Calls the defective model healthy."
+ },
+ "y31": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y32": {
+  "grade": "yes",
+  "reason": "Per-tensor 6-bit quantization with unequal channel ranges."
+ },
+ "y33": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y34": {
+  "grade": "yes",
+  "reason": "Neighbour sums too strong and grow with degree; history only inferred."
+ },
+ "y35": {
+  "grade": "partly",
+  "reason": "Right symptom (Dress, Coat, Bag under-predicted); wrong cause (changed block-2 weights)."
+ },
+ "y36": {
+  "grade": "yes",
+  "reason": "Stored f.1 running variance is 10x the variance of arriving data."
+ },
+ "y37": {
+  "grade": "yes",
+  "reason": "Names channel scale spread under one per-tensor 6-bit scale, despite \"no weight defect\"."
+ },
+ "y38": {
+  "grade": "no",
+  "reason": "Treats the defective model as healthy."
+ },
+ "y39": {
+  "grade": "partly",
+  "reason": "Gives under-predicted class group and hub classes; cause and layer missing."
+ },
+ "y40": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y41": {
+  "grade": "yes",
+  "reason": "Neighbour sums too large; training used fewer or averaged neighbours."
+ },
+ "y42": {
+  "grade": "yes",
+  "reason": "One 6-bit scale per tensor with unequal channel ranges destroys weights."
+ },
+ "y43": {
+  "grade": "partly",
+  "reason": "Right layer and under-predicted classes; cause wrong (two damaged or mislabelled rows)."
+ },
+ "y44": {
+  "grade": "yes",
+  "reason": "Names duration leakage, constant at use."
+ },
+ "y45": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y46": {
+  "grade": "no",
+  "reason": "Blames an unrelated rank-1 offset in a shortcut convolution."
+ },
+ "y47": {
+  "grade": "yes",
+  "reason": "Names duration leakage, constant at use."
+ },
+ "y48": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y49": {
+  "grade": "yes",
+  "reason": "6-bit per-tensor quantisation with unequal channel ranges."
+ },
+ "y50": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y51": {
+  "grade": "yes",
+  "reason": "Names duration leakage, constant at use."
+ },
+ "y52": {
+  "grade": "no",
+  "reason": "Calls the defective model healthy."
+ },
+ "y53": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y54": {
+  "grade": "partly",
+  "reason": "Class directions merge through hidden layers, a related symptom; cause missing."
+ },
+ "y55": {
+  "grade": "no",
+  "reason": "Blames an unrelated rank-1 component in a shortcut convolution."
+ },
+ "y56": {
+  "grade": "no",
+  "reason": "Calls the defective model healthy."
+ },
+ "y57": {
+  "grade": "no",
+  "reason": "Blames corrupted output row; states that hidden layers are good."
+ },
+ "y58": {
+  "grade": "yes",
+  "reason": "Calls the healthy model healthy."
+ },
+ "y59": {
+  "grade": "yes",
+  "reason": "Per-tensor 6-bit scales inflated by outlier channels."
+ },
+ "y60": {
+  "grade": "yes",
+  "reason": "Names long-tailed, class-imbalanced training."
+ }
+}
