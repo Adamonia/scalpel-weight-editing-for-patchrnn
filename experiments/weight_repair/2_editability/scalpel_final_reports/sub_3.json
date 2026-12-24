@@ -1,0 +1,60 @@
+{
+ "note": "",
+ "n_commits": 1,
+ "edits": "compose_rows on emb.weight; arguments are rebuilt by recipe.py",
+ "guard_rule": "task guard()",
+ "holdout": {
+  "before": {
+   "n": 3486,
+   "acc": 18.474,
+   "macro_f1": 7.946,
+   "mcc": 0.1782,
+   "f1": 7.946,
+   "pl_f1": 7.946259902361448,
+   "pl_acc": 18.473895582329316,
+   "en_f1": -1.0
+  },
+  "after": {
+   "n": 3486,
+   "acc": 74.814,
+   "macro_f1": 56.493,
+   "mcc": 0.74208,
+   "f1": 56.493,
+   "pl_f1": 56.49290822391788,
+   "pl_acc": 74.81353987378083,
+   "en_f1": -1.0
+  },
+  "mcnemar": {
+   "fixed": 2039,
+   "broken": 75,
+   "p": 0.0
+  },
+  "bootstrap": {
+   "acc": {
+    "delta": 56.34,
+    "ci95": [
+     54.5898,
+     58.1469
+    ],
+    "p_two_sided": 0.0001
+   },
+   "f1": {
+    "delta": 48.547,
+    "ci95": [
+     44.0896,
+     49.1174
+    ],
+    "p_two_sided": 0.0001
+   }
+  }
+ },
+ "weight_diff": [
+  {
+   "name": "emb.weight",
+   "elements_changed": 840447,
+   "share_changed_pct": 10.259,
+   "l2_change": 194.822021,
+   "relative_l2_pct": 22.674
+  }
+ ]
+}
