@@ -1,0 +1,9 @@
+n=100: harmful edits passing not-fall with NO changed guard/diag answer: 63%
+  twin     useful 15.6 | harmful 0.50, margin rule at the same useful rate 0.80 | difference -0.30 p=0.16
+  placebo  useful 21.1 | harmful 1.46, margin rule at the same useful rate 1.55 | difference -0.09 p=0.16
+n=200: harmful edits passing not-fall with NO changed guard/diag answer: 45%
+  twin     useful 27.7 | harmful 0.87, margin rule at the same useful rate 1.25 | difference -0.38 p=0.28
+  placebo  useful 34.7 | harmful 2.44, margin rule at the same useful rate 2.28 | difference +0.17 p=0.31
+n=400: harmful edits passing not-fall with NO changed guard/diag answer: 25%
+  twin     useful 40.9 | harmful 1.43, margin rule at the same useful rate 1.74 | difference -0.31 p=0.41
+  placebo  useful 48.1 | harmful 3.19, margin rule at the same useful rate 2.86 | difference +0.32 p=0.22
