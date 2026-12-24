@@ -14,5 +14,6 @@ find such a defect by itself? The studies follow each other; each one answers a 
 | `7_blind_pilot` | Can an agent find a defect that nobody names? | Pilot: 5 of 5 broken models improved (p < 0.001), the healthy one untouched. |
 | `8_blind_agents` | The same with three agent models, and with tables and graphs | Opus 7 of 7 causes named and models improved, Sonnet 4 and 4, Haiku 3 and 2. An output-bias script is as good or better in 4 of 7 cases. |
 | `9_rounds_2_and_3` | Does the result hold on new models, with the tests fixed before? Is the agent better than an automatic toolbox? Which guard rule is best on 40 models? | Opus 14 of 14 repaired (p < 0.001), better than Sonnet and Haiku (p <= 0.001). Not better on average than the toolbox or fine-tuning (p = 1.00). |
+| `10_guard_metrics` | Is accuracy the right metric for the guard? | No single metric is the best. All four metrics together accept the fewest harmful edits (3.0 % against 7.1 %, p < 0.001), but also fewer useful edits. |
 
 The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.
