@@ -1,0 +1,17 @@
+# Weight repair
+
+Question of this group: can models with known defects be improved strongly by direct edits of their weights, in any layer, and can an LLM agent
+find such a defect by itself? The studies follow each other; each one answers a question that the study before it left open.
+
+| Folder | Question | Result |
+|---|---|---|
+| `1_meaning_pilot` | Can word meaning be written into a frozen classifier? | Yes on small models. |
+| `2_editability` | Which text representation allows this? | Large gain over the original; a dictionary at the input is almost as good for subwords (p = 0.48). |
+| `3_write_then_tune` | Does an edit before fine-tuning save labels? | No (negative result). |
+| `4_guard_rules` | Which guard rule filters wrong edits? | "Must rise" accepts far fewer harmful edits than "must not fall", but it loses useful edits. |
+| `5_agents_and_targeted_guard` | Do targeted labels help the guard? What do agents propose? | Fewer harmful edits than random labels with "must not fall"; all agents chose the same edit. |
+| `6_known_defects` | Can documented defects be repaired, over all layers? | Yes, 24 of 24 valid models; the photo case is withdrawn. Fine-tuning with 300 labels is often better. |
+| `7_blind_pilot` | Can an agent find a defect that nobody names? | Pilot: 5 of 5 broken models improved (p < 0.001), the healthy one untouched. |
+| `8_blind_agents` | The same with three agent models, and with tables and graphs | Opus 7 of 7 causes named and models improved, Sonnet 4 and 4, Haiku 3 and 2. An output-bias script is as good or better in 4 of 7 cases. |
+
+The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.
