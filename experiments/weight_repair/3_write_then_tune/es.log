@@ -1,0 +1,24 @@
+es word T0 guard F1 [59.6 58.1 61.1 58. ] -> (0.001, 30) 8s/run
+es word T1 guard F1 [82.9 84.4 82.7 79.1] -> (0.001, 10) 9s/run
+es word T2 guard F1 [82.7 83.4 84.  78.6] -> (0.001, 30) 7s/run
+es word 0 saved
+es word 1 saved
+es word 2 saved
+es word 3 saved
+es word 4 saved
+es sub T0 guard F1 [77.6 73.  79.6 71.7] -> (0.001, 30) 12s/run
+es sub T1 guard F1 [84.3 84.  82.4 83.3] -> (0.0003, 30) 7s/run
+es sub T2 guard F1 [87.4 88.7 89.6 86. ] -> (0.001, 30) 12s/run
+es sub 0 saved
+es sub 1 saved
+es sub 2 saved
+es sub 3 saved
+es sub 4 saved
+es char T0 guard F1 [69.5 71.2 76.7 73.7] -> (0.001, 30) 7s/run
+es char T1 guard F1 [80.6 77.5 81.2 80. ] -> (0.001, 30) 18s/run
+es char T2 guard F1 [87.1 88.2 85.4 77.6] -> (0.001, 10) 12s/run
+es char 0 saved
+es char 1 saved
+es char 2 saved
+es char 3 saved
+es char 4 saved
