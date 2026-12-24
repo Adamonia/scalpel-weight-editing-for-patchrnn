@@ -1,0 +1,4 @@
+diag gain 10.2, true gain 6.1, optimism +4.2, p=0.188
+guard 100 accepted % per agent edit: not-fall [ 99. 100.  80.  96.  84.  90.] rise [ 97. 100.  53.  77.  36.  34.] mcnemar [38. 94.  1.  2.  0.  0.]
+guard 200 accepted % per agent edit: not-fall [100. 100.  82.  97.  82.  87.] rise [100. 100.  68.  91.  51.  54.] mcnemar [ 83. 100.   5.  19.   0.   0.]
+guard 400 accepted % per agent edit: not-fall [100. 100.  88. 100.  85.  88.] rise [100. 100.  80. 100.  67.  68.] mcnemar [ 99. 100.  12.  62.   3.   2.]

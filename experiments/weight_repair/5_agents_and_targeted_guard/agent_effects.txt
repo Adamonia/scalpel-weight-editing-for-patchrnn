@@ -1,0 +1,6 @@
+t02 word 1 write 40 tries 2 | diag es +13.0 en +0.0 | TRUE es +8.06 en +0.00 total +4.03
+t03 sub 1 write 40 tries 2 | diag es +13.0 en +0.0 | TRUE es +21.98 en +0.00 total +10.99
+t04 char 1 write 40 tries 3 | diag es +3.5 en +0.0 | TRUE es +1.96 en +0.06 total +1.01
+t05 word 2 write 40 tries 3 | diag es +13.0 en +0.0 | TRUE es +2.59 en +0.00 total +1.29
+t06 sub 2 write 40 tries 3 | diag es +10.5 en +0.0 | TRUE es +1.27 en +0.00 total +0.63
+t07 char 2 write 40 tries 3 | diag es +8.5 en +0.0 | TRUE es +0.46 en +0.00 total +0.23
