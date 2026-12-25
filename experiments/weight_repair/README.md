@@ -18,5 +18,6 @@ find such a defect by itself? The studies follow each other; each one answers a 
 | `11_four_metric_guard` | Does the four-metric guard rule work in new sessions? | Opus 7 of 7 repaired (p = 0.016). All 15 committed edits improve all four metrics on the holdout part. The rule also refused one useful edit. |
 | `12_toolbox_as_reference` | Is the toolbox a fair rival? | No, it knows the formulas. It is now a reference. Without the right formula it reaches 61.4 %, Opus 75.4 % (p = 0.003). |
 | `13_closeness_to_reference` | How close is the agent to the reference? | It reaches 108 % of the reference gain, 94 % without D1. Fine-tuning is better without D1. |
+| `14_language_models` | Is the result repeatable? What does the agent choose if training is allowed? Does it work on language models? | 13 of 13 repeats improve the model. Free choice: 80.0 %, fine-tuning 77.5 % (Holm p = 0.076). 12 language models: 45.6 to 70.6 % (p < 0.001), far ahead for rounding, behind the output bias and fine-tuning for the other defects. |
 
 The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.
