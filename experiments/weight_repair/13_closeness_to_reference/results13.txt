@@ -1,0 +1,49 @@
+== r23 14
+  opus-toolbox      1.6 CI [-2.0,6.0] p=0.5646 | per defect n=7 p=0.766 | share of toolbox gain 100%
+  opus-known        3.6 CI [-0.3,8.1] p=0.0854 | per defect n=7 p=0.250 | share of toolbox gain 91%
+  opus-finetune     1.3 CI [-6.6,10.2] p=0.7607 | per defect n=7 p=0.938 | share of toolbox gain 102%
+  opus-bias        11.1 CI [-0.3,25.9] p=0.0934 | per defect n=7 p=0.234 | share of toolbox gain 54%
+  opus-loo         14.0 CI [2.0,28.8] p=0.0031 | per defect n=7 p=0.062 | share of toolbox gain 40%
+  opus-before      22.2 CI [10.6,36.0] p=0.0001 | per defect n=7 p=0.016 | share of toolbox gain 0%
+  opus share of toolbox gain 108% within 5 points below toolbox or better: 13 of 14
+== r23 noD1 12
+  opus-toolbox     -0.8 CI [-2.6,0.9] p=0.3813 | per defect n=6 p=0.500 | share of toolbox gain 100%
+  opus-known        1.5 CI [-1.2,4.5] p=0.3418 | per defect n=6 p=0.500 | share of toolbox gain 84%
+  opus-finetune    -4.1 CI [-8.3,0.2] p=0.0537 | per defect n=6 p=0.156 | share of toolbox gain 124%
+  opus-bias         0.9 CI [-1.1,2.8] p=0.3735 | per defect n=6 p=0.469 | share of toolbox gain 88%
+  opus-loo          4.3 CI [1.0,7.8] p=0.0122 | per defect n=6 p=0.125 | share of toolbox gain 64%
+  opus-before      13.3 CI [8.9,17.7] p=0.0005 | per defect n=6 p=0.031 | share of toolbox gain 0%
+  opus share of toolbox gain 94% within 5 points below toolbox or better: 11 of 12
+== all 28
+  opus-toolbox      0.4 CI [nan,nan] p=0.7911 | per defect n=7 p=0.781 | share of toolbox gain 100%
+  opus-known        1.8 CI [nan,nan] p=0.1870 | per defect n=7 p=0.453 | share of toolbox gain 93%
+  opus-finetune    -0.6 CI [nan,nan] p=0.8028 | per defect n=7 p=0.953 | share of toolbox gain 105%
+  opus-bias         8.6 CI [nan,nan] p=0.0451 | per defect n=7 p=0.312 | share of toolbox gain 58%
+  opus-loo         11.1 CI [nan,nan] p=0.0007 | per defect n=7 p=0.062 | share of toolbox gain 45%
+  opus-before      19.8 CI [nan,nan] p=0.0000 | per defect n=7 p=0.016 | share of toolbox gain 0%
+  opus share of toolbox gain 102% within 5 points below toolbox or better: 24 of 28
+== all noD1 24
+  opus-toolbox     -1.6 CI [nan,nan] p=0.0865 | per defect n=6 p=0.469 | share of toolbox gain 100%
+  opus-known        0.1 CI [nan,nan] p=0.9434 | per defect n=6 p=0.906 | share of toolbox gain 89%
+  opus-finetune    -4.9 CI [nan,nan] p=0.0029 | per defect n=6 p=0.156 | share of toolbox gain 122%
+  opus-bias         0.6 CI [nan,nan] p=0.6551 | per defect n=6 p=0.625 | share of toolbox gain 85%
+  opus-loo          3.6 CI [nan,nan] p=0.0106 | per defect n=6 p=0.125 | share of toolbox gain 65%
+  opus-before      13.1 CI [nan,nan] p=0.0000 | per defect n=6 p=0.031 | share of toolbox gain 0%
+  opus share of toolbox gain 89% within 5 points below toolbox or better: 20 of 24
+(2, 3)
+d1 before 7.5 ref 67.0 opus 83.1 {'opus': 127, 'known': 100, 'finetune': 71, 'bias': 5, 'loo': 5}
+d2 before 74.2 ref 83.3 opus 82.9 {'opus': 96, 'known': 101, 'finetune': 107, 'bias': 102, 'loo': 39}
+d3 before 56.6 ref 76.6 opus 78.5 {'opus': 109, 'known': 104, 'finetune': 146, 'bias': 96, 'loo': 96}
+d4 before 54.2 ref 79.4 opus 74.8 {'opus': 82, 'known': 48, 'finetune': 105, 'bias': 93, 'loo': 27}
+d5 before 37.0 ref 49.3 opus 47.6 {'opus': 86, 'known': 86, 'finetune': 198, 'bias': 85, 'loo': 92}
+d6 before 61.0 ref 74.1 opus 73.9 {'opus': 98, 'known': 103, 'finetune': 104, 'bias': 91, 'loo': 100}
+d7 before 82.1 ref 86.8 opus 87.2 {'opus': 108, 'known': 103, 'finetune': 22, 'bias': 7, 'loo': 0}
+(1, 2, 3, 4)
+d1 before 21.2 ref 68.9 opus 81.4 {'opus': 126, 'known': 100, 'finetune': 74, 'bias': 8, 'loo': 8}
+d2 before 74.3 ref 82.7 opus 82.5 {'opus': 98, 'known': 104, 'finetune': 109, 'bias': 105, 'loo': 37}
+d3 before 55.7 ref 75.7 opus 76.0 {'opus': 102, 'known': 108, 'finetune': 150, 'bias': 97, 'loo': 97}
+d4 before 55.3 ref 80.3 opus 71.6 {'opus': 65, 'known': 56, 'finetune': 105, 'bias': 95, 'loo': 41}
+d5 before 38.6 ref 50.8 opus 49.1 {'opus': 86, 'known': 88, 'finetune': 187, 'bias': 85, 'loo': 91}
+d6 before 59.2 ref 72.9 opus 73.1 {'opus': 102, 'known': 103, 'finetune': 108, 'bias': 98, 'loo': 103}
+d7 before 77.8 ref 86.9 opus 87.3 {'opus': 103, 'known': 99, 'finetune': 55, 'bias': -7, 'loo': -8}
+best of two references per model: 74.18604727398204 1.2472153209109724 (np.float64(-2.452784679089029), np.float64(5.747215320910969)) 0.7108154296875
