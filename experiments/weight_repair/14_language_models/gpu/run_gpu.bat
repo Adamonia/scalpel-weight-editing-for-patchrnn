@@ -14,7 +14,7 @@ if not defined PY (
 echo Python: %PY%
 echo Running. The output goes to log.txt. Time: about 5 to 15 minutes.
 echo Python: %PY% > log.txt
-"%PY%" -u gpu_ft.py >> log.txt 2>&1
+"%PY%" -u gpu_ft.py %* >> log.txt 2>&1
 type log.txt
 exit /b 0
 :try

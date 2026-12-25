@@ -1,0 +1,22 @@
+Python: %USERPROFILE%\anaconda3\python.exe 
+2026-12-25 18:10:37.168475: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-25 18:10:37.879032: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+%USERPROFILE%\anaconda3\lib\site-packages\pandas\core\arrays\masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.5' currently installed).
+  from pandas.core import (
+smol 362 M weights before: diag 1.7 guard 1.0
+   {'part': 'all layers', 'lr': 0.0001, 'epochs': 10, 'diag': 100.0, 'guard': 42.0, 'seconds': 16.5}
+   {'part': 'all layers', 'lr': 0.0003, 'epochs': 10, 'diag': 100.0, 'guard': 45.33333333333333, 'seconds': 16.3}
+   {'part': 'all layers', 'lr': 0.001, 'epochs': 10, 'diag': 97.66666666666667, 'guard': 37.333333333333336, 'seconds': 16.2}
+   {'part': 'all layers', 'lr': 0.0001, 'epochs': 30, 'diag': 100.0, 'guard': 47.333333333333336, 'seconds': 46.2}
+   {'part': 'all layers', 'lr': 0.0003, 'epochs': 30, 'diag': 100.0, 'guard': 51.33333333333333, 'seconds': 46.8}
+   {'part': 'all layers', 'lr': 0.001, 'epochs': 30, 'diag': 100.0, 'guard': 44.333333333333336, 'seconds': 45.5}
+smol chosen: {'part': 'all layers', 'lr': 0.0003, 'epochs': 30, 'diag': 100.0, 'guard': 51.33333333333333, 'seconds': 46.8} 194.6 s 11.47 GB
+qwen 494 M weights before: diag 33.7 guard 39.0
+   {'part': 'all layers', 'lr': 1e-05, 'epochs': 10, 'diag': 100.0, 'guard': 68.0, 'seconds': 16.7}
+   {'part': 'all layers', 'lr': 3e-05, 'epochs': 10, 'diag': 100.0, 'guard': 67.0, 'seconds': 16.5}
+   {'part': 'all layers', 'lr': 0.0001, 'epochs': 10, 'diag': 100.0, 'guard': 62.0, 'seconds': 16.7}
+   {'part': 'all layers', 'lr': 1e-05, 'epochs': 30, 'diag': 100.0, 'guard': 68.66666666666667, 'seconds': 48.1}
+   {'part': 'all layers', 'lr': 3e-05, 'epochs': 30, 'diag': 100.0, 'guard': 66.33333333333333, 'seconds': 48.2}
+   {'part': 'all layers', 'lr': 0.0001, 'epochs': 30, 'diag': 100.0, 'guard': 56.666666666666664, 'seconds': 47.9}
+qwen chosen: {'part': 'all layers', 'lr': 1e-05, 'epochs': 30, 'diag': 100.0, 'guard': 68.66666666666667, 'seconds': 48.1} 197.1 s 15.09 GB
+ALL DONE

@@ -1,0 +1,25 @@
+Python: %USERPROFILE%\anaconda3\python.exe 
+2026-12-25 17:32:28.509806: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-25 17:32:29.455973: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+%USERPROFILE%\anaconda3\lib\site-packages\pandas\core\arrays\masked.py:61: UserWarning: Pandas requires version '1.3.6' or newer of 'bottleneck' (version '1.3.5' currently installed).
+  from pandas.core import (
+smol 362 M weights before: diag 1.7 guard 1.0
+   {'part': 'all layers', 'lr': 1e-05, 'epochs': 4, 'diag': 55.666666666666664, 'guard': 9.0, 'seconds': 11.8}
+   {'part': 'all layers', 'lr': 3e-05, 'epochs': 4, 'diag': 76.33333333333333, 'guard': 17.666666666666668, 'seconds': 11.5}
+   {'part': 'all layers', 'lr': 0.0001, 'epochs': 4, 'diag': 95.66666666666667, 'guard': 33.0, 'seconds': 11.4}
+   {'part': 'output layer only', 'lr': 0.001, 'epochs': 30, 'diag': 66.33333333333333, 'guard': 16.333333333333332, 'seconds': 2.4}
+   {'part': 'output layer only', 'lr': 0.003, 'epochs': 30, 'diag': 98.0, 'guard': 21.666666666666668, 'seconds': 2.4}
+   {'part': 'output layer only', 'lr': 0.01, 'epochs': 30, 'diag': 100.0, 'guard': 26.333333333333332, 'seconds': 2.4}
+smol chosen: {'part': 'all layers', 'lr': 0.0001, 'epochs': 4, 'diag': 95.66666666666667, 'guard': 33.0, 'seconds': 11.4} 52.2 s 11.46 GB
+%USERPROFILE%\anaconda3\lib\site-packages\huggingface_hub\file_download.py:143: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in %USERPROFILE%\.cache\huggingface\hub\models--Qwen--Qwen2.5-0.5B. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+qwen 494 M weights before: diag 33.7 guard 39.0
+   {'part': 'all layers', 'lr': 1e-05, 'epochs': 4, 'diag': 99.66666666666667, 'guard': 66.66666666666666, 'seconds': 10.2}
+   {'part': 'all layers', 'lr': 3e-05, 'epochs': 4, 'diag': 100.0, 'guard': 69.0, 'seconds': 10.0}
+   {'part': 'all layers', 'lr': 0.0001, 'epochs': 4, 'diag': 99.33333333333333, 'guard': 60.66666666666667, 'seconds': 10.2}
+   {'part': 'output layer only', 'lr': 0.001, 'epochs': 30, 'diag': 100.0, 'guard': 68.0, 'seconds': 2.2}
+   {'part': 'output layer only', 'lr': 0.003, 'epochs': 30, 'diag': 100.0, 'guard': 62.66666666666667, 'seconds': 2.2}
+   {'part': 'output layer only', 'lr': 0.01, 'epochs': 30, 'diag': 100.0, 'guard': 53.666666666666664, 'seconds': 2.2}
+qwen chosen: {'part': 'all layers', 'lr': 3e-05, 'epochs': 4, 'diag': 100.0, 'guard': 69.0, 'seconds': 10.0} 42.7 s 13.64 GB
+ALL DONE

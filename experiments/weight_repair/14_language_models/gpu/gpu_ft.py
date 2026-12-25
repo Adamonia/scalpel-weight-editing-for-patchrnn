@@ -9,6 +9,8 @@ import transformers
 HERE = Path(__file__).resolve().parent
 MODELS = {"smol": ("HuggingFaceTB/SmolLM2-360M", 5), "qwen": ("Qwen/Qwen2.5-0.5B", 7)}
 DEV = "cuda"
+MORE = "more" in sys.argv      # longer search: all layers, 10 and 30 epochs
+RATES = {"smol": (1e-4, 3e-4, 1e-3), "qwen": (1e-5, 3e-5, 1e-4)}
 
 def rounded(w, bits):
     """Round a matrix with one scale; the gradient goes through unchanged."""
@@ -51,13 +53,15 @@ def predict(net, X):
     with torch.no_grad(): return net.out(features(net, X)).argmax(1).cpu().numpy()
 
 def run(name):
-    d = json.loads((HERE / f"data_{name}.json").read_text()); X, y = d["tokens"], np.array(d["labels_first_600"])
-    t = torch.as_tensor(y[:300], device=DEV); net = Net(name).to(DEV).eval()
+    d = json.loads((HERE / f"data_{name}.json").read_text()); X, y = d["tokens"], np.array(d["labels_first_600"], dtype=np.int64)
+    t = torch.as_tensor(y[:300], dtype=torch.long, device=DEV); net = Net(name).to(DEV).eval()
     before = predict(net, X); acc = lambda p, a, b: 100 * float(np.mean(p[a:b] == y[a:b]))
     print(name, "%.0f M weights" % (sum(p.numel() for p in net.parameters()) / 1e6), "before: diag %.1f guard %.1f" % (acc(before, 0, 300), acc(before, 300, 600)), flush=True)
     start = {n: p.detach().cpu().clone() for n, p in net.named_parameters()}
     torch.cuda.reset_peak_memory_stats(); t0 = time.time(); best = None; log = []
-    for part, lr, ep in [("all layers", l, 4) for l in (1e-5, 3e-5, 1e-4)] + [("output layer only", l, 30) for l in (1e-3, 3e-3, 1e-2)]:
+    plan = [("all layers", l, 4) for l in (1e-5, 3e-5, 1e-4)] + [("output layer only", l, 30) for l in (1e-3, 3e-3, 1e-2)]
+    if MORE: plan = [("all layers", l, e) for e in (10, 30) for l in RATES[name]]
+    for part, lr, ep in plan:
         t1 = time.time(); head = part != "all layers"
         with torch.no_grad():
             for n, p in net.named_parameters(): p.copy_(start[n])
@@ -77,8 +81,8 @@ def run(name):
     r = dict(model=MODELS[name][0], bits=net.bits, gpu=torch.cuda.get_device_name(0), torch=torch.__version__, transformers=transformers.__version__,
              seconds_all_settings=round(time.time() - t0, 1), peak_GPU_GB=round(torch.cuda.max_memory_allocated() / 1e9, 2), settings=log, chosen=log[best[1]],
              pred_before=before.tolist(), pred=best[2].tolist())
-    (HERE / f"result_{name}.json").write_text(json.dumps(r)); print(name, "chosen:", r["chosen"], r["seconds_all_settings"], "s", r["peak_GPU_GB"], "GB", flush=True)
+    (HERE / f"result_{name}{'_more' if MORE else ''}.json").write_text(json.dumps(r)); print(name, "chosen:", r["chosen"], r["seconds_all_settings"], "s", r["peak_GPU_GB"], "GB", flush=True)
 
-for name in sys.argv[1:] or MODELS:
+for name in [a for a in sys.argv[1:] if a in MODELS] or MODELS:
     run(name); torch.cuda.empty_cache()
 print("ALL DONE", flush=True)
