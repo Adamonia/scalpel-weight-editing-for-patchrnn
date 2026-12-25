@@ -1,0 +1,1 @@
+{"tag": "C_3", "repair": "repair", "commit": "accepted", "parameters_edited": 18, "elements": 2389012, "orig": 52.889, "after": 79.0, "mcnemar": {"fixed": 274, "broken": 39, "p": 0.0}, "options_guard": {"repair": 0.8233333333333334}, "finetune": ["all", 0.0003, 30]}

@@ -1,0 +1,1 @@
+{"case": "l1_smol_0", "repair": "equalise", "options": 4, "cost": {"one pass over all texts": {"wall": 115.7, "cpu": 115.6, "peak_GB": 4.31}, "bias": {"wall": 0.6, "cpu": 0.6, "peak_GB": 4.31}, "known": {"wall": 365.7, "cpu": 365.6, "peak_GB": 4.31}}}

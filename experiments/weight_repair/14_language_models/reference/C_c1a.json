@@ -1,0 +1,1 @@
+{"case": "c1a", "known": "both", "toolbox": "both", "options": 8, "recipe": ["all layers", "1e-05", "4"], "cost": {"bias": {"wall": 4.1, "cpu": 4.1, "peak_GB": 2.38}, "known": {"wall": 82.0, "cpu": 81.7, "peak_GB": 2.38}, "toolbox": {"wall": 100.8, "cpu": 100.3, "peak_GB": 2.39}, "finetune": {"wall": 204.6, "cpu": 203.2, "peak_GB": 3.04, "settings": 3}}, "params": 3487816}

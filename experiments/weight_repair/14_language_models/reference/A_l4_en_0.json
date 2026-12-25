@@ -1,0 +1,1 @@
+{"case": "l4_en_0", "repair": "task vector x1.25 shift -0.5", "options": 20, "cost": {"one pass over all texts": {"wall": 50.6, "cpu": 50.2, "peak_GB": 2.22}, "bias": {"wall": 0.7, "cpu": 0.7, "peak_GB": 2.22}, "known": {"wall": 205.0, "cpu": 203.8, "peak_GB": 2.22}}}

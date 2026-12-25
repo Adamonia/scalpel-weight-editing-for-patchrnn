@@ -1,0 +1,1 @@
+{"case": "l1_en_0", "repair": "clip", "options": 3, "cost": {"one pass over all texts": {"wall": 66.6, "cpu": 65.0, "peak_GB": 1.69}, "bias": {"wall": 0.7, "cpu": 0.7, "peak_GB": 1.69}, "known": {"wall": 202.0, "cpu": 200.2, "peak_GB": 1.99}}}

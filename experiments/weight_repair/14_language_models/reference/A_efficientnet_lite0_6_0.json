@@ -1,0 +1,1 @@
+{"tag": "A_efficientnet_lite0_6_0", "repair": "both", "commit": "accepted", "parameters_edited": 97, "elements": 3132655, "orig": 0.75, "after": 47.25, "mcnemar": {"fixed": 186, "broken": 0, "p": 0.0}, "options_guard": {"equalize": 0.25, "bias": 0.29333333333333333, "both": 0.44}}

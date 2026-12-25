@@ -1,0 +1,2 @@
+SmolLM2 (5 bits): clip, holdout 7.1 %
+Qwen2.5 (7 bits): clip, holdout 9.5 %

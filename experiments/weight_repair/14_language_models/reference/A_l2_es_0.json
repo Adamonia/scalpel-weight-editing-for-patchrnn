@@ -1,0 +1,1 @@
+{"case": "l2_es_0", "repair": "prior 1", "options": 9, "cost": {"one pass over all texts": {"wall": 29.6, "cpu": 36.2, "peak_GB": 1.42}, "bias": {"wall": 0.6, "cpu": 0.6, "peak_GB": 1.42}, "known": {"wall": 32.0, "cpu": 40.4, "peak_GB": 1.42}}}

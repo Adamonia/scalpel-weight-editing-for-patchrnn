@@ -1,0 +1,1 @@
+{"case": "l3_es_1", "repair": "align 0 shift 1", "options": 24, "cost": {"one pass over all texts": {"wall": 24.2, "cpu": 36.2, "peak_GB": 1.42}, "bias": {"wall": 0.8, "cpu": 0.7, "peak_GB": 1.42}, "known": {"wall": 70.4, "cpu": 67.2, "peak_GB": 1.42}}}

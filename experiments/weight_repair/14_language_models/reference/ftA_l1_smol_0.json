@@ -1,0 +1,1 @@
+{"recipe": ["output layer only", "0.01", "30"], "cost": {"wall": 1002.6, "cpu": 1002.4, "peak_GB": 5.55}}
