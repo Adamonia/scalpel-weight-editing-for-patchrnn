@@ -1,0 +1,4 @@
+Defect: stored BatchNorm statistics do not fit the activations. f.1.running_var is about 11x too large (observed/stored median 0.09); downstream f.4, f.7, f.10 show smaller offsets.
+Likely origin: stale or miscalibrated statistics, e.g. from louder input; a training-input gain mismatch cannot be excluded.
+Change: recomputed running mean and variance of f.1, f.4, f.7, f.10 layer by layer from diag activations. Diag 34.0 to 45.0%, guard 32.0 to 51.3%.
+Caveat: repair is partial. Accuracy remains low, so another, unidentified defect may exist. No other weight anomaly was found.

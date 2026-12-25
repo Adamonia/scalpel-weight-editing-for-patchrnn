@@ -1,0 +1,4 @@
+Defect: per-channel weight ranges are badly mismatched (mostly depthwise; some channels over 20 times the median), so per-tensor 6-bit quantization erased small channels. Evidence: unquantized weights score 92% on diag, quantized 5.7%. blocks.0.0.conv_dw and conv_stem were most damaging.
+Likely origin: MobileNetV2's natural channel imbalance, deployed without quantization-aware preparation; no evidence of tampering.
+Changes: cross-layer equalization (ReLU6-safe) across convolutions and classifier; range clipping of outlier channels, mainly early and depthwise layers, chosen by agreement with the float model; bias correction. No labels used in computing edits.
+Result: diag 87%, guard 84.7%; not fully recovered.

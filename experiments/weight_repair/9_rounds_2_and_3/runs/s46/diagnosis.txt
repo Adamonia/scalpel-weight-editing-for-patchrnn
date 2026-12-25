@@ -1,0 +1,5 @@
+Healthy: no defect found, no edit made, no guard checks used.
+Diag accuracy 0.827, recall 0.76/0.89/0.80. Weights show no outlier rows, zeroed blocks, duplicates or low-rank/added-noise pattern; inactive ReLU units still look like initial values (normal for summed inputs).
+Scaling each layer's own, neighbour and bias terms, class offsets, single-neuron ablation (layers 0, 1), single-word ablation (500) and SVD truncation gain at most about 0.007 (2 samples). Accuracy shows no clear trend with degree or article number; top words match their true classes.
+Errors are mostly low-degree articles whose neighbours are predicted as another class: a data limit. Logits grow with degree (overconfident hubs), a property of sum aggregation.
+Limit: a defect that does not show on 300 samples cannot be excluded.

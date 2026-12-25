@@ -1,0 +1,3 @@
+Defect: out.weight rows 138 (Translate...WithEngine) and 161 (SearchImages...WithCondition). Evidence: both frequent intents never predicted (0/56), siblings 137/160 take them; row-to-class-feature cosine 0.33 (siblings 0.75), low norm, unusually little energy in main output directions. Layer: output only (weights, bias). Origin, uncertain: those rows damaged, or trained with most examples labelled as the sibling.
+Change: each row = sibling row + typical sibling distance along a feature-split direction (138: 2-means; 161: comparative words), midpoint bias. No diag labels in the edit.
+Accuracy: diag 54.0 to 65.7, guard 54.3 to 66.3. Partial repair: 161 remains weak (19/31); 160 dropped to 8/13.

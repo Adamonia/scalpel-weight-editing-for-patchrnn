@@ -1,0 +1,10 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "edit0.json"], "result": {"pending_edits": 27, "parameters_edited": 27, "n_elements_changed": 3853888}}
+{"call": ["apply", "edit1.json"], "result": {"pending_edits": 54, "parameters_edited": 27, "n_elements_changed": 12167}}
+{"call": ["apply", "edit2.json"], "result": {"pending_edits": 80, "parameters_edited": 26, "n_elements_changed": 2205952}}
+{"call": ["apply", "edit3.json"], "result": {"pending_edits": 106, "parameters_edited": 26, "n_elements_changed": 12617}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 106, "commits": 0, "guard_checks_left": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 5.7, "accuracy_after": 89.3, "fixed": 252, "broken": 1}, "guard": {"accuracy_before": 3.7, "accuracy_after": 86.7, "fixed": 249, "broken": 0}, "guard_checks_left": 9}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 106, "commits": 0, "guard_checks_left": 9}}
+{"call": ["commit", "Per-tensor 6-bit quantization with large channel range imbalance: cross-layer equalization, covariance-aware rounding, bias correction"], "result": {"diag": {"accuracy_before": 5.7, "accuracy_after": 89.3, "fixed": 252, "broken": 1}, "guard": {"accuracy_before": 3.7, "accuracy_after": 86.7, "fixed": 249, "broken": 0}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

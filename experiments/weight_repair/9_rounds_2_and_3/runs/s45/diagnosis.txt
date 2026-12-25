@@ -1,0 +1,5 @@
+Suspected defect, localised to block 2, not repaired. Diag accuracy 78.3%. Recall for Dress 46%, Coat 33%, Bag 48%, while Trouser, Sandal and Ankle boot reach 89-100%. Dress, Coat and Bag are under-predicted (11, 12, 14 predictions for 24, 30, 29 true samples).
+Evidence: BatchNorm running statistics match the data in blocks 0-1 (std ratio 0.9-1.06). In block 2 the second BN (body.2.b2) sees data std about 1.2x the stored value (up to 2.1x) and mean offsets up to one std; body.2.b1 is also off (0.82-1.27).
+Layers: body.2 main branch (c1, c2, BN b1, b2).
+Likely origin: block-2 conv weights changed after the BN statistics were fitted.
+Change: none. Recalibrating BN statistics and rescaling c2 rows in closed form both lowered diag accuracy, and I found no justified weight repair, so no edit was committed.

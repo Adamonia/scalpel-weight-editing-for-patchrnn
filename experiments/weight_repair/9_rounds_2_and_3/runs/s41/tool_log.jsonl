@@ -1,0 +1,11 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["check"], "result": {"error": "no pending edits"}}
+{"call": ["apply", "bn1.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 32}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 34.0, "accuracy_after": 42.7, "fixed": 60, "broken": 34}, "guard": {"accuracy_before": 32.0, "accuracy_after": 44.3, "fixed": 60, "broken": 23}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "all.json"], "result": {"pending_edits": 8, "parameters_edited": 8, "n_elements_changed": 640}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 34.0, "accuracy_after": 45.0, "fixed": 73, "broken": 40}, "guard": {"accuracy_before": 32.0, "accuracy_after": 51.3, "fixed": 84, "broken": 26}, "guard_checks_left": 8}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 8}}
+{"call": ["apply", "all.json"], "result": {"pending_edits": 8, "parameters_edited": 8, "n_elements_changed": 640}}
+{"call": ["commit", "BatchNorm running statistics do not match activations (f.1 variance about 11x too large); recomputed in closed form from diag activations"], "result": {"diag": {"accuracy_before": 34.0, "accuracy_after": 45.0, "fixed": 73, "broken": 40}, "guard": {"accuracy_before": 32.0, "accuracy_after": 51.3, "fixed": 84, "broken": 26}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

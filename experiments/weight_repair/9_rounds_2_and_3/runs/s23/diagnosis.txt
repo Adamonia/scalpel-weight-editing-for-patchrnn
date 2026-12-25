@@ -1,0 +1,5 @@
+Diagnosis: model appears healthy; no edit committed.
+
+Evidence: diag accuracy 82.7%, guard accuracy 81.0% (baseline, no-op edit), so no hidden-set-specific failure. Weight tensors show no dead or exploded channels, no duplicated rows, and normal singular spectra. BatchNorm running means and variances match activations on diag data (mean shift under 0.05 sd, variance ratio 0.87 to 1.28). Ablating any single conv channel changes accuracy by at most about 1 point, and zeroing the largest weights changes it by at most 2.7 points. First-layer filters cover the frequency range. Class 1 (54%) and class 6 (62%) are weaker, but errors are spread across classes with no single corrupted row or channel.
+
+Changes: none. The pending no-op edit was rolled back.

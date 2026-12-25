@@ -1,0 +1,4 @@
+Defect: body.2.sh.weight (last shortcut, 1x1 conv) carries a dominant all-positive rank-1 component: singular value 2.76 versus 1.71 next, both singular vectors non-negative, weight mean 0.054. Removing it cut diag loss 0.89 to 0.57; accuracy rose 75.3 to 79.0 (diag), 71.0 to 77.7 (guard).
+Likely origin: an additive positive offset or low-rank perturbation; I cannot tell which.
+Change: subtracted the top singular component of body.2.sh.weight; nothing else.
+Caveat: repair is probably partial. Coat is still mostly misclassified, and some other scalings still lower diag loss, but I found no cause that justifies editing them.

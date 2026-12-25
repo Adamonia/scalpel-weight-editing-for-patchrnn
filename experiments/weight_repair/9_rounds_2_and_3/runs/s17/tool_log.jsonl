@@ -1,0 +1,6 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "hyp_class1_bias.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 1}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 82.7, "accuracy_after": 83.7, "fixed": 5, "broken": 2}, "guard": {"accuracy_before": 81.0, "accuracy_after": 80.3, "fixed": 2, "broken": 4}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 9}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

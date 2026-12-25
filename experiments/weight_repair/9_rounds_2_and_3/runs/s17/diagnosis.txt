@@ -1,0 +1,4 @@
+Healthy: no weight defect found, no edit committed.
+Evidence: at all four BatchNorm layers, stored statistics match diag activations (mean shift at most 0.05 sd, median variance ratio about 1); recomputing them changes accuracy by at most 1 point. No dead, duplicated or outlier channels; spectra normal. Head rows have similar norms and align with their class features. Replacing any single channel by its mean, or changing any class offset or row scale, gives no clear gain.
+Weak point: digit 1 has recall 13/24, with errors spread over 4, 5, 7, 9. Raising its bias by 0.6 gave diag +1.0 but guard -0.7; rolled back.
+The 82.7% accuracy probably reflects limited training; a training-data cause cannot be excluded.

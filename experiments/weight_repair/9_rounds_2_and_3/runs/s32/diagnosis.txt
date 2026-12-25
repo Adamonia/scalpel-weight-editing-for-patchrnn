@@ -1,0 +1,7 @@
+Diagnosis: no defect found; the model appears healthy. No edits were made.
+
+Evidence: accuracy on the 300 diagnostic samples is 81.3% (per-class 60-97%, errors spread across pairs such as 2/3 and 1/4/5, with no single class dominating the predictions). Pre-BatchNorm activation means and variances match the stored running statistics in all four conv blocks (mean shift under 0.05 sd, variance ratio 0.83-1.09). No dead ReLU channels. BatchNorm gammas and betas are in normal ranges. Weight norms show no outlier filters, no duplicated or near-duplicate filters (max |cos| 0.50), and no zeroed rows. Ablating any single activation channel changes accuracy by at most about 2 points for the better and 22 points for the worse, which is consistent with a normal network.
+
+Layers checked: all conv blocks, BatchNorm buffers, and the output layer.
+
+Origin and change: none identified.

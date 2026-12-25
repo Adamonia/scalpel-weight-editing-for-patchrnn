@@ -1,0 +1,5 @@
+Defect: domain shift; stored BatchNorm statistics do not fit the data.
+Evidence: diag activation variance is only 0.09x the stored value at f.1 and f.4, 0.17x at f.7; f.10 means shift up to 1.25 sd. Quiet clips collapse to class 6. Weight norms and spectra look normal; no dead channels or single harmful channel found.
+Likely origin (inferred): training on recordings about 10x louder in power, probably other speakers or microphones. Gain alone (x3.3) gives only 38%, so the shift is not only loudness.
+Edit: running_mean and running_var of f.1, f.4, f.7, f.10 set to label-free diag statistics. No weights changed. Diag 34 to 45%, guard 32 to 51.3%.
+Partial repair: the features still separate digits poorly.

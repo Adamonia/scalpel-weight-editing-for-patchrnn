@@ -1,0 +1,4 @@
+Defect: the first BatchNorm (f.1) has a stored running variance about 10x the variance its conv output actually shows on the same inputs (per-channel ratio 8 to 22, median 10.2). Its running mean matches exactly. Downstream stored statistics were also off, by about 10x at f.4 and 6x at f.7; after the fix both are about 1.0, so the mismatch originates at f.1. Accuracy was 39% (guard 39%) and class 1 and 3 were never predicted.
+Layers: f.1 running_var only (32 values). Likely origin: corrupted or mis-scaled checkpoint buffer, or a first-conv scale error.
+Change: set f.1.running_var to the measured conv-output variance on the diagnostic inputs. Committed. Guard accuracy rose to 44%, diag to 42%.
+Caveat: the model is still weak, so a second defect is likely and I did not find it.

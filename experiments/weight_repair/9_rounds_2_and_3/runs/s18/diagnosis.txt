@@ -1,0 +1,5 @@
+Verdict: healthy; no defect found, no edit made.
+
+Evidence: diag accuracy 0.867, loss 0.441; temperature above 1 only raises loss. No node-degree group fails. Weight tensors show no zeroed, non-finite or isolated extreme values. No single hidden-unit ablation raises accuracy by more than 0.007. Rescaling or sign-flipping whole tensors gives no clear gain. Stronger units (24, 33, 37, 41) are useful: removing 24, 37 or 41 hurts, so they are not damage. Dead first-layer units and large activations on some nodes fit ordinary ReLU sum-aggregation training.
+
+Limits: subtle defects in small weight subsets could escape these checks. No guard check was used.

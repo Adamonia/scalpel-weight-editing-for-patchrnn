@@ -1,0 +1,8 @@
+{"call": ["apply", "e1.json"], "result": {"pending_edits": 2, "parameters_edited": 2, "n_elements_changed": 771}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 55.3, "accuracy_after": 73.7, "fixed": 59, "broken": 4}, "guard": {"accuracy_before": 51.7, "accuracy_after": 65.7, "fixed": 53, "broken": 11}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 2}}
+{"call": ["apply", "e2.json"], "result": {"pending_edits": 2, "parameters_edited": 2, "n_elements_changed": 771}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 55.3, "accuracy_after": 74.7, "fixed": 60, "broken": 2}, "guard": {"accuracy_before": 51.7, "accuracy_after": 67.3, "fixed": 54, "broken": 7}, "guard_checks_left": 8}}
+{"call": ["commit", "Classes 161, 138, 136 were merged into siblings 160, 137, 137: never predicted although hidden states separate them. Readout rows rebuilt from sibling row plus measured difference direction"], "result": {"diag": {"accuracy_before": 55.3, "accuracy_after": 74.7, "fixed": 60, "broken": 2}, "guard": {"accuracy_before": 51.7, "accuracy_after": 67.3, "fixed": 54, "broken": 7}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 2, "pending_edits": 0, "commits": 1, "guard_checks_left": 7}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

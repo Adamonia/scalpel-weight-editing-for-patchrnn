@@ -1,0 +1,5 @@
+{"call": ["apply", "e1.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 64.3, "accuracy_after": 73.3, "fixed": 55, "broken": 28}, "guard": {"accuracy_before": 63.7, "accuracy_after": 73.0, "fixed": 56, "broken": 28}, "guard_checks_left": 9}}
+{"call": ["commit", "Duration (col 51) is target leakage: unknown before the call, constant -1.07 (0 s) at use; its input column is set to zero = training mean"], "result": {"diag": {"accuracy_before": 64.3, "accuracy_after": 73.3, "fixed": 55, "broken": 28}, "guard": {"accuracy_before": 63.7, "accuracy_after": 73.0, "fixed": 56, "broken": 28}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

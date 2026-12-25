@@ -1,0 +1,5 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 4, "parameters_edited": 2, "n_elements_changed": 514}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 54.0, "accuracy_after": 65.7, "fixed": 43, "broken": 8}, "guard": {"accuracy_before": 54.3, "accuracy_after": 66.3, "fixed": 45, "broken": 9}, "guard_checks_left": 9}}
+{"call": ["commit", "Out rows 138 and 161 are far weaker than their sibling intents (never predicted); rebuilt from sibling row plus a feature split made without labels"], "result": {"diag": {"accuracy_before": 54.0, "accuracy_after": 65.7, "fixed": 43, "broken": 8}, "guard": {"accuracy_before": 54.3, "accuracy_after": 66.3, "fixed": 45, "broken": 9}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

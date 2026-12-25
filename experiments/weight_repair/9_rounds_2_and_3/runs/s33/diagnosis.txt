@@ -1,0 +1,4 @@
+Verdict: no defect found. The model is judged healthy, and no edits were committed.
+Evidence: weights.pt loads with no NaN values. The embedding table (20002 rows) has uniform row norms (3.9 to 5.7), with no zero, duplicated or mean-replaced rows. Attention q/k/v and output blocks have balanced norms across the 4 heads in both encoder layers. LayerNorm weights and biases are uniform; ablating the layer-1 norm2 scale changed accuracy by 0.3 points. Output rows show no copies (maximum cosine 0.6). Low-rank truncation of the output layer gave no consistent gain.
+Accuracy: 55.3% on diag, 51.7% on the guard set (no-op check).
+Errors are plausible near-duplicate intents: WithCondition and WithEngine classes are absorbed by their prefix classes. This looks like weak generalisation on noisy text, not injected damage. No cause was found that justifies an edit, so none was made. One guard check was used for a no-op baseline and then rolled back.

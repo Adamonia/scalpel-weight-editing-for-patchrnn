@@ -1,0 +1,5 @@
+Verdict: no defect found. The model is judged healthy, so no edits were made.
+
+Evidence: diag accuracy is 0.807, with balanced per-class accuracy (0.80, 0.84, 0.78). Ablating any single input column or hidden unit changes accuracy by at most 2 points, which is noise on 300 samples. Scaling each layer's own or neighbour weights gives at most about 3 points, with no sharp optimum. No NaNs, zero tensors, duplicated rows or sentinel values. Layer 1 has 13 near-dead units (active on under 3% of nodes). Their weights still have initialisation-scale norms (about 0.54 to 0.67), while trained units reach about 1.0. This fits natural dead ReLUs from training rather than an injected edit.
+
+Layers checked: all three. Edits committed: none. Guard checks used: 0.

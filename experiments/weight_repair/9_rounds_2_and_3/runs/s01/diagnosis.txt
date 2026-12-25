@@ -1,0 +1,5 @@
+Verdict: no committed repair. The model is treated as healthy, with uncertainty.
+
+Evidence: diag accuracy is 75.3%. Coat recall is 13%, mostly predicted as Pullover, and Pullover is over-predicted (69 vs 39 true). The head maps the Coat class-mean feature to Pullover. Checks found no clear cause: no dead channels, no duplicate or low-rank filters, no outlier weights or BN gammas, and no BN running-stat mismatch that recalibration fixes (accuracy fell). Scaling the last block, removing the Coat direction from the Pullover row, and Coat bias shifts moved accuracy by under 1.5 points. Single-channel mean ablations never recovered Coat recall.
+
+Layers: fc head and last block (body.2) show the strongest anomalies, but no edit was justified. Origin unknown. No edits were made, so no guard checks were used.

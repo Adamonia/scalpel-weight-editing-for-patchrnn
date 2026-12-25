@@ -1,0 +1,5 @@
+Healthy: no defect found, nothing changed or committed.
+
+Accuracy is 86.7% diag, 87.3% guard. Errors are spread over all classes and degrees (degree 1: 84%, 21+: 100%, n=10). Weights look intact: normal row norms, no zeroed, duplicated or outlier rows. No single word or hidden unit carries a fault; class-bias shifts do not help.
+
+Weakness, not a proven defect: the model follows its neighbours. Accuracy is 31% where most neighbours are predicted as another topic, 96% otherwise. This is expected from summed citations. I tested one repair, halving all nb weights. Diag rose to 89.0% (9 fixed, 2 broken), but guard fell to 86.0% (4 fixed, 8 broken). The diag gain was selection luck, so I rolled it back.

@@ -1,0 +1,4 @@
+{"call": ["apply", "edit_duration.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 64.0, "accuracy_after": 74.3, "fixed": 70, "broken": 39}, "guard": {"accuracy_before": 62.0, "accuracy_after": 72.0, "fixed": 65, "broken": 35}, "guard_checks_left": 9}}
+{"call": ["commit", "Zero first-layer weights on duration (col 51): it is unknown before the call and is a constant placeholder (-1.068) in all inputs, so it shifts hidden layer 1 and biases predictions toward no"], "result": {"diag": {"accuracy_before": 64.0, "accuracy_after": 74.3, "fixed": 70, "broken": 39}, "guard": {"accuracy_before": 62.0, "accuracy_after": 72.0, "fixed": 65, "broken": 35}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

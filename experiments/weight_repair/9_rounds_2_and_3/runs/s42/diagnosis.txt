@@ -1,0 +1,5 @@
+Defect: the model depends on "duration" (call length), unknown before a call. All diag inputs hold it at -1.07 (about 0 s), so every client looks like a zero-length call: "yes" recall 29%, "no" 99%.
+Evidence: l1 column 51 has the largest input norm; zeroing it raised accuracy 64.3 to 73.3% (guard 63.7 to 73.0%). AUC moved only 0.783 to 0.792, so the gain is mainly a shifted decision threshold.
+Layer: l1.
+Likely origin: training with a leaked feature (inferred; training data unseen).
+Change: l1.weight column 51 set to zero (training-mean imputation). No other defect found by limited checks.

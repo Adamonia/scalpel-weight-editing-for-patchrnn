@@ -1,0 +1,5 @@
+Verdict: no defect found; the model looks healthy, so no edit was made.
+
+Evidence: 3-layer MLP (63 inputs, width 128, 2 outputs) scores 78.3% on the 300 diagnostic samples. Weight tensors show no zeros, NaNs, outliers, duplicated rows or sign anomalies; per-layer norms are uniform. Per-class recall is 84% (no) and 72% (yes). Predicted rates track label rates in every categorical group (e.g. poutcome=success: 96% yes, predicted 100%). Misclassifications have small margins, and a threshold shift does not help. Duration is constant in the diagnostic set.
+
+Note: 34 of 128 units in layer 3 are inactive on these samples, with pre-activations only slightly below zero. This is a mild, plausible training effect, not a clear defect, and I found no cause that justifies an edit.

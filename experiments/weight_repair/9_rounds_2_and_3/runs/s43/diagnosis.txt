@@ -1,0 +1,5 @@
+Diagnosis: no defect found, model judged healthy, no edits committed.
+
+Evidence: diag accuracy 0.827 (248/300). No NaN or extreme entries. Input-column norms are uniform (max 0.50, 99th percentile 0.43). Single-feature ablation over all 500 inputs moves accuracy by at most 2 samples, so no trojan feature. Five layer-1 units (21, 22, 24, 40, 46) have inflated input rows and matching outgoing columns in layer 2. Rescaling them to median norm, or by 0.5 or 0.33, left accuracy at 0.82-0.83, so they are not the cause of the errors. Output biases are normal. Class 2 errors go mostly to class 1 (21 of 129), with no degree dependence. Dead units (6 in layer 1, 8 in layer 2) have ordinary biases and were left unchanged.
+
+Layers: none localised. Origin: likely normal training with sum aggregation, where hub degree drives some activations.

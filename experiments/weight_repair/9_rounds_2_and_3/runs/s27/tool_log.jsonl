@@ -1,0 +1,4 @@
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 120, "parameters_edited": 100, "n_elements_changed": 4725001}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 8.0, "accuracy_after": 85.3, "fixed": 233, "broken": 1}, "guard": {"accuracy_before": 10.0, "accuracy_after": 82.7, "fixed": 220, "broken": 2}, "guard_checks_left": 9}}
+{"call": ["commit", "Per-tensor 6-bit quantisation error from unequal channel ranges after BN merging; cross-layer equalisation, input-aware rounding and bias correction restore the unquantised function"], "result": {"diag": {"accuracy_before": 8.0, "accuracy_after": 85.3, "fixed": 233, "broken": 1}, "guard": {"accuracy_before": 10.0, "accuracy_after": 82.7, "fixed": 220, "broken": 2}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

@@ -1,0 +1,2 @@
+{"call": ["check"], "result": {"error": "no pending edits"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

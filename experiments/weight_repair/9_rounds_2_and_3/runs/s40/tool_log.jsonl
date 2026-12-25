@@ -1,0 +1,5 @@
+{"call": ["apply", "recal_edits.json"], "result": {"pending_edits": 8, "parameters_edited": 8, "n_elements_changed": 640}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 8, "commits": 0, "guard_checks_left": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 34.0, "accuracy_after": 45.0, "fixed": 73, "broken": 40}, "guard": {"accuracy_before": 32.0, "accuracy_after": 51.3, "fixed": 84, "broken": 26}, "guard_checks_left": 9}}
+{"call": ["commit", "BatchNorm running mean and variance in the four conv blocks disagree with the activations the stored weights produce on 300 unlabelled inputs (layer 0 variance off by about 11x, propagating to layers 1 to 3); reset the buffers to measured batch statistics"], "result": {"diag": {"accuracy_before": 34.0, "accuracy_after": 45.0, "fixed": 73, "broken": 40}, "guard": {"accuracy_before": 32.0, "accuracy_after": 51.3, "fixed": 84, "broken": 26}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

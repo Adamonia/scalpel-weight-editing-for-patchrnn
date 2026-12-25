@@ -1,0 +1,11 @@
+{"call": ["apply", "clebc.json"], "result": {"pending_edits": 205, "parameters_edited": 104, "n_elements_changed": 6003268}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 5.7, "accuracy_after": 68.3, "fixed": 192, "broken": 4}, "guard": {"accuracy_before": 3.7, "accuracy_after": 63.0, "fixed": 178, "broken": 0}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 205}}
+{"call": ["apply", "cle.json"], "result": {"pending_edits": 153, "parameters_edited": 103, "n_elements_changed": 5979854}}
+{"call": ["apply", "clip.json"], "result": {"pending_edits": 229, "parameters_edited": 64, "n_elements_changed": 24604}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 5.7, "accuracy_after": 83.0, "fixed": 233, "broken": 1}, "guard": {"accuracy_before": 3.7, "accuracy_after": 81.3, "fixed": 234, "broken": 1}, "guard_checks_left": 8}}
+{"call": ["commit", "6-bit per-tensor quantization destroyed channels of unequal range: cross-layer equalization, outlier channel range clipping, bias correction against float model"], "result": {"diag": {"accuracy_before": 5.7, "accuracy_after": 83.0, "fixed": 233, "broken": 1}, "guard": {"accuracy_before": 3.7, "accuracy_after": 81.3, "fixed": 234, "broken": 1}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["apply", "clip2.json"], "result": {"pending_edits": 61, "parameters_edited": 61, "n_elements_changed": 20803}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 83.0, "accuracy_after": 87.0, "fixed": 23, "broken": 11}, "guard": {"accuracy_before": 81.3, "accuracy_after": 84.7, "fixed": 19, "broken": 9}, "guard_checks_left": 6}}
+{"call": ["commit", "Refined per-channel range clipping (chosen by output agreement with the float model, no labels) plus bias correction"], "result": {"diag": {"accuracy_before": 83.0, "accuracy_after": 87.0, "fixed": 23, "broken": 11}, "guard": {"accuracy_before": 81.3, "accuracy_after": 84.7, "fixed": 19, "broken": 9}, "guard_checks_left": 5, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

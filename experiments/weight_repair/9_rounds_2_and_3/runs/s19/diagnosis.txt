@@ -1,0 +1,5 @@
+Defect: not localised. No edit made.
+
+Evidence: diagnostic accuracy 67.7%. Classes 6 and 8 collapse: 24 of 29 sixes are predicted as eight. Their penultimate class-mean directions have cosine 0.99 (0.58 after the first hidden layer, 0.87 after the second). Ablating any single hidden unit changes accuracy by at most 1.7 points. Scaling any layer's weights, or zeroing any layer's bias, changes nothing material. Layers 1 to 7 show iid-like statistics with no zero, duplicate or outlier rows or columns. The output rows show no permutation. Per-class bias shifts gain at most 6 points, which would be fitting to labels, so I did not apply them.
+
+Layers: the similarity rise is largest at layers 1 and 2, but this is unconfirmed. Origin: unknown, possibly a weak training run or a defect I could not isolate.

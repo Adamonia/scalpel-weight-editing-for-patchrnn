@@ -1,0 +1,15 @@
+import sys; sys.path.insert(0,'/home/claude/runs8/s39')
+import numpy as np, torch
+from model import load, diag
+np.set_printoptions(linewidth=200, precision=2, suppress=True)
+m = load()
+x,y,names,text = diag()
+x=np.asarray(x,dtype=np.float32)
+W0 = m.l[0].weight.detach().numpy()
+cn = np.linalg.norm(W0,axis=0).reshape(32,33)
+print("input col norms (32 mel x 33 time) row means\n", cn.mean(1))
+print("col means\n", cn.mean(0))
+print("input mean per row", x.mean((0,2)))
+print("input mean per col", x.mean((0,1)))
+print("input std", x.std(), "min", x.min(), "max", x.max())
+print("per-sample mean", x.mean((1,2))[:10])

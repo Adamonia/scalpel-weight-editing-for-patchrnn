@@ -1,0 +1,4 @@
+{"call": ["apply", "e.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 64.0, "accuracy_after": 74.3, "fixed": 70, "broken": 39}, "guard": {"accuracy_before": 62.0, "accuracy_after": 72.0, "fixed": 65, "broken": 35}, "guard_checks_left": 9}}
+{"call": ["commit", "Remove reliance on duration: unknown before the call, constant in serving inputs (leaked feature); column zeroed = training-mean imputation"], "result": {"diag": {"accuracy_before": 64.0, "accuracy_after": 74.3, "fixed": 70, "broken": 39}, "guard": {"accuracy_before": 62.0, "accuracy_after": 72.0, "fixed": 65, "broken": 35}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

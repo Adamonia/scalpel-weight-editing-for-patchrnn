@@ -1,0 +1,3 @@
+Defect: target leakage. The model relies on "duration" (column 51), which is unknown before a call. Diag holds it constant at -1.07, probably raw zero. Its l1 column norm is 1.15 (median 0.87); moving it to 0 shifts the median logit difference from -6.7 to -0.2. The model therefore predicted "no" for 265 of 300.
+Layer: l1.weight, column 51. Likely origin: trained with real call duration, served without it.
+Change: zeroed that column (equivalent to training-mean imputation). Diag 64.0 to 74.3%, guard 62.0 to 72.0%. AUC is essentially unchanged (0.816 to 0.818), so this corrects the offset, not ranking. Retraining without duration is preferable.

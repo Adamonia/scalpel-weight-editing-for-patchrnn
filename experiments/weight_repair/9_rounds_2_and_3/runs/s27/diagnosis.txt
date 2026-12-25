@@ -1,0 +1,5 @@
+Defect: 6-bit per-tensor quantisation, not corrupted weights. The same weights without rounding score 89.7% on diag; as stored, 8%.
+Origin: batch norm was merged into the convolutions without range equalisation. Channel ranges then differ up to 25x inside one tensor, so small channels lose their values and output means shift.
+Layers: all are affected; quantising one layer alone hurts most in blocks.0.0.conv_dw, blocks.1.1.conv_dw, blocks.1.0.conv_pw and conv_stem.
+Repair, without labels or gradients: cross-layer equalisation (function-preserving, ReLU6 limits respected, residual groups tied), covariance-based choice of rounding in 30 layers, and sequential bias correction in all layers.
+Result: diag 8.0 to 85.3%, guard 10.0 to 82.7%. A small quantisation loss remains.

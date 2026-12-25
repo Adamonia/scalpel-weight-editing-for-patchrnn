@@ -1,0 +1,6 @@
+{"call": ["apply", "e_zero.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 64.0, "accuracy_after": 74.3, "fixed": 70, "broken": 39}, "guard": {"accuracy_before": 62.0, "accuracy_after": 72.0, "fixed": 65, "broken": 35}, "guard_checks_left": 9}}
+{"call": ["apply", "e_bias.json"], "result": {"pending_edits": 2, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["commit", "duration (column 51) is unknown before the call and constant at -1.07 in use; its weights are removed and the effect of a typical call length (-0.3 sd) is folded into l1.bias"], "result": {"diag": {"accuracy_before": 64.0, "accuracy_after": 79.0, "fixed": 57, "broken": 12}, "guard": {"accuracy_before": 62.0, "accuracy_after": 71.3, "fixed": 47, "broken": 19}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 2, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

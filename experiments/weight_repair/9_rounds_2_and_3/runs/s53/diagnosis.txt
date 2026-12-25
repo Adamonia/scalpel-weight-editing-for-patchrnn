@@ -1,0 +1,5 @@
+Defect: the neighbour sums are too large, in all three layers (nb.0, nb.1, nb.2).
+Evidence: logits grow with node degree (mean size 10 at degree 1, 537 above degree 32). Diag cross-entropy is 6.37. The unchanged weights with averaged neighbours give 0.45 and 261/300 correct instead of 249; with 1-5 sampled neighbours 0.5-0.7. Errors were concentrated at degree 4-16.
+Likely origin (inferred, not proven): training used averaged or few sampled neighbours, but the model now sums all neighbours.
+Change: the three nb weights were multiplied by 0.35, chosen from a scale sweep on diag plus agreement with the averaged/sampled versions. Accuracy: diag 83.0 to 86.3, guard 82.7 to 89.7.
+Limit: one constant cannot fully correct very high-degree nodes.

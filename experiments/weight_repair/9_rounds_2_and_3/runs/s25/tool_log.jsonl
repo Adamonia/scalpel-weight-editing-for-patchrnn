@@ -1,0 +1,9 @@
+{"call": ["apply", "e_labelfree.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 193}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 54.0, "accuracy_after": 73.7, "fixed": 84, "broken": 25}, "guard": {"accuracy_before": 54.3, "accuracy_after": 70.0, "fixed": 81, "broken": 34}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e_top_match10.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 193}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 54.0, "accuracy_after": 80.7, "fixed": 95, "broken": 15}, "guard": {"accuracy_before": 54.3, "accuracy_after": 77.3, "fixed": 92, "broken": 23}, "guard_checks_left": 8}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e_top_match10.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 193}}
+{"call": ["commit", "Head/tail class imbalance: tail classes have low logit ceilings and are absorbed by frequent sibling intents; per-class log-prior correction in out.bias"], "result": {"diag": {"accuracy_before": 54.0, "accuracy_after": 80.7, "fixed": 95, "broken": 15}, "guard": {"accuracy_before": 54.3, "accuracy_after": 77.3, "fixed": 92, "broken": 23}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

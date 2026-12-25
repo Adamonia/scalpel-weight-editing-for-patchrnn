@@ -1,0 +1,4 @@
+Defect: the model is damaged. Accuracy on the 300 diagnostic samples is 56%. Digits 1, 4, 7 and 8 fail (8 is always read as 6, 4 as 1, 1 as 5, 7 as 0).
+Evidence: the hidden stack separates classes well (centroid accuracy 0.72-0.78 in every hidden layer, and 27/29 for class 8 in the last hidden layer). The collapse happens in the output layer (l.8). Output row 7 is anomalous: its cosine with the class-7 feature direction is 0.27, against 0.58-0.77 for the other rows, and its readout columns are anticorrelated with class-7 features (-0.63, versus about 0 for the other classes). Rows 6 and 8 have cosine 0.57.
+Origin: probably a corrupted output-layer row, but I could not recover the original values.
+Change: none committed. Repairing row 7 needs the original values, and a closed-form fit from labels is not allowed.

@@ -1,0 +1,4 @@
+Defect: class-prior (long-tail) bias in the output layer. No tensor looks corrupted. About half of the intents have low own-logits (2-6) and near 0-15% recall; the others reach 8-11 with over 90%. Errors go to a frequent sibling: all 31 "...AndWithCondition" to "...WithWidthAndWithHeight", all 25 "...WithEngine" to "TranslateTextFromLanguageToLanguage", by a nearly constant margin of 4-6 logits. True class is in the top 3 for 87%.
+Likely origin (inferred): imbalanced training data, with many intents undersampled.
+Edit: out.bias only. A closed-form logit adjustment removes the head-class advantage, then matches class shares to smoothed diag label frequencies (uses diag labels; diag score is optimistic). Encoder and embeddings unchanged.
+Result: diag 54.0 to 80.7, guard 54.3 to 77.3. Weak tail features remain unrepaired.

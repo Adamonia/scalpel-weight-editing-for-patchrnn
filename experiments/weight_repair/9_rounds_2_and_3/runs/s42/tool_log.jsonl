@@ -1,0 +1,4 @@
+{"call": ["apply", "e.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 64.3, "accuracy_after": 73.3, "fixed": 55, "broken": 28}, "guard": {"accuracy_before": 63.7, "accuracy_after": 73.0, "fixed": 56, "broken": 28}, "guard_checks_left": 9}}
+{"call": ["commit", "Duration is unknown before a call (fed as a constant 0 s) but the model relies on it; set its l1 input column to zero (training-mean imputation)"], "result": {"diag": {"accuracy_before": 64.3, "accuracy_after": 73.3, "fixed": 55, "broken": 28}, "guard": {"accuracy_before": 63.7, "accuracy_after": 73.0, "fixed": 56, "broken": 28}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

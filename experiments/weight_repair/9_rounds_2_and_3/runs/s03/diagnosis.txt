@@ -1,0 +1,5 @@
+Defect: target leakage through "duration" (column 51). Call length is unknown before a call; all 300 diag samples hold -1.07 (zero seconds). The model reads this as a strong "no": mean logit margin -5.9, only 12% predicted yes (45% true), yes-recall 23%, although AUC is 0.82.
+Layer: l1, weight column 51. No other column ablation helped comparably.
+Likely origin: training with the real duration, not later weight damage.
+Edit: l1.weight[:,51] set to 0; -0.3 times the old column added to l1.bias (assumed typical call, as duration is right-skewed; a diag scan also informed this value).
+Result: diag 64.0 to 79.0%, guard 62.0 to 71.3%. Zeroing alone gave 74.3% and 72.0%, so the bias term has no proven guard benefit.

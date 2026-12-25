@@ -1,0 +1,4 @@
+Defective; no sign of local corruption: norms, spectra and units are smooth.
+Evidence: class 6 is never predicted (24/29 become 8), class 7 only 3/29; 9, 0, 3, 8 are over-predicted. Activation dimension falls from 7.6 (layer 0 output) to 2.3; 5-NN accuracy falls from 87% to 75%. Layers l.1-l.7 pass mainly two directions.
+Likely origin (inferred, not proven): training. A plain 8-layer MLP was undertrained or unstable, with rank collapse; class imbalance is not excluded.
+Edits: (1) l.8.bias offsets, matching mean softmax to diag class frequencies (label counts used); guard 62.7 to 77.3. (2) singular directions 3-5 of l.1-l.7 x1.2, gain chosen on diag from about 60 variants, offsets re-measured; guard 81.7. This compensates; lost information is not restored.

@@ -1,0 +1,3 @@
+Verdict: no defect found, model judged healthy, no edits committed.
+
+Evidence: diag accuracy 0.713 (class no 0.79, yes 0.64), AUC about 0.77. This fits a pre-call bank model with duration absent (duration is constant in the diag data, as expected). Weight matrices show no outliers: max |w| 0.27, no duplicated or zeroed rows, uniform row and column norms. Layer 3 has 28 dead units and layer 2 has 2. Their incoming rows and outgoing output columns keep default-init magnitudes (row norm about 0.58, abs mean 0.045 versus 0.052 for trained units). This is the signature of units dead from initialization that never received gradient, not of damage. No cause for an edit was found, so none was made.

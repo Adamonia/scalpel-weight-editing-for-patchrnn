@@ -1,0 +1,5 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 132, "parameters_edited": 100, "n_elements_changed": 7344150}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 8.0, "accuracy_after": 86.3, "fixed": 235, "broken": 0}, "guard": {"accuracy_before": 10.0, "accuracy_after": 85.0, "fixed": 227, "broken": 2}, "guard_checks_left": 9}}
+{"call": ["commit", "Per-tensor 6-bit scales with imbalanced channel ranges: cross-layer equalization plus closed-form bias correction"], "result": {"diag": {"accuracy_before": 8.0, "accuracy_after": 86.3, "fixed": 235, "broken": 0}, "guard": {"accuracy_before": 10.0, "accuracy_after": 85.0, "fixed": 227, "broken": 2}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

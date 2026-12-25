@@ -1,0 +1,4 @@
+Defect: skewed class prior in the logits (output layer l.8). Digits 1, 4, 7, 8 were almost never predicted (recall 0-8%), yet 4/1, 8/6, 7/0 stay separable (AUC 0.92-0.97). Mean softmax: 7=0.01, 4=0.03, but 9=0.17, 0=0.15.
+Likely origin (inferred, not proven): class-imbalanced or stopped-early training. No single corrupted layer, row or unit was found. Hidden layers l.1-l.7 are strongly low-rank (about 5 strong directions), consistent with heavy weight decay in a deep plain MLP; 1/5 are nearly merged there. This was not repaired.
+Change: only l.8.bias, ten offsets computed without labels so that mean softmax is uniform (7 +2.4, 4 +1.7, 9 -2.2, 0 -1.8).
+Result: diag 56.3 to 77.7%, guard 54.7 to 74.0%.

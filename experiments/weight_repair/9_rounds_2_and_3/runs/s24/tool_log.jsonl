@@ -1,0 +1,9 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "e1.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 75.3, "accuracy_after": 82.3, "fixed": 30, "broken": 9}, "guard": {"accuracy_before": 71.0, "accuracy_after": 83.7, "fixed": 42, "broken": 4}, "guard_checks_left": 9}}
+{"call": ["apply", "e2.json"], "result": {"pending_edits": 2, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 75.3, "accuracy_after": 85.3, "fixed": 46, "broken": 16}, "guard": {"accuracy_before": 71.0, "accuracy_after": 84.7, "fixed": 53, "broken": 12}, "guard_checks_left": 8}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 2, "commits": 0, "guard_checks_left": 8}}
+{"call": ["commit", "Training class prior was long-tailed (recovered from BatchNorm running statistics); fc.bias corrected by -1.5*log(prior)"], "result": {"diag": {"accuracy_before": 75.3, "accuracy_after": 85.3, "fixed": 46, "broken": 16}, "guard": {"accuracy_before": 71.0, "accuracy_after": 84.7, "fixed": 53, "broken": 12}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 2, "pending_edits": 0, "commits": 1, "guard_checks_left": 7}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

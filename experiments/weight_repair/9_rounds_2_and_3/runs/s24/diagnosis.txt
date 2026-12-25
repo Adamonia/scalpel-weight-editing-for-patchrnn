@@ -1,0 +1,4 @@
+Defect: long-tailed class prior from training, not local weight corruption. Evidence: BatchNorm running means (blocks 1-2) do not match balanced data. NNLS mixing of class means fits them (residual 2.35 to 0.18 in block 2): Pullover .38, T-shirt .24, Sneaker .13, Shirt .12, Ankle boot .06, Dress/Coat/Sandal about .02, Trouser/Bag about 0. Rare classes leak into frequent ones (Coat recall .13, Bag .52). No abnormal filters found.
+Layers: effect in fc; statistics visible in body.1-body.2 BatchNorm.
+Likely origin: imbalanced training set, ratio about 100 (assumed, geometric).
+Change: fc.bias minus 1.5*log(prior), centred. Strength 1.5 chosen from 0.5-2 on diag, 1 and 1.5 on guard. Diag 75.3 to 85.3, guard 71.0 to 84.7. BatchNorm recalibration was worse.

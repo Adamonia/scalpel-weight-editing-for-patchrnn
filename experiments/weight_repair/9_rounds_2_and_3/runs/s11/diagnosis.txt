@@ -1,0 +1,5 @@
+Defect: the neighbour path is too strong; its unnormalised sums grow with node degree. Median logit margin rises from 9.8 (degree 1) to 186 (degree above 40); mean logits drift towards class 0. Diag accuracy is 84% below degree 5, 71% above. Replacing sums by means at run time gives 86.7%.
+Layers: nb.0, nb.1, nb.2; no single corrupted unit identified.
+Likely origin (inferred, not proven): sum aggregation learned without degree normalisation.
+Change: all three nb weights scaled by 0.2224 = 1/mean degree. About 60 variants were compared on diag; this value comes from the graph, not from the best score.
+Result: diag 80.7 to 86.3 (McNemar p=0.008, uncorrected), guard 82.0 to 86.3. High-degree nodes remain weaker (77.5%).

@@ -1,0 +1,6 @@
+{"call": ["apply", "e1.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 78.3, "accuracy_after": 86.7, "fixed": 30, "broken": 5}, "guard": {"accuracy_before": 75.7, "accuracy_after": 82.3, "fixed": 32, "broken": 12}, "guard_checks_left": 9}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 1, "commits": 0, "guard_checks_left": 9}}
+{"call": ["commit", "Long-tailed training prior, estimated from stored BatchNorm statistics; logit adjustment -log(prior) on fc.bias"], "result": {"diag": {"accuracy_before": 78.3, "accuracy_after": 86.7, "fixed": 30, "broken": 5}, "guard": {"accuracy_before": 75.7, "accuracy_after": 82.3, "fixed": 32, "broken": 12}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

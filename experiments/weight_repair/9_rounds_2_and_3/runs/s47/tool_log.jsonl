@@ -1,0 +1,4 @@
+{"call": ["apply", "edit1.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 56.3, "accuracy_after": 77.7, "fixed": 88, "broken": 24}, "guard": {"accuracy_before": 54.7, "accuracy_after": 74.0, "fixed": 81, "broken": 23}, "guard_checks_left": 9}}
+{"call": ["commit", "Class-prior offset in logits: mean softmax far from uniform (7: .01, 4: .03, 9: .17, 0: .15) while classes stay rank-separable; output bias shifted label-free to a uniform prior"], "result": {"diag": {"accuracy_before": 56.3, "accuracy_after": 77.7, "fixed": 88, "broken": 24}, "guard": {"accuracy_before": 54.7, "accuracy_after": 74.0, "fixed": 81, "broken": 23}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

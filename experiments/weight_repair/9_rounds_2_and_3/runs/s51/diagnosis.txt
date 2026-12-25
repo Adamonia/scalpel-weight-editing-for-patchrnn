@@ -1,0 +1,5 @@
+Defect: the float weights are healthy (92.0% on diag), but 6-bit storage with one scale per tensor destroys them (5.7%; 8-bit gives 84%). Row ranges inside a tensor differ up to 24x, so narrow channels round to almost zero and activation means shift.
+Layers: all; worst are conv_stem and blocks.0.0.conv_dw (alone 77.7% and 59.3%), then blocks.3.2.conv_dw.
+Likely origin: batch norm merged into depthwise-separable convolutions, then per-tensor low-bit quantization without range equalization.
+Repair, label-free and closed-form: cross-layer channel equalization within ReLU6 limits, slight range narrowing in the first two layers, covariance-aware rounding to the 6-bit grid, bias correction from activation means. Edited all weights and biases.
+Result: diag 89.3%, guard 3.7% to 86.7%. A small quantization loss remains.

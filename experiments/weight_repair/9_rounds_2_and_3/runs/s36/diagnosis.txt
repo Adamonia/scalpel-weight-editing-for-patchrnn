@@ -1,0 +1,5 @@
+Defect: class-imbalanced (long-tailed) training; the weights are not corrupted.
+Evidence: diag accuracy 78.3%; Coat, Dress and Bag recall 0.33-0.48. Stored BatchNorm statistics differ from balanced data in all layers, most in body.2.b2 (shift to 0.97 SD, variance ratio to 4.5). One class mixture explains them (body.2.b2 mean residual 0.41 to 0.04): Ankle boot 0.45, Shirt 0.28, T-shirt 0.11, Pullover 0.10, Trouser 0.03, Coat 0.03, others near 0.
+Layers: bias is expressed in fc; weight norms and spectra show no local damage.
+Likely origin: training data with a skewed class distribution.
+Change: only fc.bias, added -log(prior), centred, prior floor 0.01 (chosen, not measured). Diag 86.7%, guard 75.7% to 82.3%. Weak rare-class features remain.

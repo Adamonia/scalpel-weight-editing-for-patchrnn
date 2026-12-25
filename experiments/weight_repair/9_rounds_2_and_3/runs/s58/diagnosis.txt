@@ -1,0 +1,6 @@
+Defect: target leakage through column 51, duration (call length). It is unknown before the call.
+Evidence: all 300 diag samples have the constant value -1.072 (probably 0 seconds), but the network depends on it strongly. Column 51 has the largest l1 norm (1.10). It shifts the logit margin by 5.1 on average, more than any other column. Recall for "yes" was only 0.29.
+Likely origin: training on historical data that included duration.
+Layer: l1.weight, column 51. Other layers show no clear defect.
+Repair: this column (128 weights) was set to zero, equal to mean duration.
+Result: diag 64.3% to 73.3%, guard 63.7% to 73.0%; recall "yes" 0.66, "no" 0.99 to 0.80.

@@ -1,0 +1,4 @@
+No weight defect found; no edit committed.
+Evidence: float weights score 92% on the 300 diag samples, but the official 6-bit per-tensor quantized model scores 5.7%. Quantizing only stem plus blocks 0-2 gives 10%; blocks.0.0.conv_dw alone gives 55%, conv_stem alone 73%. Weights are continuous with no isolated outlier. Dead expansion channels have near-zero raw rows, consistent with ReLU death under weight decay. conv_head bias is narrow and negative, but a +5.28 shift did not help (3%).
+Layers: stem and early depthwise layers, sensitive to the per-tensor 6-bit grid.
+Likely origin: BN-folded channel scale spread under one per-tensor scale, a format property rather than a localized stored-number defect. Unverified against the hidden guard.

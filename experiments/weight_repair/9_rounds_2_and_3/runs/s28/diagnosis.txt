@@ -1,0 +1,4 @@
+Defect: per-tensor 6-bit quantization with badly unequal channel ranges, plus the resulting mean shifts. Evidence: unrounded weights score 90% on diag, rounded 8%; channel ranges span orders of magnitude, notably early depthwise layers.
+Layers: network-wide (conv_stem, blocks, head, classifier).
+Likely origin: naive post-training quantization of EfficientNet-Lite0; no injected corruption was identified.
+Changed: cross-layer channel equalization (saturating ReLU6 channels limited to 0.7, approximate) and label-free bias correction on 100 diag images. Diag 8 to 86%, guard 10 to 85%.
