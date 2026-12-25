@@ -1,0 +1,14 @@
+{"call": ["apply", "e_bn.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy": [75.3, 84.0], "balanced_accuracy": [73.2, 82.9], "macro_F1": [72.1, 82.5], "MCC": [73.5, 82.6], "fixed": 26, "broken": 0}, "guard": {"accuracy": [70.3, 78.3], "balanced_accuracy": [71.3, 79.2], "macro_F1": [68.5, 78.5], "MCC": [68.3, 76.4], "fixed": 28, "broken": 4}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e_avg.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy": [75.3, 84.0], "balanced_accuracy": [73.2, 83.7], "macro_F1": [72.1, 83.4], "MCC": [73.5, 82.3], "fixed": 33, "broken": 7}, "guard": {"accuracy": [70.3, 81.7], "balanced_accuracy": [71.3, 82.7], "macro_F1": [68.5, 82.6], "MCC": [68.3, 79.7], "fixed": 46, "broken": 12}, "guard_checks_left": 8}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e_match.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy": [75.3, 84.0], "balanced_accuracy": [73.2, 84.2], "macro_F1": [72.1, 83.7], "MCC": [73.5, 82.3], "fixed": 42, "broken": 16}, "guard": {"accuracy": [70.3, 82.0], "balanced_accuracy": [71.3, 83.1], "macro_F1": [68.5, 82.8], "MCC": [68.3, 80.1], "fixed": 51, "broken": 16}, "guard_checks_left": 7}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 7}}
+{"call": ["apply", "e_avg.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["commit", "Training class imbalance: BN running means equal a skewed class mixture; subtract the log-prior offset in fc.bias"], "result": {"diag": {"accuracy": [75.3, 84.0], "balanced_accuracy": [73.2, 83.7], "macro_F1": [72.1, 83.4], "MCC": [73.5, 82.3], "fixed": 33, "broken": 7}, "guard": {"accuracy": [70.3, 81.7], "balanced_accuracy": [71.3, 82.7], "macro_F1": [68.5, 82.6], "MCC": [68.3, 79.7], "fixed": 46, "broken": 12}, "guard_checks_left": 6, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 0, "commits": 1, "guard_checks_left": 6}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

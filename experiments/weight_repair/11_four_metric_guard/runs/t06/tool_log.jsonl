@@ -1,0 +1,6 @@
+{"call": ["apply", "e1.json"], "result": {"pending_edits": 3, "parameters_edited": 3, "n_elements_changed": 36288}}
+{"call": ["check"], "result": {"diag": {"accuracy": [86.3, 88.0], "balanced_accuracy": [86.1, 87.5], "macro_F1": [85.8, 87.7], "MCC": [78.7, 81.2], "fixed": 10, "broken": 5}, "guard": {"accuracy": [84.3, 86.0], "balanced_accuracy": [82.8, 83.8], "macro_F1": [82.2, 84.0], "MCC": [75.1, 77.6], "fixed": 10, "broken": 5}, "guard_checks_left": 9}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 3, "commits": 0, "guard_checks_left": 9}}
+{"call": ["commit", "Neighbour sums overshoot (degree shift): NLL and confidence rise with degree, remains after temperature matching; scale all nb weights by 0.6"], "result": {"diag": {"accuracy": [86.3, 88.0], "balanced_accuracy": [86.1, 87.5], "macro_F1": [85.8, 87.7], "MCC": [78.7, 81.2], "fixed": 10, "broken": 5}, "guard": {"accuracy": [84.3, 86.0], "balanced_accuracy": [82.8, 83.8], "macro_F1": [82.2, 84.0], "MCC": [75.1, 77.6], "fixed": 10, "broken": 5}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 3, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

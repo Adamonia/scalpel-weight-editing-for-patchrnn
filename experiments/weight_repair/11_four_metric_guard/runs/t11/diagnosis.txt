@@ -1,0 +1,4 @@
+Defect: the model relies on input 51 (duration), which cannot be known before a call. In diag it is constant at -1.09 (raw 0), pushing logits to "no": accuracy 57%, 27/155 yes found; l1 column 51 norm 1.22 (typical 0.88).
+Layer: l1.weight, column 51.
+Likely origin: target-leaking feature used in training, filled with zero at deployment.
+Change: set that column to 0 (equals imputing the training mean). Guard accuracy 53.0 to 70.3%, MCC 16.9 to 40.7.

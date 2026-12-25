@@ -1,0 +1,6 @@
+Defect: class-prior bias from long-tailed training data.
+Evidence: diag recall is low for Dress .38, Coat .30, Sandal .56, Shirt .29; errors go to T-shirt, Pullover, Sneaker. The body.2.b2 running mean fits a skewed mixture of class means (about T-shirt .25, Trouser .43, Sneaker .12, others .06 or less; residual 0.06, uniform 2.6). Rare-class shares are imprecise.
+Layer: fc (head); BN statistics only record the skew.
+Origin: imbalanced training set, no reweighting.
+Change: fc.bias only, additive logit adjustment: average of the BN-prior offset and an offset that makes mean softmax uniform on diag. Three variants were checked on guard; the averaged one was committed (guard accuracy 70.3 to 81.7).
+Limit: Coat and Shirt remain weak.

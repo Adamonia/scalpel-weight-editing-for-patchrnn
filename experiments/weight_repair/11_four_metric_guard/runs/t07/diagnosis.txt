@@ -1,0 +1,5 @@
+Defect: target leakage through "duration" (input 51, l1). Call length is unknown before the call; in diag it is constant (-1.09, zero length). The model still relies on it: the column norm is 1.22 (typical 0.88) and it shifts the yes-logit by -5.7 on average, so 128 of 155 buyers are predicted "no".
+Origin: training on data that included duration, not weight corruption.
+Edit: l1.weight[:,51] = 0 (equals training-mean imputation). Guard accuracy 53.0 to 70.3, MCC 16.9 to 40.7. AUC on diag barely changes (0.766 to 0.773): mainly an offset repair.
+The month=oct column is also large (1.25), but removing it changed nothing; kept.
+Protocol note: my first command also listed file names in /home/claude/zoo; no file there was opened.

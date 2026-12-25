@@ -1,0 +1,6 @@
+Defect: uniform positive offset (about +0.048) added to body.2.sh.weight, the block-3 shortcut.
+Evidence: tensor mean 0.048, all 32 input-column means positive (other shortcut weights near 0); shortcut output mean 1.02 versus 0.14 and 0.00 in earlier blocks.
+Likely origin: an additive corruption or injected bias; the cause cannot be established from the weights.
+Change: subtracted the tensor mean (committed; one edit, 2048 values).
+Result: guard accuracy 70.3 to 74.3 (12 fixed, 0 broken); diag 75.3 to 77.7.
+Caveat: the exact offset is estimated, and accuracy remains modest; no second defect was identified.

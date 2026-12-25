@@ -1,0 +1,3 @@
+Diagnosis: no defect found; model judged healthy, no weight edit made.
+Evidence: all parameter tensors have normal norms; no zeroed or outlier rows/columns in l1, l2, l3 or out. Output-head rows are unremarkable. Diagnostic accuracy 0.57, balanced accuracy 0.58, macro F1 0.49, MCC 0.29, AUC 0.77. Predictions skew to "no" (272/300), but the input column 51 (duration) is constant (-1.09) across all 300 diagnostic samples, so the diagnostic set cannot show the usual strong duration signal. That limits the achievable AUC and explains the skew without a weight fault. 35 of 128 third-layer units are inactive on this set, which is high but not paired with any corrupted bias or weight pattern.
+Layers changed: none. Guard checks used: 0.

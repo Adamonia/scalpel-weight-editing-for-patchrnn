@@ -1,0 +1,1 @@
+Healthy; no edit. Evidence: batch-norm running statistics match diag activations in all four blocks; no dead, zeroed, duplicated or outlier weights; all fc rows align best with their own class; mean confidence (0.81) matches diag accuracy (0.84). Single-channel ablations and sign flips in the convolutions checked give only small gains, not a justified cause.

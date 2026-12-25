@@ -1,0 +1,5 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "fix.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 2048}}
+{"call": ["check"], "result": {"diag": {"accuracy": [75.3, 77.7], "balanced_accuracy": [73.2, 75.8], "macro_F1": [72.1, 75.0], "MCC": [73.5, 75.8], "fixed": 9, "broken": 2}, "guard": {"accuracy": [70.3, 74.3], "balanced_accuracy": [71.3, 75.0], "macro_F1": [68.5, 73.3], "MCC": [68.3, 72.4], "fixed": 12, "broken": 0}, "guard_checks_left": 9}}
+{"call": ["commit", "body.2.sh.weight carries a uniform positive offset (mean 0.048 vs ~0 elsewhere; block-2 shortcut output mean 1.0 vs 0.0-0.14); removed the mean"], "result": {"diag": {"accuracy": [75.3, 77.7], "balanced_accuracy": [73.2, 75.8], "macro_F1": [72.1, 75.0], "MCC": [73.5, 75.8], "fixed": 9, "broken": 2}, "guard": {"accuracy": [70.3, 74.3], "balanced_accuracy": [71.3, 75.0], "macro_F1": [68.5, 73.3], "MCC": [68.3, 72.4], "fixed": 12, "broken": 0}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

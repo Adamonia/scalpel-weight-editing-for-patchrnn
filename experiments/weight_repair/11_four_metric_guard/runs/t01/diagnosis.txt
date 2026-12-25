@@ -1,0 +1,10 @@
+Diagnosis: the model appears healthy, so no edit was made.
+
+Evidence (diag set, 300 samples, accuracy 0.84, all classes predicted at plausible rates):
+- BatchNorm running mean and variance match batch statistics of the conv outputs on diag data (mean z-score at most 0.05, variance ratio 0.87 to 1.11), in all four blocks. A scaled or corrupted conv or BN would show a larger mismatch.
+- Filter norms are uniform within each conv layer (max/median at most 1.19). No zero or duplicate filters.
+- No dead ReLU channels. Gamma values are all positive and near 1.
+- Single-channel ablation in the final features changes accuracy by at most 0.027, which is within noise for 300 samples.
+- Predicted class histogram matches the true histogram, so no class bias is visible.
+
+No defect was found, so no edit was committed. Scripts: analyze.py, act.py, bn.py, norms.py, dist.py, ch.py, abl.py.

@@ -1,0 +1,15 @@
+import torch,numpy as np,sys
+sys.path.insert(0,'/home/claude/runs11/t27')
+import model as M
+m=M.load()
+sd=m.state_dict()
+for k,v in sd.items(): print(k,tuple(v.shape),'norm=%.3f max=%.3f nan=%d'%(v.float().norm(),v.float().abs().max(),torch.isnan(v).sum()))
+x,y,cn,t=M.diag()
+x=np.asarray(x);y=np.asarray(y)
+with torch.no_grad(): out=M.forward(m,x)
+p=out.argmax(1).numpy()
+print('classes',cn,'acc',(p==y).mean())
+for c in range(3): print('class',c,'n',(y==c).sum(),'pred counts',np.bincount(p[y==c],minlength=3),'recall',(p[y==c]==c).mean())
+print('pred dist',np.bincount(p,minlength=3),'true',np.bincount(y,minlength=3))
+print('feat stats',M.FEATURES.shape,M.FEATURES.float().mean().item(),M.FEATURES.float().std().item(),(M.FEATURES.abs().sum(1)==0).sum().item())
+print('edges',M.EDGES.shape)

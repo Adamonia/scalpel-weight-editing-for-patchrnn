@@ -1,0 +1,5 @@
+Defect: stale/wrong BatchNorm running statistics. Activation variance / stored running_var was about 0.09 (f.1), 0.085 (f.4), 0.17 (f.7), 0.8 (f.10), with mean shifts up to 1.1 SD.
+Changed: running_mean and running_var of f.1, f.4, f.7, f.10, recomputed from the 300 diag inputs. No weights changed.
+Effect: diag accuracy 38.3 to 51.7%, guard 39.7 to 55.7%.
+Likely origin: statistics from a different input gain or domain; not proven.
+Caveat: accuracy remains modest; a second defect is not excluded, though filter, scale and sign probes did not identify one.

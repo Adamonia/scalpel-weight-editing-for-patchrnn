@@ -1,0 +1,4 @@
+Defect (moderate confidence): neighbour messages are too strong. Neighbours are summed without normalisation, so logits grow with degree. For degree 10+, NLL is 0.87 at confidence 0.95; for degree 2-4, 0.25. Best-temperature NLL still falls when neighbour weights shrink (0.471 to 0.426, 95% CI of change -0.082 to -0.010), so this is not only overconfidence. No outlier or single-unit cause was found.
+Layers: nb.0, nb.1, nb.2; the effect is clear in nb.1 and nb.2, not in nb.0 alone.
+Likely origin (inferred, not proven): training on a graph with fewer neighbours per node.
+Change: all nb weights x0.6, chosen on diag. Diag accuracy 86.3 to 88.0, guard 84.3 to 86.0; each 10 fixed, 5 broken (pooled sign test p about 0.10).

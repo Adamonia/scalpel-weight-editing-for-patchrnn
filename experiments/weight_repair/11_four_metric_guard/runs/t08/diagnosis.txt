@@ -1,0 +1,4 @@
+Defect: class-prior skew in the output layer (out). About half of the classes (101 of 193, "tail") are under-trained. Evidence: mean top-5 cosine between output rows is bimodal; tail rows have lower logit spread (1.04 vs 1.57). Diag recall: tail 0.27, head 0.93; 72% of tail samples go to head classes, often the sibling intent. Inside its own group, accuracy is 0.90 and 0.93, so embeddings and encoder look intact.
+Likely origin: imbalanced training data, few examples for half of the classes (inferred).
+Change: +3.12 on out.bias of the 101 tail classes, from prior matching on diag. Guard accuracy 59.0 to 71.3, macro F1 46.4 to 58.2.
+Not fixed: class 138 still loses to 137; extra offsets reduced guard balanced accuracy and were not kept.

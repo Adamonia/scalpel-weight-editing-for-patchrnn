@@ -1,0 +1,13 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "A_recal.json"], "result": {"pending_edits": 7, "parameters_edited": 7, "n_elements_changed": 608}}
+{"call": ["check"], "result": {"diag": {"accuracy": [38.3, 52.0], "balanced_accuracy": [38.8, 51.5], "macro_F1": [33.8, 49.4], "MCC": [35.4, 47.0], "fixed": 71, "broken": 30}, "guard": {"accuracy": [39.7, 56.3], "balanced_accuracy": [42.7, 56.7], "macro_F1": [36.8, 54.3], "MCC": [36.8, 51.4], "fixed": 73, "broken": 23}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 7}}
+{"call": ["apply", "B_thr_recal.json"], "result": {"pending_edits": 8, "parameters_edited": 8, "n_elements_changed": 640}}
+{"call": ["check"], "result": {"diag": {"accuracy": [38.3, 56.0], "balanced_accuracy": [38.8, 55.8], "macro_F1": [33.8, 54.4], "MCC": [35.4, 51.3], "fixed": 80, "broken": 27}, "guard": {"accuracy": [39.7, 61.0], "balanced_accuracy": [42.7, 61.3], "macro_F1": [36.8, 59.4], "MCC": [36.8, 56.7], "fixed": 84, "broken": 20}, "guard_checks_left": 8}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 8}}
+{"call": ["apply", "C_thr_recal710.json"], "result": {"pending_edits": 6, "parameters_edited": 6, "n_elements_changed": 512}}
+{"call": ["check"], "result": {"diag": {"accuracy": [38.3, 57.7], "balanced_accuracy": [38.8, 57.2], "macro_F1": [33.8, 56.3], "MCC": [35.4, 53.2], "fixed": 80, "broken": 22}, "guard": {"accuracy": [39.7, 57.7], "balanced_accuracy": [42.7, 58.4], "macro_F1": [36.8, 55.8], "MCC": [36.8, 53.2], "fixed": 71, "broken": 17}, "guard_checks_left": 7}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 6}}
+{"call": ["apply", "B_thr_recal.json"], "result": {"pending_edits": 8, "parameters_edited": 8, "n_elements_changed": 640}}
+{"call": ["commit", "Input shift: diag audio is ~3.3x quieter than the BN1 running_var implies, with a constant white noise floor. Gain matched in BN1, 1.5-sigma noise threshold in BN1 bias, BN statistics of layers 4,7,10 recomputed label-free"], "result": {"diag": {"accuracy": [38.3, 56.0], "balanced_accuracy": [38.8, 55.8], "macro_F1": [33.8, 54.4], "MCC": [35.4, 51.3], "fixed": 80, "broken": 27}, "guard": {"accuracy": [39.7, 61.0], "balanced_accuracy": [42.7, 61.3], "macro_F1": [36.8, 59.4], "MCC": [36.8, 56.7], "fixed": 84, "broken": 20}, "guard_checks_left": 6, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

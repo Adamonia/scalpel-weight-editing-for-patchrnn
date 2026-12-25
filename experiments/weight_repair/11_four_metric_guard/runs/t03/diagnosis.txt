@@ -1,0 +1,3 @@
+Defect: neighbour vectors are summed without degree normalisation, so the neighbour path (nb.0, nb.1, nb.2) is too strong. Evidence: neighbour term std is 4.5, 9 and 12 times the own term in layers 0-2; mean logits grow from about 10 (degree 1) to over 400 (degree >20); diag accuracy falls from 0.82 (degree 1) to 0.55 (degree >10); 42 of 129 class 2 samples go to class 0. Removing all neighbour terms raises accuracy from 0.74 to 0.85. Spectra show no local corruption.
+Likely origin (not proven): the sum-aggregation design, perhaps with sampled training neighbourhoods; not damaged weights.
+Change: nb.0, nb.1, nb.2 multiplied by 0.2224 = 1/mean degree (4.5). Guard accuracy 74.7 to 87.7, MCC 63.3 to 80.8.

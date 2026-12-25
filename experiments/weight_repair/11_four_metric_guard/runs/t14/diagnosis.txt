@@ -1,0 +1,4 @@
+Defect: low-rank feature collapse in l.1-l.7, plus a resulting class-offset error at l.8. From the l.2 output onward two directions hold 86-90% of feature variance (participation ratio about 2.3). Classes merge: 4 to 5 (31/31, class 4 never predicted), 8 to 6, 7 to 9. Three singular values dominate each hidden matrix. No corrupted rows or layers.
+Likely origin (inferred): too strong weight decay, no normalisation or skips; weight std 0.014 versus default initialisation 0.0255.
+Repair: (1) label-free l.8 bias offset making mean softmax uniform; (2) singular values S^0.6 in l.1-l.7, l.8 rescaled, offset recomputed.
+Guard accuracy 62.3 to 78.3 to 80.3. Step 2 alone is a small guard gain (15 fixed, 9 broken).

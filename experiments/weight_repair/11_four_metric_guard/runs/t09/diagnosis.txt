@@ -1,0 +1,4 @@
+Defect: quantization damage. Every layer reads its weights through a 7-bit grid with one step per tensor. Evidence: diag accuracy is 61.3% on the grid and 92.0% with the raw stored weights, so the raw weights are sound. Channel ranges are very unequal, worst in conv_stem, blocks.0.0.conv_dw and blocks.3.2.conv_dw: small channels lose precision and activation means shift.
+Likely origin: batch norm merged into convolutions, then per-tensor quantization without range equalization.
+Repair, all 53 layers: per-channel rescaling between consecutive layers (raw function unchanged, ReLU6 respected), then biases corrected layer by layer to the raw-weight activation means. No labels used.
+Guard accuracy: 58.7% to 85.3%; diag: 86.7%. Residual rounding error remains, largest in the first depthwise layer.

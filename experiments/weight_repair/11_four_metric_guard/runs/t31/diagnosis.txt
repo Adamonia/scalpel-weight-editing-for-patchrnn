@@ -1,0 +1,5 @@
+Diagnosis: no defect found; the model is judged healthy, so no edit was made.
+
+Evidence: diag accuracy is 0.57. Weights show no NaN or infinite values, no zero rows among the used word embeddings, no norm outliers in the position embeddings, LayerNorm gains or attention blocks, and normal row norms in the output layer. Errors cluster in near-duplicate intents that differ by a trailing slot ("with <engine>", "with message", "wider/smaller"), on noisy ASR-style text. Removing the output layer's top singular component left accuracy unchanged (0.557). The 138/137 and 160/161 confusions are real, but I found no weight-level cause for them.
+
+Origin: probably the intrinsic difficulty of the data. Changed: nothing.

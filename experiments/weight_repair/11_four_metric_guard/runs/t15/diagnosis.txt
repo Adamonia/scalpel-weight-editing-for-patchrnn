@@ -1,0 +1,4 @@
+Defect: in encoder layer 1, the feed-forward output (linear2 weight and bias) has reversed sign in a subspace of the model width. Evidence: zeroing only this block raised accuracy 57% to 68%; it pushed sibling intents (with/without an extra slot) to one member; reflecting it in estimated directions restored them.
+Layer: enc.layers.1.linear2.
+Likely origin: an injected subspace reflection, not ordinary training (inference).
+Change: reflected weight and bias in a 48-dimensional subspace estimated from negative eigenvectors of the FF weight product and of FF-to-true-class-weight alignment (uses diag labels). Guard accuracy 59.0 to 81.0, MCC 58.2 to 80.5. The subspace is approximate, so repair is partial.

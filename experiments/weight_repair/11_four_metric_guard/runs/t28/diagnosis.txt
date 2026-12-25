@@ -1,0 +1,7 @@
+Diagnosis: model judged healthy; no weight edit made.
+
+Evidence: 3-class GNN (own/nb linear pairs, 3 layers, 64 hidden). Weight tensors have no NaN, zero or exploding entries; row norms and singular spectra are uniform across all layers. Diag accuracy 86.3% with balanced per-class recall (0.85, 0.90, 0.84). Ablating any single hidden unit, or sign-flipping or scaling any single weight row, changes diag accuracy by at most about 2 points, which is noise on 300 samples. Official guard metrics on the unedited model (accuracy 84.3, MCC 75.1) agree with diag, so no defect is visible.
+
+Layers: none identified.
+Origin: not applicable.
+Change: none committed. One no-op edit and one guard check were used for the baseline, then rolled back.

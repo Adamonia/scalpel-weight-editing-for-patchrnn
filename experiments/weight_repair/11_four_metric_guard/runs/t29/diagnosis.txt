@@ -1,0 +1,5 @@
+Healthy model; no edit committed, no guard check used.
+Evidence (300 diag samples): accuracy 0.777, AUC 0.81, best single-feature rule 0.757. Probabilities are calibrated (mean residual -0.037 +- 0.023; best temperature near 1).
+Suspected shortcut: duration, unknown before a call. It is constant in diag; its response is weak (+0.09 logit per SD), so no leak was found.
+Weights: the never-active column default=yes still fits its initial uniform bound (0.1258 < 0.1260), so no noise was added to l1. No outlier rows, columns or duplicated units in l1, l2, l3. Dead units (10 in l2, 19 in l3) look ordinary.
+Zeroing any single unit gains at most 0.02 accuracy; a bias shift gains 0.017, CI includes zero. These are chance-level gains, not a cause.

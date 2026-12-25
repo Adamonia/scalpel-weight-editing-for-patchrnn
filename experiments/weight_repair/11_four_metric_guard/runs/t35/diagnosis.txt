@@ -1,0 +1,5 @@
+Verdict: no weight defect confirmed; no edit committed (treated as healthy, with low certainty).
+Checked: per-layer norms, biases, spectra, dead units, input-layer maps, class separability. No outlier tensor, row or column found.
+Open anomaly: digit 7 is weak. Output row l.8[7] correlates 0.30 with its class-mean activations (others 0.69-0.85); no last-hidden units are clearly raised for 7, already from layer 2. Digit 4 is never predicted (lost to 5) although its AUC is 0.985.
+Likely origin, unproven: training (weakly learned class 7), not a later edit.
+Test: rebuilding row 7 from class means gave diag accuracy 61.7 to 60.0, guard unchanged; rolled back.

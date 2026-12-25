@@ -1,0 +1,18 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "e_325_b.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 101}}
+{"call": ["check"], "result": {"diag": {"accuracy": [57.0, 74.3], "balanced_accuracy": [58.0, 77.4], "macro_F1": [43.7, 67.9], "MCC": [56.1, 74.0], "fixed": 54, "broken": 2}, "guard": {"accuracy": [59.0, 71.3], "balanced_accuracy": [58.3, 69.3], "macro_F1": [46.4, 58.2], "MCC": [58.2, 70.9], "fixed": 45, "broken": 8}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e_325_s.json"], "result": {"pending_edits": 3, "parameters_edited": 2, "n_elements_changed": 26058}}
+{"call": ["check"], "result": {"diag": {"accuracy": [57.0, 74.3], "balanced_accuracy": [58.0, 74.3], "macro_F1": [43.7, 64.9], "MCC": [56.1, 73.9], "fixed": 67, "broken": 15}, "guard": {"accuracy": [59.0, 71.0], "balanced_accuracy": [58.3, 67.3], "macro_F1": [46.4, 56.4], "MCC": [58.2, 70.6], "fixed": 56, "broken": 20}, "guard_checks_left": 8}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 3}}
+{"call": ["apply", "e_325_b.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 101}}
+{"call": ["commit", "101 output rows (tail group found label-free from the bimodal similarity among rows) are under-trained; one common bias offset from prior matching restores them"], "result": {"diag": {"accuracy": [57.0, 74.3], "balanced_accuracy": [58.0, 77.4], "macro_F1": [43.7, 67.9], "MCC": [56.1, 74.0], "fixed": 54, "broken": 2}, "guard": {"accuracy": [59.0, 71.3], "balanced_accuracy": [58.3, 69.3], "macro_F1": [46.4, 58.2], "MCC": [58.2, 70.9], "fixed": 45, "broken": 8}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 0, "commits": 1, "guard_checks_left": 7}}
+{"call": ["apply", "e2.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 59}}
+{"call": ["check"], "result": {"diag": {"accuracy": [74.3, 83.0], "balanced_accuracy": [77.4, 78.7], "macro_F1": [67.9, 71.1], "MCC": [74.0, 82.5], "fixed": 29, "broken": 3}, "guard": {"accuracy": [71.3, 79.0], "balanced_accuracy": [69.3, 68.2], "macro_F1": [58.2, 58.5], "MCC": [70.9, 78.4], "fixed": 27, "broken": 4}, "guard_checks_left": 6}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e3.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 2}}
+{"call": ["commit", "same cause, strongest cases: under-trained rows with >=5 diag samples and still zero recall lose narrowly to their head sibling; shrunken prior-matching offset"], "result": {"diag": {"accuracy": [74.3, 82.3], "balanced_accuracy": [77.4, 78.4], "macro_F1": [67.9, 69.2], "MCC": [74.0, 81.8], "fixed": 24, "broken": 0}, "guard": {"accuracy": [71.3, 78.7], "balanced_accuracy": [69.3, 68.5], "macro_F1": [58.2, 58.1], "MCC": [70.9, 78.1], "fixed": 24, "broken": 2}, "guard_checks_left": 5, "commit": "refused: these guard metrics do not increase: balanced_accuracy, macro_F1. Roll back or change the edit."}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 1, "commits": 1, "guard_checks_left": 5}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

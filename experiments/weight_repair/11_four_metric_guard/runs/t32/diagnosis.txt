@@ -1,0 +1,3 @@
+Verdict: healthy; no edit committed.
+Evidence: on diag, exact weights give 92.0% accuracy, 7-bit stored weights 61.3%. The loss comes mainly from per-tensor rounding in depthwise and stem layers (blocks.0.0.conv_dw, conv_stem), whose channel ranges differ widely, a known MobileNetV2 trait. Scans found no zeroed blocks or isolated corrupted values that I could tie to a cause. Tested large-weight depthwise channels (blocks 1.1, 2.1, 3.2, 4.2, 5.2) do not change exact-weight accuracy when ablated; this is consistent with batch-norm folding.
+Limit: without a reference model, a subtle defect cannot be excluded. Range equalisation might raise accuracy, but that would be an improvement, not a repair.

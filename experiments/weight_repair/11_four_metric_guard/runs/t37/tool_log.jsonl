@@ -1,0 +1,7 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "probe.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 192}}
+{"call": ["check"], "result": {"diag": {"accuracy": [74.0, 86.0], "balanced_accuracy": [76.6, 84.4], "macro_F1": [73.1, 85.0], "MCC": [62.8, 77.9], "fixed": 45, "broken": 9}, "guard": {"accuracy": [74.7, 86.0], "balanced_accuracy": [76.5, 83.9], "macro_F1": [73.5, 85.0], "MCC": [63.3, 78.2], "fixed": 45, "broken": 11}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "probe.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 192}}
+{"call": ["commit", "Remove anomalous top singular component of nb.2.weight that adds a neighbour-summed push to class 0; reproduced on guard"], "result": {"diag": {"accuracy": [74.0, 86.0], "balanced_accuracy": [76.6, 84.4], "macro_F1": [73.1, 85.0], "MCC": [62.8, 77.9], "fixed": 45, "broken": 9}, "guard": {"accuracy": [74.7, 86.0], "balanced_accuracy": [76.5, 83.9], "macro_F1": [73.5, 85.0], "MCC": [63.3, 78.2], "fixed": 45, "broken": 11}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

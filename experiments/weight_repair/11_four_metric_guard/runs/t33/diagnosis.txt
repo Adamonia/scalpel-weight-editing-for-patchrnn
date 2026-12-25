@@ -1,0 +1,7 @@
+Verdict: no defect found that I could justify, so no edit was made. Treated as healthy, but with an open question.
+
+Evidence: diag accuracy 0.753. T-shirt, Trouser, Sneaker are near perfect. Dress 0.38, Coat 0.30, Shirt 0.29 and Sandal 0.56 are weak, mostly confused with Pullover, T-shirt and Sneaker.
+
+Checks that found no cause: no dead channels; no outlier filter or fc-row norms (max z about 2.6); no rank collapse in any weight matrix; BN running-stat recalibration lowered accuracy; scaling any single final-block channel, input channel or shortcut projection did not repair the three garment classes.
+
+Residual doubt: body.2.b2 batch statistics differ from running statistics across many channels. I could not localise this to one edit. Origin unknown.

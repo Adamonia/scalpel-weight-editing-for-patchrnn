@@ -1,0 +1,5 @@
+Diagnosis: model healthy, no edit made.
+
+Evidence: all parameters finite, no exact-zero tensors, no duplicated or outlier rows or columns. Row and column norms are uniform across l1, l2, l3 and out. Diag accuracy is 0.777 (balanced accuracy 0.768). The class margin is correctly oriented (mean +1.42 for yes, -0.78 for no). The best threshold shift gains only about 0.015 balanced accuracy on 300 samples, so the output bias is not defective. Input gradients agree in sign with label correlations for the strong features (nr.employed, emp.var.rate, euribor3m, pdays, poutcome, contact). Single input-column and hidden-unit ablations change balanced accuracy by at most 0.027. Layers l2 and l3 have 10 and 19 ReLU units dead on diag, with pre-activations near zero. Dead units are within the range expected for ReLU nets.
+
+Origin: none found. No edit was committed.
