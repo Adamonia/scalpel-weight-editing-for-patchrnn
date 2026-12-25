@@ -17,5 +17,6 @@ find such a defect by itself? The studies follow each other; each one answers a 
 | `10_guard_metrics` | Is accuracy the right metric for the guard? | No single metric is the best. All four metrics together accept the fewest harmful edits (3.0 % against 7.1 %, p < 0.001), but also fewer useful edits. |
 | `11_four_metric_guard` | Does the four-metric guard rule work in new sessions? | Opus 7 of 7 repaired (p = 0.016). All 15 committed edits improve all four metrics on the holdout part. The rule also refused one useful edit. |
 | `12_toolbox_as_reference` | Is the toolbox a fair rival? | No, it knows the formulas. It is now a reference. Without the right formula it reaches 61.4 %, Opus 75.4 % (p = 0.003). |
+| `13_closeness_to_reference` | How close is the agent to the reference? | It reaches 108 % of the reference gain, 94 % without D1. Fine-tuning is better without D1. |
 
 The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.
