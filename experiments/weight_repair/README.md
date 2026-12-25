@@ -16,5 +16,6 @@ find such a defect by itself? The studies follow each other; each one answers a 
 | `9_rounds_2_and_3` | Does the result hold on new models, with the tests fixed before? Is the agent better than an automatic toolbox? Which guard rule is best on 40 models? | Opus 14 of 14 repaired (p < 0.001), better than Sonnet and Haiku (p <= 0.001). Not better on average than the toolbox or fine-tuning (p = 1.00). |
 | `10_guard_metrics` | Is accuracy the right metric for the guard? | No single metric is the best. All four metrics together accept the fewest harmful edits (3.0 % against 7.1 %, p < 0.001), but also fewer useful edits. |
 | `11_four_metric_guard` | Does the four-metric guard rule work in new sessions? | Opus 7 of 7 repaired (p = 0.016). All 15 committed edits improve all four metrics on the holdout part. The rule also refused one useful edit. |
+| `12_toolbox_as_reference` | Is the toolbox a fair rival? | No, it knows the formulas. It is now a reference. Without the right formula it reaches 61.4 %, Opus 75.4 % (p = 0.003). |
 
 The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.
