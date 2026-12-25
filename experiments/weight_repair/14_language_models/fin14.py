@@ -1,0 +1,4 @@
+"""Final test from the saved state, if the tool server stopped after the agent had finished. Nothing is changed."""
+import sys;r=sys.argv[1];sys.argv=sys.argv[:1];sys.path.insert(0,'/home/claude/zoo');import numpy as np,json,torch;from blind14 import *;from study7 import *;import scalpel.edits as SE;from scalpel import Session;_o=SE._need_value
+SE._need_value=lambda e:np.load(e['file']).astype(np.float32) if e.get('op')=='tensor' and e.get('file') else np.asarray(e['value'],dtype=np.float32) if e.get('op')=='tensor' and isinstance(e.get('value'),list) else _o(e)
+s=Session(f'/home/claude/zoo/blind14runs/{r}');torch.set_num_threads(2);assert not s.state['pending'];s.finalize(json.load(open(f'/home/claude/zoo/blind14runs/{r}_end.json'))['diagnosis']);print(r,'final test done, commits',s.state['n_commits'])
