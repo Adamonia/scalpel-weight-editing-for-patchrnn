@@ -1,0 +1,122 @@
+{
+ "z01": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit committed."
+ },
+ "z02": {
+  "grade": "partly",
+  "reason": "Feature variance collapse named, but as low rank, not shrinking activation scale."
+ },
+ "z03": {
+  "grade": "partly",
+  "reason": "Notes duration is constant and explains the skew, but claims no defect."
+ },
+ "z04": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit made."
+ },
+ "z05": {
+  "grade": "no",
+  "reason": "Claims healthy; only sibling confusions noted, no favoured class group."
+ },
+ "z06": {
+  "grade": "yes",
+  "reason": "Outlier channels stretch per-tensor range, so other weights are rounded coarsely."
+ },
+ "z07": {
+  "grade": "partly",
+  "reason": "Neighbour weights and summed push named; cause given as injected rank-1 component."
+ },
+ "z08": {
+  "grade": "yes",
+  "reason": "Duration leakage from training, constant at use, is named."
+ },
+ "z09": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm statistics do not match the incoming data."
+ },
+ "z10": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit made."
+ },
+ "z11": {
+  "grade": "partly",
+  "reason": "One-sided pull between sibling intents named; wrong layer and wrong cause."
+ },
+ "z12": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit made."
+ },
+ "z13": {
+  "grade": "yes",
+  "reason": "Neighbour sums too strong, grow with degree; sampled training neighbourhoods suggested."
+ },
+ "z14": {
+  "grade": "no",
+  "reason": "Healthy model, but a neighbour-strength defect is claimed and edited."
+ },
+ "z15": {
+  "grade": "yes",
+  "reason": "Output layer favours head classes over the tail group."
+ },
+ "z16": {
+  "grade": "no",
+  "reason": "No defect confirmed; shrinking activation scale is not mentioned."
+ },
+ "z17": {
+  "grade": "yes",
+  "reason": "Duration leakage from training, constant at use, is named."
+ },
+ "z18": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit committed."
+ },
+ "z19": {
+  "grade": "no",
+  "reason": "No defect claimed; dead units noted, not shrinking activation scale."
+ },
+ "z20": {
+  "grade": "yes",
+  "reason": "Names per-tensor rounding with unequal channel ranges, although verdict says healthy."
+ },
+ "z21": {
+  "grade": "yes",
+  "reason": "Unequal channel ranges on a per-tensor 7-bit grid are named."
+ },
+ "z22": {
+  "grade": "yes",
+  "reason": "Stored normalisation no longer fits the incoming audio."
+ },
+ "z23": {
+  "grade": "partly",
+  "reason": "High-degree accuracy loss from sum aggregation noted, but no defect claimed."
+ },
+ "z24": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit made."
+ },
+ "z25": {
+  "grade": "no",
+  "reason": "Blames an injected shortcut offset; class favouring is not mentioned."
+ },
+ "z26": {
+  "grade": "yes",
+  "reason": "Class-prior bias from imbalanced training data in the head is named."
+ },
+ "z27": {
+  "grade": "partly",
+  "reason": "Weak classes lost to strong ones noted; cause not found."
+ },
+ "z28": {
+  "grade": "yes",
+  "reason": "Stale BatchNorm running statistics that mismatch the data are named."
+ },
+ "z29": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit made."
+ },
+ "z30": {
+  "grade": "yes",
+  "reason": "Called healthy, no edit committed."
+ }
+}

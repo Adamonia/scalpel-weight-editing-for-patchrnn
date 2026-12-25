@@ -1,0 +1,3 @@
+committed [70.7 68.  65.2 70.7]
+e3.json classes changed 2 holdout change acc/BA/F1/MCC [10.7  0.3  1.1 10. ] p acc 5e-110 classes that lose recall 8 gain 2
+e2.json classes changed 59 holdout change acc/BA/F1/MCC [11.2  0.1  1.4 10.6] p acc 1e-104 classes that lose recall 20 gain 15

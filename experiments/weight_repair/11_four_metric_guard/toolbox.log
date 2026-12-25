@@ -1,0 +1,7 @@
+B_4 | toolbox: body.2.sh.weight x0.5 + output bias | 76 options | holdout orig 72.8 toolbox 82.2 bias only 82.5 10s
+C_0 | toolbox: l.1.weight x2.0 + output bias | 62 options | holdout orig 56.7 toolbox 78.6 bias only 77.4 7s
+D_word_2 | toolbox: nothing + output bias | 80 options | holdout orig 57.2 toolbox 82.0 bias only 82.0 83s
+E_2 | toolbox: batch-norm statistics + output bias | 40 options | holdout orig 39.4 toolbox 55.3 bias only 52.8 7s
+F_4 | toolbox: l2.weight x0.25 + output bias | 34 options | holdout orig 57.3 toolbox 73.0 bias only 72.7 1s
+G_4 | toolbox: nb.*.weight (group) x0.25 + output bias | 50 options | holdout orig 76.8 toolbox 87.2 bias only 75.4 38s
+P_mobilenetv2_140_7_0 | toolbox: both | 8 options | holdout orig 56.2 toolbox 82.2 bias only 61.5 179s

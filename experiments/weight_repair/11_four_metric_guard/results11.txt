@@ -1,0 +1,54 @@
+30 sessions
+d1 t09 opus acc 56.2 -> 82.0 (p=4e-22) gain BA 25.8 F1 28.2 MCC 25.8 commits 1 checks 2 rollbacks 0 refused [] | toolbox 82.2 (p=1) | finetune 70.5 (p=4e-07) | bias 61.5 (p=1e-17) | informed 82.2 (p=1)
+d1 t32 sonnet acc 56.2 -> 56.2 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused [] | toolbox 82.2 (p=4e-24) | finetune 70.5 (p=4e-07) | bias 61.5 (p=0.02) | informed 82.2 (p=4e-24)
+d1 t16 haiku acc 56.2 -> 62.0 (p=0.007) gain BA 5.8 F1 6.0 MCC 5.8 commits 1 checks 2 rollbacks 0 refused [] | toolbox 82.2 (p=7e-17) | finetune 70.5 (p=0.002) | bias 61.5 (p=1) | informed 82.2 (p=7e-17)
+d2 t38 opus acc 72.8 -> 81.2 (p=2e-60) gain BA 8.4 F1 10.3 MCC 8.5 commits 1 checks 4 rollbacks 3 refused [] | toolbox 82.2 (p=0.008) | finetune 82.5 (p=0.001) | bias 82.5 (p=0.0003) | informed 82.4 (p=0.005)
+d2 t34 sonnet acc 72.8 -> 74.5 (p=1e-11) gain BA 1.7 F1 2.2 MCC 1.7 commits 1 checks 2 rollbacks 0 refused [] | toolbox 82.2 (p=7e-47) | finetune 82.5 (p=1e-47) | bias 82.5 (p=7e-48) | informed 82.4 (p=2e-45)
+d2 t33 haiku acc 72.8 -> 72.8 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused [] | toolbox 82.2 (p=2e-62) | finetune 82.5 (p=3e-63) | bias 82.5 (p=3e-63) | informed 82.4 (p=3e-61)
+d3 t14 opus acc 56.7 -> 83.0 (p=3e-49) gain BA 25.5 F1 31.4 MCC 27.8 commits 2 checks 3 rollbacks 0 refused [] | toolbox 78.6 (p=6e-05) | finetune 86.4 (p=0.005) | bias 77.4 (p=9e-07) | informed 80.3 (p=0.4)
+d3 t35 sonnet acc 56.7 -> 56.7 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 1 rollbacks 1 refused [] | toolbox 78.6 (p=5e-39) | finetune 86.4 (p=2e-54) | bias 77.4 (p=6e-34) | informed 80.3 (p=8e-39)
+d3 t21 haiku acc 56.7 -> 56.7 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused [] | toolbox 78.6 (p=5e-39) | finetune 86.4 (p=2e-54) | bias 77.4 (p=6e-34) | informed 80.3 (p=8e-39)
+d4 t08 opus acc 57.2 -> 70.7 (p=2e-106) gain BA 11.9 F1 15.0 MCC 13.9 commits 1 checks 5 rollbacks 4 refused [[7.4, -0.8, -0.1, 7.2]] | toolbox 82.0 (p=9e-55) | finetune 83.5 (p=1e-77) | bias 82.0 (p=9e-55) | informed 70.9 (p=0.4)
+d4 t15 sonnet acc 57.2 -> 80.9 (p=9e-168) gain BA 5.7 F1 9.8 MCC 23.5 commits 1 checks 3 rollbacks 1 refused [] | toolbox 82.0 (p=0.1) | finetune 83.5 (p=8e-08) | bias 82.0 (p=0.1) | informed 70.9 (p=6e-39)
+d4 t31 haiku acc 57.2 -> 57.2 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused [] | toolbox 82.0 (p=8e-220) | finetune 83.5 (p=7e-241) | bias 82.0 (p=8e-220) | informed 70.9 (p=3e-109)
+d5 t10 opus acc 39.4 -> 53.4 (p=4e-13) gain BA 14.0 F1 15.9 MCC 12.3 commits 1 checks 4 rollbacks 3 refused [] | toolbox 55.3 (p=0.9) | finetune 63.8 (p=9e-09) | bias 52.8 (p=1) | informed 54.2 (p=1)
+d5 t30 sonnet acc 39.4 -> 54.2 (p=2e-15) gain BA 14.9 F1 16.3 MCC 13.3 commits 1 checks 2 rollbacks 0 refused [] | toolbox 55.3 (p=1) | finetune 63.8 (p=4e-08) | bias 52.8 (p=1) | informed 54.2 (p=1)
+d5 t24 haiku acc 39.4 -> 49.2 (p=1e-06) gain BA 9.7 F1 11.7 MCC 7.8 commits 2 checks 4 rollbacks 0 refused [] | toolbox 55.3 (p=8e-05) | finetune 63.8 (p=8e-15) | bias 52.8 (p=0.1) | informed 54.2 (p=0.0009)
+d6 t07 opus acc 57.3 -> 71.4 (p=2e-40) gain BA 14.6 F1 23.1 MCC 18.9 commits 1 checks 2 rollbacks 0 refused [] | toolbox 73.0 (p=0.004) | finetune 73.1 (p=0.0009) | bias 72.7 (p=0.02) | informed 71.4 (p=1)
+d6 t11 sonnet acc 57.3 -> 71.4 (p=2e-40) gain BA 14.6 F1 23.1 MCC 18.9 commits 1 checks 2 rollbacks 0 refused [] | toolbox 73.0 (p=0.004) | finetune 73.1 (p=0.0009) | bias 72.7 (p=0.02) | informed 71.4 (p=1)
+d6 t18 haiku acc 57.3 -> 57.3 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused [] | toolbox 73.0 (p=2e-58) | finetune 73.1 (p=2e-60) | bias 72.7 (p=3e-52) | informed 71.4 (p=2e-40)
+d7 t03 opus acc 76.8 -> 87.1 (p=6e-48) gain BA 7.9 F1 10.9 MCC 13.7 commits 1 checks 2 rollbacks 0 refused [] | toolbox 87.2 (p=1) | finetune 82.7 (p=3e-13) | bias 75.4 (p=8e-56) | informed 85.8 (p=8e-05)
+d7 t37 sonnet acc 76.8 -> 84.6 (p=1e-34) gain BA 4.1 F1 7.8 MCC 9.7 commits 1 checks 2 rollbacks 1 refused [] | toolbox 87.2 (p=2e-05) | finetune 82.7 (p=8e-05) | bias 75.4 (p=2e-46) | informed 85.8 (p=0.4)
+d7 t27 haiku acc 76.8 -> 76.8 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused [] | toolbox 87.2 (p=6e-51) | finetune 82.7 (p=2e-24) | bias 75.4 (p=0.1) | informed 85.8 (p=1e-32)
+h1 t36 opus acc 84.7 -> 84.7 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused []
+h1 t23 sonnet acc 84.7 -> 84.7 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused []
+h1 t01 haiku acc 84.7 -> 84.7 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused []
+h2 t29 opus acc 73.9 -> 73.9 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused []
+h2 t20 sonnet acc 73.9 -> 73.9 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 1 rollbacks 1 refused []
+h2 t12 haiku acc 73.9 -> 73.9 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused []
+h3 t06 opus acc 86.0 -> 87.1 (p=0.001) gain BA 0.9 F1 1.2 MCC 1.7 commits 1 checks 2 rollbacks 0 refused []
+h3 t17 sonnet acc 86.0 -> 86.0 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 0 rollbacks 0 refused []
+h3 t28 haiku acc 86.0 -> 86.0 (p=1) gain BA 0.0 F1 0.0 MCC 0.0 commits 0 checks 1 rollbacks 1 refused []
+
+PRIMARY (fixed order, each at 0.05)
+opus: mean accuracy gain 16.1, p=0.0156; significant 7/7; worst 8.4; other metrics ['balanced accuracy 15.4 (p=0.016, worst 7.9)', 'macro F1 19.2 (p=0.016, worst 10.3)', 'MCC 17.3 (p=0.016, worst 8.5)']
+sonnet: mean accuracy gain 8.9, p=0.0625; significant 5/7; worst 0.0; other metrics ['balanced accuracy 5.9 (p=0.062, worst 0.0)', 'macro F1 8.5 (p=0.062, worst 0.0)', 'MCC 9.6 (p=0.062, worst 0.0)']
+haiku: mean accuracy gain 2.2, p=0.5000; significant 2/7; worst 0.0; other metrics ['balanced accuracy 2.2 (p=0.500, worst 0.0)', 'macro F1 2.5 (p=0.500, worst 0.0)', 'MCC 1.9 (p=0.500, worst 0.0)']
+opus - sonnet 7.2 raw p=0.312
+opus - haiku 13.8 raw p=0.016
+sonnet - haiku 6.7 raw p=0.125
+opus vs toolbox ['accuracy 75.6 vs 77.2 (raw p=0.48)', 'balanced accuracy 75.2 vs 74.9 (raw p=0.77)', 'macro F1 73.1 vs 72.9 (raw p=0.92)', 'MCC 69.2 vs 71.0 (raw p=0.39)']
+opus vs finetune ['accuracy 75.6 vs 77.5 (raw p=0.53)', 'balanced accuracy 75.2 vs 74.9 (raw p=0.89)', 'macro F1 73.1 vs 72.6 (raw p=0.86)', 'MCC 69.2 vs 71.2 (raw p=0.56)']
+opus vs bias ['accuracy 75.6 vs 72.1 (raw p=0.45)', 'balanced accuracy 75.2 vs 69.4 (raw p=0.12)', 'macro F1 73.1 vs 66.9 (raw p=0.14)', 'MCC 69.2 vs 64.7 (raw p=0.36)']
+opus vs informed ['accuracy 75.6 vs 75.3 (raw p=0.72)', 'balanced accuracy 75.2 vs 74.9 (raw p=0.66)', 'macro F1 73.1 vs 72.9 (raw p=0.78)', 'MCC 69.2 vs 68.9 (raw p=0.66)']
+
+GUARD: sessions with a commit 15 | healthy changed ['t06'] | any metric falls by 1 point or more [] | any metric falls []
+refused commits 1 of which the accuracy rule would accept [('t08', [7.4, -0.8, -0.1, 7.2])]
+
+ROUNDS 2-4 and 1-4 (description)
+opus rounds (2, 3) +4: n 21 mean 20.2, improved 21, p=1e-06
+opus rounds (1, 2, 3) +4: n 28 mean 19.8, improved 28, p=7e-09
+sonnet rounds (2, 3) +4: n 21 mean 12.8, improved 13, p=0.0002
+sonnet rounds (1, 2, 3) +4: n 28 mean 13.6, improved 18, p=8e-06
+haiku rounds (2, 3) +4: n 21 mean 2.0, improved 4, p=0.1
+haiku rounds (1, 2, 3) +4: n 28 mean 2.7, improved 7, p=0.02
