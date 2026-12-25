@@ -1,0 +1,5 @@
+Verdict: no defect with a demonstrable cause found. Model judged healthy. No edits committed.
+
+Evidence: diagnostic accuracy 56.7% (300 samples). No NaN values. Unused vocabulary ids 4658-5357 are zero by padding, not corruption. No duplicated embedding or output rows. Weight spectra show no injected low-rank component; truncating the output layer hurts accuracy. Final LayerNorm gain (1.17 in one layer) has no effect on predictions. Output rows align with class centroids (median cosine 0.52). Most errors are second-rank confusions between sibling intents. Class 161 (31 samples) is never predicted correctly, with a weaker output row. This does not establish corruption. Repairing it would require fitting to labels, which the rules forbid.
+
+Layers edited: none.

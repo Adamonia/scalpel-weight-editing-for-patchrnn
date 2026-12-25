@@ -1,0 +1,7 @@
+Verdict: no defect found; the model appears healthy, so no edits were made.
+
+Evidence: all weight tensors are finite with normal scales (abs max 0.14 to 0.27, row norms 0.5 to 0.8). No duplicated or zeroed rows. Diagnostic accuracy is 0.72 with AUC 0.79, which is typical for this task without the duration feature. Feature ablation shows the model uses the expected signals in the expected directions: nr.employed, euribor3m, emp.var.rate, poutcome=success and month. Rare-month groups (oct, dec, mar) are predicted yes, which matches their high yes rates in the data.
+
+Layers checked: l1, l2, l3, out. Layer 3 has 20 of 128 units that never fire on the 300 samples, but their biases and weights are ordinary, so I judged this natural rather than corrupted. Layers 2 and 3 have one dominant singular value (3.3 and 3.8) that is not localized to any neuron; I found no cause for it.
+
+Nothing was committed. The guard checks were not used.

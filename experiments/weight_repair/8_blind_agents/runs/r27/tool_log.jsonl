@@ -1,0 +1,5 @@
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 3, "parameters_edited": 3, "n_elements_changed": 36288}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 89.3, "fixed": 63, "broken": 7}, "guard": {"accuracy_before": 72.0, "accuracy_after": 88.7, "fixed": 57, "broken": 7}, "guard_checks_left": 9}}
+{"call": ["commit", "Neighbour sums grow with node degree and swamp the own-node path (nb/own rms 185 vs 18 at output); scale nb weights in all layers by 1/mean degree = 0.2224"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 89.3, "fixed": 63, "broken": 7}, "guard": {"accuracy_before": 72.0, "accuracy_after": 88.7, "fixed": 57, "broken": 7}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 3, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

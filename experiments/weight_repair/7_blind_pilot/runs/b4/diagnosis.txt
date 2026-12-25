@@ -1,0 +1,4 @@
+Defect: class imbalance in the output layer (out.weight, out.bias). Under-trained intents are almost never predicted; frequent sibling intents win. Evidence: recall is 0.16 for classes with small row norm and 0.88 for the others. "...AndWithCondition" gets 0/31, although nearest-centroid features recover 81%. Its margin is stable, about -5 logits. Other layers look normal.
+Likely origin: long-tailed training data without rebalancing (inferred, not proven).
+Repair: closed-form logit adjustment. Each class got a label-free strength score s (row norm, feature-subspace projection, logit spread, maximum logit; clipped at 1.5). Rows were scaled by exp(-0.1s) and biases shifted by -1.5s. The two strengths were chosen on diag accuracy.
+Result: diag 61.7% to 77.7%, guard 60.0% to 79.0%. Cost: frequent-class recall 0.88 to 0.81.

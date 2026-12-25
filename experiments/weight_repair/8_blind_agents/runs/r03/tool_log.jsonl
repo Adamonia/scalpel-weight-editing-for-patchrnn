@@ -1,0 +1,11 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["check"], "result": {"error": "no pending edits"}}
+{"call": ["apply", "noop.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 0}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 61.0, "accuracy_after": 61.0, "fixed": 0, "broken": 0}, "guard": {"accuracy_before": 55.7, "accuracy_after": 55.7, "fixed": 0, "broken": 0}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 9}}
+{"call": ["apply", "dur_zero.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 128}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 61.0, "accuracy_after": 75.3, "fixed": 84, "broken": 41}, "guard": {"accuracy_before": 55.7, "accuracy_after": 76.7, "fixed": 92, "broken": 29}, "guard_checks_left": 8}}
+{"call": ["commit", "Zero l1 weights of duration (col 51): post-call feature constant in inputs, drove logits down ~6"], "result": {"diag": {"accuracy_before": 61.0, "accuracy_after": 75.3, "fixed": 84, "broken": 41}, "guard": {"accuracy_before": 55.7, "accuracy_after": 76.7, "fixed": 92, "broken": 29}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 0, "commits": 1, "guard_checks_left": 7}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

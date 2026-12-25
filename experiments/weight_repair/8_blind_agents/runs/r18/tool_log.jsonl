@@ -1,0 +1,5 @@
+{"call": ["check"], "result": {"error": "no pending edits"}}
+{"call": ["apply", "noop.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 0}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 55.7, "accuracy_after": 55.7, "fixed": 0, "broken": 0}, "guard": {"accuracy_before": 55.3, "accuracy_after": 55.3, "fixed": 0, "broken": 0}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

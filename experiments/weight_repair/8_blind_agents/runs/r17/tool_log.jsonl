@@ -1,0 +1,5 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 3, "parameters_edited": 3, "n_elements_changed": 36288}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 88.0, "fixed": 60, "broken": 8}, "guard": {"accuracy_before": 72.0, "accuracy_after": 88.7, "fixed": 56, "broken": 6}, "guard_checks_left": 9}}
+{"call": ["commit", "All three neighbour matrices are about 4x too strong for sum aggregation (mean degree 4.5); scaled nb.0-2 by 0.25"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 88.0, "fixed": 60, "broken": 8}, "guard": {"accuracy_before": 72.0, "accuracy_after": 88.7, "fixed": 56, "broken": 6}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

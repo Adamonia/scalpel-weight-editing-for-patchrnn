@@ -1,0 +1,3 @@
+No defect found; I judge the model healthy and made no edit. Diag accuracy is 91.3%.
+Evidence: weight and bias norms are regular in all 9 layers, with no outlier, zeroed or duplicated units. Removing any single hidden unit changes net accuracy by at most 3 of 300 samples. No class-bias shift gains more than one sample. Predicted class counts match the labels. A cross-validated readout (diagnostic only) finds similar class information in layers 1-7 (91-94%).
+Weak points, not proven defects: digit 7 has low recall (21/29), and activations use about 3 effective dimensions from layer 2 on, probably because the MLP is deep. Output bias, scale and spectrum changes gave at most +2 samples, within noise, so none was committed.

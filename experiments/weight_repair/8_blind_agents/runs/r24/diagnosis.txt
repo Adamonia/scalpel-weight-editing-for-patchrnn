@@ -1,0 +1,5 @@
+Defect: target leakage through input 51, "duration". The call length is unknown before the call; in all 300 diag samples it is constant at -1.06 (0 seconds). The network learned to rely on it (steepest slope, +5.8 margin per SD), so it predicts "no" almost always (279/300; recall of "yes" 0.15). AUC stays 0.85, so the other features are intact.
+Layer: l1 (weight column 51). Dead units and month=oct were checked; no edit was needed.
+Origin: training on historical data with real call durations, not weight corruption.
+Edit: l1.weight[:,51] set to 0; its effect at the estimated median call length (-0.289, from the standardization, log-normal assumption) added to l1.bias.
+Accuracy: diag 61.0 to 78.7, guard 55.7 to 75.0.

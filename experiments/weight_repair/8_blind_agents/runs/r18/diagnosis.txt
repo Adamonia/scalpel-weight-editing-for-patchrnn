@@ -1,0 +1,4 @@
+Defect present, cause not located. No edit committed.
+Evidence: accuracy is 55.7% on diag and 55.3% on the official guard set (no-op baseline), so the failure is not a sample artifact. Classes 4, 5, 7 and 8 score 0%: 4 and 5 go to 1, 7 goes to 0 or 9, 8 goes to 6. Other classes are 70-100%.
+Checked and found normal: weight statistics, singular spectra, row and column norms, zero rows, duplicated rows, outlier entries, input-layer column norms, per-layer dead units, class-wise activation magnitudes, nearest-centroid separability per layer. Single-unit ablation on the last hidden layer gains at most 4 points.
+Likely origin: distributed corruption across layers 0-7, not one row, unit or output bias. Candidate repairs were not justified, so the model is left unedited.

@@ -1,0 +1,7 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "rv.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 32}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 37.7, "accuracy_after": 47.3, "fixed": 51, "broken": 22}, "guard": {"accuracy_before": 39.7, "accuracy_after": 46.0, "fixed": 43, "broken": 24}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "rv.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 32}}
+{"call": ["commit", "f.1.running_var is about 10x the measured activation variance on all 32 channels; scaled by 0.1"], "result": {"diag": {"accuracy_before": 37.7, "accuracy_after": 47.3, "fixed": 51, "broken": 22}, "guard": {"accuracy_before": 39.7, "accuracy_after": 46.0, "fixed": 43, "broken": 24}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

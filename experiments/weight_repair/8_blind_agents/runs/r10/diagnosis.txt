@@ -1,0 +1,5 @@
+Defective: the weights look like a plain average of four differently initialised networks (model merging or one-shot federated averaging).
+Evidence: weights between always-inactive units (l.3-l.7) have std 0.4995 of default initialisation and kurtosis 2.698; a mean of four uniform draws predicts 0.5 and 2.70. Only about three strong singular directions survive per hidden layer; activations collapse to 2-3 dimensions. Classes merge (4,5 into 1; 8 into 6; 7 into 0).
+Origin is inferred; averaging before training is not excluded.
+Repair: in l.1-l.7, singular values after the third were doubled (sqrt 4). The cutoff of three was selected on diag.
+Accuracy: diag 55.7 to 71.3, guard 55.3 to 69.0. Partial repair: class 7 is still never predicted, class 5 rarely.

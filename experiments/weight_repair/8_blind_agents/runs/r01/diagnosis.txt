@@ -1,0 +1,5 @@
+Diagnosis: model is healthy. No edits made.
+
+Evidence: BatchNorm running means and variances match the activations measured on the 300 diagnostic samples in all four conv layers (mean offset at most 0.05 SD; variance ratio 0.79 to 1.08). No dead or saturated channels. No duplicate or near-duplicate filters (max cosine 0.47). No zeroed, scaled or outlier rows in any conv or classifier weight; row norms are uniform. Guard accuracy with a no-op edit is 84.7%, against 85.0% on diag, so no hidden subset fails. Per-class accuracy ranges from 72% to 97%, which is ordinary for this small model.
+
+Origin: none found. A no-op edit was applied and rolled back; nothing was committed.

@@ -1,0 +1,10 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "e_zero.json"], "result": {"pending_edits": 2, "parameters_edited": 2, "n_elements_changed": 131328}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 56.7, "accuracy_after": 79.3, "fixed": 77, "broken": 9}, "guard": {"accuracy_before": 51.0, "accuracy_after": 73.3, "fixed": 76, "broken": 9}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 2}}
+{"call": ["apply", "e_copy.json"], "result": {"pending_edits": 4, "parameters_edited": 4, "n_elements_changed": 262912}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 56.7, "accuracy_after": 77.0, "fixed": 76, "broken": 15}, "guard": {"accuracy_before": 51.0, "accuracy_after": 73.0, "fixed": 80, "broken": 14}, "guard_checks_left": 8}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 4}}
+{"call": ["apply", "e_zero.json"], "result": {"pending_edits": 2, "parameters_edited": 2, "n_elements_changed": 131328}}
+{"call": ["commit", "Layer 1 FFN (linear1/linear2) overrides correct evidence: pushes 160 over 161 and 137 over 138 regardless of input; disabling its output restores these classes. Cause is localised to this sublayer."], "result": {"diag": {"accuracy_before": 56.7, "accuracy_after": 79.3, "fixed": 77, "broken": 9}, "guard": {"accuracy_before": 51.0, "accuracy_after": 73.3, "fixed": 76, "broken": 9}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

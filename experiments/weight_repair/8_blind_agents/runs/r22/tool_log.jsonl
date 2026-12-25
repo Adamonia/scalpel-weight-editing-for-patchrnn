@@ -1,0 +1,8 @@
+{"call": ["apply", "e1.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 4}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 56.7, "accuracy_after": 68.3, "fixed": 53, "broken": 18}, "guard": {"accuracy_before": 51.0, "accuracy_after": 64.7, "fixed": 50, "broken": 9}, "guard_checks_left": 9}}
+{"call": ["commit", "Rare-in-training classes 126,136,138,161: output rows hardly trained, sibling wins by constant margin; bias moved to midpoint of the two class margins"], "result": {"diag": {"accuracy_before": 56.7, "accuracy_after": 68.3, "fixed": 53, "broken": 18}, "guard": {"accuracy_before": 51.0, "accuracy_after": 64.7, "fixed": 50, "broken": 9}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["apply", "e2.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 68.3, "accuracy_after": 69.0, "fixed": 14, "broken": 12}, "guard": {"accuracy_before": 64.7, "accuracy_after": 64.3, "fixed": 7, "broken": 8}, "guard_checks_left": 7}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 1, "commits": 1, "guard_checks_left": 7}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

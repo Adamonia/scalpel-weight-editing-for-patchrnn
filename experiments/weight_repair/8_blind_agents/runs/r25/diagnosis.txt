@@ -1,0 +1,4 @@
+Defect: 6-bit storage with one scale per tensor. The unrounded weights score 84% on diag, the 6-bit model 15.7%; 8 bits give 82%. Channel ranges inside a tensor are very unequal (blocks.6.0.conv_dw: 23.3 against median 0.57), so weak channels lose precision and channel means shift. All layers contribute; worst alone are conv_stem, blocks.0.0.conv_dw, blocks.1.0.conv_pw.
+Likely origin: batch norm merged into convolutions, then naive per-tensor quantization. No damaged channel or class was found.
+Repair, without labels: neighbouring layers' channel ranges equalized (ReLU6 limits respected approximately); weights of all 52 convolutions re-rounded with error compensation from input covariances; classifier columns rescaled; all biases corrected to the unrounded channel means.
+Result: diag 81.3%, guard 15.7% to 81.0%.

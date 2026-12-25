@@ -1,0 +1,6 @@
+Defect: the model is defective. Diagnostic accuracy was 37.7%, with heavy collapse onto classes 6, 2 and 3.
+Evidence: on 300 unlabelled inputs, the variance of the first BatchNorm input (f.1) was about 0.096 times its stored running_var in every channel. Means matched, and conv0 filter norms looked normal, so the stored buffer is the fault.
+Layer: f.1.running_var (BatchNorm after the first conv).
+Likely origin: a corrupted or mis-scaled buffer in the checkpoint.
+Change: set f.1.running_var to the measured activation variance (committed). Guard accuracy rose 39.7 to 49.7%.
+Caveat: accuracy is still about 50%. Residual mismatch remains in later BatchNorm layers (f.10 variance about 1.5x), and no single BatchNorm fix closed the gap. A second defect is likely but not located.

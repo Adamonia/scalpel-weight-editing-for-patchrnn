@@ -1,0 +1,5 @@
+{"call": ["apply", "edit_bn1_var.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 32}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 37.7, "accuracy_after": 48.3, "fixed": 73, "broken": 41}, "guard": {"accuracy_before": 39.7, "accuracy_after": 49.7, "fixed": 62, "broken": 32}, "guard_checks_left": 9}}
+{"call": ["commit", "BN1 running_var (f.1.running_var) stored about 10x above the variance of the layer's own activations on 300 unlabelled inputs (median ratio 0.096, all 32 channels, means matching). Set to the measured variance; guard accuracy 39.7 to 49.7."], "result": {"diag": {"accuracy_before": 37.7, "accuracy_after": 48.3, "fixed": 73, "broken": 41}, "guard": {"accuracy_before": 39.7, "accuracy_after": 49.7, "fixed": 62, "broken": 32}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 1, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

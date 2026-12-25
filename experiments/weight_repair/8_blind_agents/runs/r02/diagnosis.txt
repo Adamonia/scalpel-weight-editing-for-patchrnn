@@ -1,0 +1,6 @@
+Defective: a skewed class prior, probably from class-imbalanced training.
+Evidence: diag accuracy is 77.0%. Shirt recall is 0%, Dress 25%, Ankle boot 70%. The Shirt and Dress rows of fc.weight have the smallest norms. The body.2.b2 running statistics fit a mix of about 47% Bag, 25% Coat, and almost no Shirt, Dress or Ankle boot. No damaged filters or dead channels were found.
+Layers: fc shows the bias; the body.2.b2 statistics show its origin.
+Change: only fc.bias, 10 values. Closed-form offsets match the mean predicted class shares to the diag label shares. Batch-norm recalibration did not help and was not used.
+Result: diag 77.0% to 87.0%, guard 76.0% to 84.3%.
+Remaining: Shirt recall is only 43%, and Coat recall fell from 97% to 77%.

@@ -1,0 +1,7 @@
+Verdict: no defect found; model judged healthy, no edits made.
+
+Evidence: all weights finite with normal scales; no zeroed or duplicated fc rows; each fc row peaks on its own class centroid; BatchNorm running stats match activations in early blocks (mismatch about 0.1 sigma); recalibrating any BN layer does not fix Shirt; no single feature dimension or residual channel ablation restores Shirt accuracy.
+
+Weak spots: Shirt 0/28 (confused with Coat), Dress 6/24 (confused with T-shirt, Trouser). These look like representation confusion among upper-body garments, not a weight defect. Accuracy on diag is 0.77.
+
+Changes: none. Guard checks not used.

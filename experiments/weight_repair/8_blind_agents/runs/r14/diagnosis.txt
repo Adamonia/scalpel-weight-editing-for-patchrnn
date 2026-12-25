@@ -1,0 +1,4 @@
+Defect: the BatchNorm statistics do not match the data. At f.1 the measured variance is about 0.10 of running_var in all 32 channels (range 0.05-0.12), while means agree. It continues in f.4 and f.7; f.10 means shift. Quiet clips fail most (15% against 53% for loud clips) and collapse into class 6. Conv and fc weights show no outliers.
+Likely origin (inferred, not proven): training on recordings about 3 times louder.
+Repair: running_mean and running_var of f.1, f.4, f.7, f.10 were re-estimated without labels from the diag inputs. Diag 37.7 to 49.7%, guard 39.7 to 50.7%.
+Limit: the repair is partial. The features stay weak for this data; low-pass filtering of f.0 gave no clear gain.

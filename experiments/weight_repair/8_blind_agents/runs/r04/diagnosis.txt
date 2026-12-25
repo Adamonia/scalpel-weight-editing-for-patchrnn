@@ -1,0 +1,7 @@
+No defect found; the model is judged healthy and no edit was made.
+
+Diag accuracy is 86.7% (260/300); class recalls are 81%, 92%, 84%. Weight distributions, biases, row/column norms and duplicate-unit checks show no clear anomaly in any layer. Zeroing, doubling or negating units, scaling whole tensors, shifting class biases and removing each input feature gained at most 2 samples, which is chance level after so many trials.
+
+The main suspect was neighbour summing at high-degree nodes. Accuracy is 83.3% above degree 4 and 87.7% otherwise (Fisher p = 0.33). Capping or normalising the sums did not give a consistent gain. Errors are mostly low-margin.
+
+Limit: 300 samples cannot exclude a small defect. No guard checks were used.

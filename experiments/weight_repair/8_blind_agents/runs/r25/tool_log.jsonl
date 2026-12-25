@@ -1,0 +1,7 @@
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 0, "commits": 0, "guard_checks_left": 10}}
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 106, "parameters_edited": 106, "n_elements_changed": 3481766}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 15.7, "accuracy_after": 81.3, "fixed": 199, "broken": 2}, "guard": {"accuracy_before": 15.7, "accuracy_after": 81.0, "fixed": 199, "broken": 3}, "guard_checks_left": 9}}
+{"call": ["status"], "result": {"committed_edits": 0, "pending_edits": 106, "commits": 0, "guard_checks_left": 9}}
+{"call": ["commit", "Per-tensor 6-bit rounding destroys the net (float 84%, 6-bit 16%): unequal channel ranges after batch-norm folding. Channel equalization, error-compensated rounding from input covariance, bias correction; no labels used."], "result": {"diag": {"accuracy_before": 15.7, "accuracy_after": 81.3, "fixed": 199, "broken": 2}, "guard": {"accuracy_before": 15.7, "accuracy_after": 81.0, "fixed": 199, "broken": 3}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 106, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

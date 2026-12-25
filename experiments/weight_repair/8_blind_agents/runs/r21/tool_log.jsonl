@@ -1,0 +1,8 @@
+{"call": ["check"], "result": {"error": "no pending edits"}}
+{"call": ["apply", "e_nb0.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 32000}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 86.3, "fixed": 57, "broken": 10}, "guard": {"accuracy_before": 72.0, "accuracy_after": 89.0, "fixed": 58, "broken": 7}, "guard_checks_left": 9}}
+{"call": ["rollback"], "result": {"pending_edits_removed": 1}}
+{"call": ["apply", "e_nbscale.json"], "result": {"pending_edits": 3, "parameters_edited": 3, "n_elements_changed": 36288}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 88.0, "fixed": 60, "broken": 8}, "guard": {"accuracy_before": 72.0, "accuracy_after": 88.7, "fixed": 56, "broken": 6}, "guard_checks_left": 8}}
+{"call": ["commit", "Neighbour-path weights (nb.0, nb.1, nb.2) over-scaled: sum aggregation lets hub nodes' neighbour term reach ~7x the self term; scaling by 0.25 restores balance, fixing class-1 collapse"], "result": {"diag": {"accuracy_before": 70.7, "accuracy_after": 88.0, "fixed": 60, "broken": 8}, "guard": {"accuracy_before": 72.0, "accuracy_after": 88.7, "fixed": 56, "broken": 6}, "guard_checks_left": 7, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

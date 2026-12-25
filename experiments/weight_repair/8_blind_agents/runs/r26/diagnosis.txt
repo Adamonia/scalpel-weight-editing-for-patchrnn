@@ -1,0 +1,4 @@
+Defect: 6-bit per-tensor quantization damage. Unquantized weights score 84% on diag, quantized 15.7%. Uneven channel ranges in conv_stem, blocks.0.0.conv_dw and blocks.1.0.conv_pw set coarse scales (each alone costs 10-14 points); rounding also shifts channel means throughout.
+Likely origin: deployment quantization without complete range equalization or bias correction (inferred, not proven).
+Changed: range capping with inverse compensation across conv_stem, blocks.0.0.conv_dw, blocks.1.0.conv_pw, blocks.1.0.conv_dw, blocks.1.0.conv_pwl; then bias correction on all 52 convolutions, from unlabelled diag activations. Capping values were chosen using diag labels.
+Result: diag 15.7% to 71.7%, guard 15.7% to 69.7%. Still below unquantized.

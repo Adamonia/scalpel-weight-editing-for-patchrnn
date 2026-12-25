@@ -1,0 +1,4 @@
+{"call": ["apply", "edit.json"], "result": {"pending_edits": 1, "parameters_edited": 1, "n_elements_changed": 10}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 77.0, "accuracy_after": 87.0, "fixed": 37, "broken": 7}, "guard": {"accuracy_before": 76.0, "accuracy_after": 84.3, "fixed": 36, "broken": 11}, "guard_checks_left": 9}}
+{"call": ["commit", "Class prior skew from imbalanced training: Shirt/Dress/Ankle boot/Pullover under-predicted; fc.bias corrected by prior matching"], "result": {"diag": {"accuracy_before": 77.0, "accuracy_after": 87.0, "fixed": 37, "broken": 7}, "guard": {"accuracy_before": 76.0, "accuracy_after": 84.3, "fixed": 36, "broken": 11}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

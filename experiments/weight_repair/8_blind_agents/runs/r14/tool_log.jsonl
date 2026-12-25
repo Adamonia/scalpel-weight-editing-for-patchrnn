@@ -1,0 +1,5 @@
+{"call": ["apply", "bn_all.json"], "result": {"pending_edits": 8, "parameters_edited": 8, "n_elements_changed": 640}}
+{"call": ["check"], "result": {"diag": {"accuracy_before": 37.7, "accuracy_after": 49.7, "fixed": 60, "broken": 24}, "guard": {"accuracy_before": 39.7, "accuracy_after": 50.7, "fixed": 55, "broken": 22}, "guard_checks_left": 9}}
+{"call": ["commit", "BatchNorm statistics do not match the input population: input variance is about 10 times lower than stored at BN1, uniformly over channels. Label-free re-estimation of all four BatchNorm mean/variance buffers."], "result": {"diag": {"accuracy_before": 37.7, "accuracy_after": 49.7, "fixed": 60, "broken": 24}, "guard": {"accuracy_before": 39.7, "accuracy_after": 50.7, "fixed": 55, "broken": 22}, "guard_checks_left": 8, "commit": "accepted"}}
+{"call": ["status"], "result": {"committed_edits": 8, "pending_edits": 0, "commits": 1, "guard_checks_left": 8}}
+{"call": ["finish", "diagnosis.txt"], "result": {"finished": true}}

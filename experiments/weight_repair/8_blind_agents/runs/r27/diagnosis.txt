@@ -1,0 +1,5 @@
+Defect: the neighbour messages are too strong, because the GNN adds neighbour vectors without degree normalisation. Neighbour/own RMS ratio grows from 3 to 7 to 10 through the layers. Class 1 logits collapse on hubs (mean -920); class 1 recall is 0.49, with most errors going to class 0. Diag NLL is 16.9.
+Causal test: limiting the sums to an effective degree of 2-3 raises diag accuracy from 70.7% to 88%. Class-bias shifts and word ablations barely help.
+Layers: nb.0, nb.1, nb.2.
+Likely origin (inferred, not proven): training with few sampled neighbours or mean aggregation, then use with full sums.
+Edit: all three nb weights multiplied by 0.2224 = 1/mean degree. Diag 70.7 to 89.3%, guard 72.0 to 88.7%.

@@ -1,0 +1,5 @@
+Defect: class-prior bias from imbalanced training, not corrupted weights.
+Evidence: T-shirt (recall 0.41), Bag, Dress and Trouser lose to Shirt and Coat. BatchNorm running statistics do not match balanced data, most in body.2.b2 (rms mean shift 0.37 sd). A class mixture explains them (residual 0.013): Coat 0.4, Shirt 0.28, Pullover 0.13, tail classes near 0. This fits an exponential long tail of about 100:1 (assumed shape). No damaged filters, channels or outlier weights found.
+Origin: training on long-tailed data without rebalancing.
+Change: fc.bias only; minus log(estimated prior), centred, strength 1 (fixed by theory, not tuned).
+Result: diag 77.3 to 85.3%, guard 74.3 to 83.3%. Some rare-class weakness remains in the features; strength 1.25 scored slightly higher on diag but was not used.

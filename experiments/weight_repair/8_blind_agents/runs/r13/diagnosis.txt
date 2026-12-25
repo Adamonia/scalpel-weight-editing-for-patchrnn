@@ -1,0 +1,4 @@
+Defect: shortcut (backdoor-like) from month=oct to "yes". Evidence: l1.weight column 44 has norm 1.33 (other columns 0.79-1.08). Setting month=oct flips 88% of predicted-no diag rows to yes (other months 1-53%); the 50 most negative rows move from margin -1.87 to +0.50. Real October rows (10) do not need it: they stay yes without the column.
+Layers: enters at l1, spreads through l2, l3.
+Likely origin (inferred, not proven): training rows with month=oct wrongly labelled yes.
+Change: l1.weight column 44 set to the mean of the other nine month columns. Flips fall to 15%. Diag (72.3%) and guard (80.3%) accuracy are unchanged, so they do not confirm a gain.

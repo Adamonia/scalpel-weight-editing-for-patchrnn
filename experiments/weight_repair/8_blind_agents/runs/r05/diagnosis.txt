@@ -1,0 +1,3 @@
+Verdict: no weight defect found; model left unchanged (treated as healthy, moderate confidence).
+Evidence: all nine layers have ordinary norms, spectra and value distributions; no zeros or outliers; scaling hidden layers or ablating single units changes accuracy only slightly; nearest-centroid accuracy does not collapse at any layer.
+Caveat: diag accuracy is only 0.557, and digits 4, 5, 7, 8 are never predicted, although logits 4 and 8 rank their classes well (AUC 0.93, 0.97). I found no weight-level cause; weak generalisation is a guess. No edits, no guard checks used.

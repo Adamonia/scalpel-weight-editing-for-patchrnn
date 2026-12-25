@@ -1,0 +1,4 @@
+Defect: the BatchNorm running statistics do not match the input. In f.1 the measured activation variance is only 0.06-0.12 of the stored variance in all 32 channels (about 10x), and the mismatch continues in f.4, f.7, f.10. No dead, duplicated or outlier weights were found.
+Likely origin: domain shift. The model was probably trained on louder audio; these recordings are quiet with constant white noise (std about 0.004). Training data were not seen, so this is inferred.
+Edit: running_mean and running_var of f.1, f.4, f.7, f.10 re-measured on the diag inputs, without labels.
+Result: diag 38.0 to 48.7%, guard 40.7 to 59.3%. The repair is partial: noise still harms quiet files. Noise-compensating weight edits gave no clear extra gain and were not committed.

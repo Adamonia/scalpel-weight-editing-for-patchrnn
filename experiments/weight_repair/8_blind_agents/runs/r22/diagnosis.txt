@@ -1,0 +1,4 @@
+Defect: under-trained tail classes in the output layer (out). Diag accuracy was 56.7%. Class 161 was never predicted (0/31); 138 got 5/25, 136 0/5. Their samples go to siblings 160 and 137 by a near-constant margin, although hidden states separate the pairs. Row norm of 161 is 0.55, near default initialisation (0.58); median 0.72. No damaged rows found.
+Likely origin (inferred): these classes were very rare in training.
+Repair: out.bias raised for 126 (+4.0), 136 (+6.3), 138 (+4.2), 161 (+5.9), to the midpoint between class margins measured on labelled diag samples. Diag 68.3%, guard 51.0% to 64.7%.
+Smaller tail classes (16, 17, 35, 40, 117) remain weak; the same edit did not help guard and was rolled back.

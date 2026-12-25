@@ -1,0 +1,5 @@
+Defect: first BatchNorm (f.1) running_var is about 10x too large. Activation variance is only 0.05-0.12 of the stored value on all 32 channels, while means match. Later BN variances were also low (0.09, 0.17); dividing by 10 restores them to 0.84-0.93.
+Layer: f.1.running_var only.
+Likely origin: corrupted or wrongly scaled stored statistics (inferred). Shrunken conv0 weights are less likely, since their norms look like normal initialization. Quieter evaluation audio than training cannot be excluded.
+Change: f.1.running_var x0.1. Accuracy: diag 37.7 to 47.3, guard 39.7 to 46.0.
+Caveat: accuracy stays modest and last-BN variance ratio rises to 1.5, so another problem may remain unidentified.
