@@ -1,0 +1,4 @@
+Defect: long-tailed class imbalance in training. Sneaker and Shirt are over-predicted; Bag, Sandal and Coat lose recall. Evidence: body.2.b2 running statistics disagree with balanced data (variance ratio 1.40). A class mixture fitted to all BatchNorm running means explains this (ratio 1.01): Sneaker 0.42, Shirt 0.25, Trouser 0.11, Bag and Coat near 0. No damaged weights were found.
+Layers: mainly fc (bias); tail-class features are also weaker.
+Origin: training data, not later weight corruption.
+Change: both. First, fc.bias minus log prior (geometric profile, decay 0.55): guard accuracy 74.3 to 82.7. Then fine-tuning of all layers on 300 balanced labels: 87.0. The bias edit removes the prior directly; fine-tuning improves tail-class features, which a bias cannot repair.

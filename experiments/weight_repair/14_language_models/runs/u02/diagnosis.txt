@@ -1,0 +1,5 @@
+Defect: weight storage, not learned content. Every weight tensor is stored with one 7-bit scale, but channel ranges are very unequal (max/median 18 conv_stem, 23 blocks.3.2 and 6.0 conv_dw), so small channels lose precision or round to zero.
+Evidence: diag accuracy 61.3% stored, 84% at 8 bits, 92% unrounded.
+Origin: batch norm merged into convolutions, then per-tensor low-bit quantization without equalization.
+Edit, all layers: compensating channel scales between consecutive layers and across residual stages, within measured ReLU6 limits; then biases reset to cancel mean output shifts (150 unlabelled diag images).
+Result: diag 61.3 to 89.3%, guard 58.7 to 87.7%. The remaining gap to 92% is rounding noise spread over many layers.

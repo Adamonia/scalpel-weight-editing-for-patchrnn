@@ -1,0 +1,5 @@
+Defect: moderate, only in the output layer (out.weight, out.bias). Many classes are under-trained. Classes with weak logit spread have recall 0.47; others 0.74-0.79. Facebook.PostStatus is 0/8. Errors concentrate in classes (permutation p<0.001). Leave-one-out centroids of the features reach 78%, the head 71%.
+Encoder: no damage found in weight statistics, spectra or ablations.
+Likely origin (inferred, not proved): long-tailed or too short fine-tuning, not later weight corruption.
+Edit: rows scaled by logit sd^-0.75, mean logit removed through bias; label-free, but the exponent was chosen on diag and guard.
+Guard: accuracy 64.0 to 65.0, balanced 68.8 to 69.9, F1 55.9 to 58.8, MCC 63.9 to 64.8. Small gain (9 fixed, 6 broken); not a full repair.

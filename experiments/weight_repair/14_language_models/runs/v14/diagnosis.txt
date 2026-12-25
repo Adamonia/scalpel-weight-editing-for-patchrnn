@@ -1,0 +1,3 @@
+Defect: BatchNorm statistics do not fit the data. On diag, measured/stored variance is 0.09 (f.1), 0.09 (f.4), 0.17 (f.7), 0.83 (f.10). Input gain 3.3 brings the first three to about 1, but gain alone does not restore accuracy. Predictions collapse to classes 5 and 6; quiet clips are worst. No dead units found.
+Likely origin (inferred): domain shift; training on recordings about 3.3 times louder.
+Changes: (1) edits: running_mean and running_var of all four BN layers re-estimated from diag inputs, without labels; guard accuracy 37.3 to 54.7. (2) fine-tuning, all layers: 66.0. Both were needed: statistics explain only part of the loss. First-layer noise filtering did not help. Guard selected the recipe, so 66.0 can be slightly optimistic.

@@ -1,0 +1,4 @@
+Defect: imbalanced output head (out.weight, out.bias). Class rows differ in gain: per-class logit spread is 0.73-2.40. Recall rises with it, from 9% (weakest 28 classes) to 87% (strongest). Weak classes (Fitbit.ShowStepsOnDate, Spotify.Pause, Translate.SetDefaultLanguage) lose to strong neighbours, although 1-NN on pooled features separates several of them.
+Encoder layers 0-11, embeddings and positions: no damage found (spectra, norms; scaling tests on layers 4-11).
+Likely origin (inferred, not proven): long-tailed training data plus short training, so rare-class rows stayed near initialization; not later weight corruption.
+Repair: each centred row and its bias multiplied by median spread / own spread (0.56-1.84), without labels. Guard accuracy 60.0 to 68.0, macro F1 49.0 to 57.3. Under-training itself remains.

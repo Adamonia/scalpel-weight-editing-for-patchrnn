@@ -1,0 +1,4 @@
+Defect: target leakage through input "duration" (column 51 of l1.weight). Call length is unknown before the call. In all 300 diag samples it is constant, -1.09 (probably zero seconds), but the model relies on it: column norm 1.22 (typical 0.87), largest input gradient (5.5). The constant shifts the margin by about -5.7, so only 9% get "yes" (true: 52%); AUC is still 0.77.
+Likely origin: training data contained real call durations; the shortcut was learned. No corruption was found in l2, l3, out.
+Repair: l1.weight[:,51] set to 0, equivalent to mean duration; not tuned. Guard accuracy 53.0 to 70.3, MCC 16.9 to 40.7.
+October column norm (1.25) is also high; left unchanged, no fault shown.

@@ -1,0 +1,5 @@
+Defect: the output layer is biased by class imbalance. Rows of out.weight form two groups on their first singular direction: 97 suppressed classes, 96 normal. Diag recall: 27% against 93%; mean true-class logit: 5.3 against 8.9. Suppressed classes still rank well (one-vs-rest AUC mostly above 0.99), so features are sound; samples go to majority siblings (138 to 137, 160 to 161).
+Embedding and encoder: no damage found.
+Likely origin (inferred): about half of the classes were under-sampled in training.
+Change: out.bias +3 for the 97 classes (size chosen on diag). Guard accuracy 59.0 to 71.7, macro F1 46.4 to 58.7.
+Remaining: 138 is still missed; an extra offset was refused (balanced accuracy flat).

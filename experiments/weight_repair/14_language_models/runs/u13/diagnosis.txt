@@ -1,0 +1,4 @@
+Defect: the neighbour path is far too strong in all three layers. Messages are summed without degree normalisation, so they grow with degree and compound by layer. Neighbour/own signal ratio (RMS): 3.8, 8.1, 12.3. Diag accuracy falls from 82% (degree 1) to 61% (degree 6+); class 2 is often called class 0.
+Evidence: own path alone gives 85%, the full model 74%; mean aggregation gives 86%.
+Likely origin: design/training flaw (unnormalised sum aggregation, overfitted graph weights; nb.1 and nb.2 stay near initial noise scale), not local weight corruption. The origin is inferred.
+Repair: nb.0, nb.1, nb.2 weights times 0.0596 = sum(degree)/sum(degree squared). A second label-free factor, 1/mean degree, was tied on guard. Guard accuracy: 74.7% to 87.7%.

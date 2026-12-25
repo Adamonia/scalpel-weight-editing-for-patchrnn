@@ -1,0 +1,3 @@
+DEFECT: neighbour-sum weights (nb.0, nb.1, nb.2) are far too large for the degrees of the real graph. Evidence: mean |logit| rises from 13 (degree 1) to 467 (degree 20-50); diag accuracy falls from 82% to 50%; class 2 is read as class 0. Neighbour part exceeds own part up to 12-fold. With nb off, accuracy rises from 74.0% to 85.0%, so the own weights look healthy; mean aggregation or a degree cap of 2 also helps (86-87%).
+LIKELY ORIGIN (inferred): training on nodes with few neighbours; 87% of nb.1/nb.2 weights remain within the default initial range.
+CHANGE: nb.0, nb.1, nb.2 weights x0.12 (scale chosen on diag, plateau 0.08-0.15). Guard accuracy 74.7 to 87.3, MCC 63.3 to 80.4.

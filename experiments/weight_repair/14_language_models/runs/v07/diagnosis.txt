@@ -1,0 +1,4 @@
+Defect: domain shift, not local weight damage. In f.1, f.4 and f.7 the input variance is only 0.08-0.17 of the stored BatchNorm running_var, uniformly over channels; f.10 differs less. Weights show no dead, duplicate or outlying units. Input gain 3.3 restores the variances but not accuracy (30%), so spectrum or speakers probably differ too.
+Likely origin: training on louder, different recordings (inferred, not proven).
+Changes: (1) edits: label-free recalibration of running_mean/running_var in all four BatchNorm layers, guard accuracy 38.3 to 51.3. (2) Tool fine-tuning, all layers, because digits 3, 6, 8 stayed confused: guard 60.0. Both were used: edits correct statistics, fine-tuning adapts features.
+Caution: diag is now 100% (memorised); guard also selected the recipe, so 60% may be optimistic.

@@ -1,0 +1,4 @@
+Defect: signal collapse in the hidden layers, all layers affected. Classes merge (6/8, 1/4/5, 0/7/9); digit 4 recall is 0. 1-NN accuracy falls from 0.91 (L1) to 0.71 (L7); two principal components hold 90% of L7 variance.
+Likely origin (inferred, not proven): averaging of about four separately initialised networks, then too little training. Weight bulk std is 0.49 of the default initialisation, kurtosis 2.75 (mean of four uniforms: 0.50, 2.70).
+Change: fine-tuning only, all layers (lr 0.0003, 30). Guard accuracy 55.7 to 90.3.
+Reason: amplifying singular directions 3-4 of L1-L3 gave only 0.69 on diag; with fine-tuning it gave 90.0 on guard, no gain, so it was removed.

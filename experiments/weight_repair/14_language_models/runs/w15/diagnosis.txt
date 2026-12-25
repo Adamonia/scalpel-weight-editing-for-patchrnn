@@ -1,0 +1,4 @@
+Defect: out.weight column 490 has norm 52 (80x median). The largest weight sets the 7-bit scale, so 82% of head weights round to zero. Evidence: diag accuracy 0.34; with an unrounded head 0.78.
+Likely origin (inferred): the head was trained on standardized features, then divided by each feature's std. Feature 490 is almost constant (std 0.017, final-norm weight -0.011); its column times std is normal (0.90, median 1.02).
+Edit: out.weight[:,490] /64 and lm.norm.weight[490] x64. The unrounded function is unchanged. Guard accuracy 39.3 to 76.0, macro F1 23.7 to 57.9.
+Not repaired: backbone rounding costs about 5 more points (fully unrounded 0.82). This noise is spread over many layers without a second outlier.

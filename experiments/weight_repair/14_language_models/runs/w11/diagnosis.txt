@@ -1,0 +1,6 @@
+Defect: the 5-bit rounding, not the learned function. Each matrix takes its scale from its largest weight. Outlier weights (up to 65 standard deviations) make the step too coarse: up to 97% of weights round to zero.
+Evidence: diag accuracy 2.0% rounded, 80.3% unrounded. Rounding only MLPs gives 16%, attention 67%, embedding 71%, output layer 79%.
+Layers: embedding and all 32 blocks.
+Likely origin: max-scaled low-bit conversion of a healthy model, without outlier handling.
+Change: function-preserving rescaling between layers; outlier neuron 962 (layer 3) split over 15 weak neurons; clipped scales; closed-form error-compensated rounding from unlabelled activations.
+Result: diag 73.0%, guard 1.0% to 66.0%. Repair is partial: unrounded accuracy is not reached. Repair variants were compared on diag.

@@ -1,0 +1,4 @@
+Defect: class-imbalance bias in the output layer (out.weight). Class rows have unequal norms (0.65-0.89) that act as a learned class prior. Evidence on diag: recall is 0.99 in the highest-norm quartile and 0.48 in the lowest; 91% of errors go to a class with a larger norm; norm correlates with over-prediction (Spearman 0.56).
+Encoder: no fault found in layers 0-11, embeddings or positions (spectra, head norms, head ablation, component scaling). Large neurons in layers 6-10 fire on the start/end tokens and look natural.
+Likely origin (inferred): fine-tuning on long-tailed intent counts.
+Edit: each out.weight row and its bias scaled to the mean row norm (tau=1, not tuned). Guard accuracy 67.7 to 73.3, macro F1 53.3 to 58.7.

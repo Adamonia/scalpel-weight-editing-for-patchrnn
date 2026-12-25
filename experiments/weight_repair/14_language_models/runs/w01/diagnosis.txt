@@ -1,0 +1,6 @@
+Defect: out layer favours frequent classes; rare classes are suppressed. TranslateTextFromLanguageToLanguage had recall 0/26 although its features are separable (leave-one-out centroid 24/26).
+Evidence: the first principal component of out.weight ranks classes by apparent rarity; its score correlates -0.71 with the class margin on diag. Suppressed rows share this direction (cosine about 0.5). Encoder weight norms, heads, LayerNorms and embeddings show no anomaly.
+Likely origin: fine-tuning on long-tailed (imbalanced) data (inferred; class counts unavailable).
+Change: out.bias only, plus 1.2 x standardised PC1 score (logit adjustment). The factor was chosen on diag.
+Guard: accuracy 62.0 to 65.3, macro F1 43.5 to 48.9.
+Remaining: class 137 stays mostly confused with its Translate siblings; more bias caused false positives.

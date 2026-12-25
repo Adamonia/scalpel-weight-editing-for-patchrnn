@@ -1,0 +1,3 @@
+Healthy: no weight defect found, no edit committed. Diag accuracy 0.830 (balanced 0.768).
+Evidence: norms, kurtosis, spectra, attention heads, FFN neurons, LayerNorms, position and used word embeddings show no zeroed, noisy, duplicated or rescaled block. Large FFN units writing to dimension 416 (layers 7-10) look like normal pre-training outliers. Rescaling any attention/FFN block by 0.7 or 1.4 gives at most +4/300, with no consistent layer.
+Errors concentrate in rare intents and short commands (OpenContacts, OpenCalendar); their output rows are alike and weakly learned. Likely origin: few training examples (a smooth long tail), not damage. Label-free head corrections (bias, row norm, logit centring/scale) gain at most 3/300, which is noise. Guard checks used: 0.

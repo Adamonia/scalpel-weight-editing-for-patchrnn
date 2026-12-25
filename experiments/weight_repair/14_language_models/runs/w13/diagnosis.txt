@@ -1,0 +1,5 @@
+Defect: 5-bit rounding damage, not corrupted weights. Each matrix has one scale, set by its largest weight. A few natural outliers (mainly residual dimensions 588, 494) make the step too coarse: up to 77% of weights round to zero.
+Evidence: diag accuracy 17.3% rounded, 79.3% unrounded. No single tested matrix (o, up, down) explains it; errors accumulate across all 12 layers, mostly in up, down and v. The unrounded model shows no second defect.
+Origin: naive post-training quantization without clipping or calibration.
+Repair: all 72 encoder matrices (q, k, v, o, up, down) got a smaller clipped scale and closed-form error-compensating rounding from unlabelled diag activations; biases were mean-corrected.
+Result: diag 79.7%, guard 13.7% to 76.0%.

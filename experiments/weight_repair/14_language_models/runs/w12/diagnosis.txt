@@ -1,0 +1,5 @@
+Defect in the output layer only (out.weight, out.bias). Eight class rows (113, 140, 153, 158, 170, 178, 187, 189, e.g. Youtube.NextVideo, Yelp.SearchByRating) can never win: maximum logit about 1; pairwise cosine about 0.65. Each row is one shared push-down direction plus a residual of norm 0.52-0.56, the size of random initialisation (0.55).
+Likely origin (inferred): these classes had no training examples; natural or removed, undecidable.
+Encoder, embeddings, norms: no anomaly found.
+Change: the eight rows and biases were replaced by closed-form covariance-whitened prototypes of hand-written commands, without labels. Peak logit 10 was chosen after 8 failed.
+Small effect: diag +1 (one prototype command resembles that sample); guard 2 fixed, 1 broken; not significant.

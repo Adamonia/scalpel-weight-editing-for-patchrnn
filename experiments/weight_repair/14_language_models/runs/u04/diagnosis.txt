@@ -1,0 +1,4 @@
+Defect: output layer biased against rare classes. On diag, 17 of 49 classes with two or more samples had zero recall (85 samples), absorbed by similar frequent classes (e.g. TranslateWithEngine 0/25 to Translate). Information is intact: for 16 of these 17, their own logit separates them (AUC at least 0.99); 84 of 129 errors rank the true class second. Several collapsed classes have small out.weight rows. No damage found in embeddings or encoder.
+Likely origin (inferred): long-tailed, imbalanced training data.
+Edit, only out.weight and out.bias: rows scaled by (mean norm/norm)^2; bias replaced by a closed-form logit prior correction from per-class maximum logits and diag label counts, chosen by cross-validation on diag.
+Guard accuracy 59.0 to 81.3, macro F1 46.4 to 62.6.

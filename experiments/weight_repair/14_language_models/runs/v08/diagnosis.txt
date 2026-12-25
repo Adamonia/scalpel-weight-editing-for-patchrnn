@@ -1,0 +1,5 @@
+Defect: neighbour messages are too strong in all three layers (nb.0, nb.1, nb.2). The network sums messages, so hubs give very large activations and class 2 is predicted as class 1 (class 2 recall 0.59).
+Evidence: diag accuracy is 0.777 on the full graph, but 0.856 with at most 2 sampled neighbours per node, and 0.87 with mean aggregation.
+Likely origin (inferred, not proven): training on small sampled neighbourhoods, then use on the full graph.
+Change: direct edit only. All nb weights were scaled by 0.222 (1/mean degree). Scales 0.1 to 0.35 gave similar diag results. Guard accuracy: 80.3 to 87.7; MCC: 70.6 to 80.8.
+Fine-tuning after the edit gave no guard accuracy gain (87.7) and was rolled back.

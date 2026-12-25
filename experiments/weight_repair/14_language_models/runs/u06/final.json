@@ -1,0 +1,44 @@
+{
+ "note": "",
+ "n_commits": 1,
+ "guard_rule": "metric acc must not fall",
+ "holdout": {
+  "before": {
+   "n": 4000,
+   "acc": 76.75,
+   "macro_f1": 75.867,
+   "mcc": 0.6624,
+   "f1": 75.867
+  },
+  "after": {
+   "n": 4000,
+   "acc": 86.0,
+   "macro_f1": 85.644,
+   "mcc": 0.78176,
+   "f1": 85.644
+  },
+  "mcnemar": {
+   "fixed": 635,
+   "broken": 265,
+   "p": 0.0
+  },
+  "bootstrap": {
+   "acc": {
+    "delta": 9.25,
+    "ci95": [
+     7.775,
+     10.7
+    ],
+    "p_two_sided": 0.0001
+   },
+   "f1": {
+    "delta": 9.777,
+    "ci95": [
+     8.288,
+     11.26
+    ],
+    "p_two_sided": 0.0001
+   }
+  }
+ }
+}

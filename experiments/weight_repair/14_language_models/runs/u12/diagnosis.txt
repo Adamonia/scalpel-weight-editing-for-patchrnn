@@ -1,0 +1,4 @@
+Defect: 7-bit per-tensor weight storage destroys small channels. The unrounded weights score 92.0% on diag, the stored model 61.3%. After the batch-norm merge, channel ranges are very unequal: many channels get under 6 of 127 levels, some become zero. Worst alone: blocks.0.0.conv_dw (83.3%), conv_stem (88.0%); other depthwise layers add to it.
+Likely origin: post-training quantisation without range equalisation. The float weights look healthy.
+Repair, all layers, no training or labels: (1) reciprocal channel scaling between consecutive layers, within ReLU6 limits (99.9% activation quantile); (2) covariance-aware rounding of stem, depthwise and small pointwise weights; (3) bias correction to the unrounded means.
+Result: diag 61.3 to 90.7%, guard 58.7 to 90.7%.

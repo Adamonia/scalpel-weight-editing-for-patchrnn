@@ -1,0 +1,4 @@
+Defect in the output head (out.weight/out.bias); no defect found in the encoder layers.
+Evidence: the first principal component of the out rows separates about 23 classes with large, mutually similar rows and low bias. They are almost never predicted (recall 8/37, no false positives). Class 137 (translate from language to language) has recall 0/26: 20 go to 136, 5 to 138; logit 136 on 137 samples equals its own-class level.
+Likely origin (inferred, not proven): imbalanced fine-tuning data with too few examples of these classes; for 137 also possibly labels mixed with 136.
+Change: out.bias only. Added 4 x component loading per class; for 136/137 closed-form midpoint thresholds from diag class-mean logits (labels used). Guard accuracy 62.0 to 68.3, macro F1 44.6 to 48.4. Weak features remain.

@@ -1,0 +1,3 @@
+Defect: long-tail class bias in the classifier head (out.weight). Row norms are bimodal: about 91 of 193 classes near 0.73, the others near 0.84, although the diag class mix does not follow this split. Small-norm classes have lower mean logits (-0.26 against 0.61) and accuracy 0.44 against 0.76; 86% of wrong predictions go to large-norm classes. Class 138 (TranslateWithEngine, smallest norm) had 0/25 correct, nearly all predicted as 137. No clear damage was found in encoder layers 0-11.
+Likely origin (inferred): imbalanced fine-tuning, with about half of the classes given few samples.
+Change: each out.weight row scaled by (0.8/norm)^1.5; exponent selected on diag. Guard accuracy 57.7 to 63.3, macro F1 40.3 to 45.3. Class 138 remains weak (4/25).

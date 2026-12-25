@@ -1,0 +1,6 @@
+Defect: stale BatchNorm statistics (input domain shift), not corrupted weights.
+Evidence: at BN1 the diag variance is about 0.1x running_var in almost all filters (recordings about 3x quieter than in training). Deeper feature means are shifted (up to 1.1 SD at BN10); predictions collapse to classes 5 and 6. Input gain alone does not repair it. Weights show no outliers, dead units, duplicate or zeroed rows.
+Layers: f.1, f.4, f.7, f.10.
+Likely origin: training on louder recordings or other speakers (inferred, not proven).
+Change: running_mean and running_var of all four layers re-estimated layer by layer from diag inputs, without labels. Guard accuracy 39.7 to 55.7, MCC 36.8 to 50.7.
+Remaining: classes 3 and 6 stay weak.

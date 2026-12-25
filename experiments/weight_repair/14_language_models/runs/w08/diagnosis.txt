@@ -1,0 +1,5 @@
+Defect: rounding damage, not bad training. Each matrix is stored as 5-bit integers with one scale, set by its largest weight. Rare outliers (mostly output rows 588 and 494 of the feed-forward "down" matrices, up to 32 standard deviations) make the step so coarse that up to 77% of weights round to zero.
+Evidence: diag accuracy is 13.7% rounded and 75.7% unrounded; rounding only "up" gives 57%, only "down" 64%. Most errors fall into one class (Email.SendEmail..., 214/300).
+Layers: all 12, mainly up/down, then o and v.
+Origin: naive per-matrix max-scaled quantization after fine-tuning.
+Repair: q,k,v,o,up,down re-rounded with clipped range, second-order error feedback from label-free activation covariances, and bias correction. Guard accuracy 14.3% to 76.3%.

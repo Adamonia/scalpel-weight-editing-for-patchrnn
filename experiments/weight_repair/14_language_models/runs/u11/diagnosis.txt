@@ -1,0 +1,5 @@
+Defect: normalization statistics do not match the data; no damaged weights were found (norms regular).
+Evidence: at f.1 the data variance is 0.095x the stored variance (range 0.04-0.11, all 32 channels). f.4 and f.7 also mismatch (0.08x, 0.17x). Every clip has constant white noise, rms about 0.004. Quiet clips fail most; predictions collapse to 5 and 6. Correcting f.1 variance alone gives only 42%.
+Likely origin (inferred): domain shift; training audio was louder and had relatively less noise.
+Edits: (1) BN mean/variance of f.1, f.4, f.7, f.10 reset to measured values; (2) f.1 bias lowered by one noise sigma per filter, deeper statistics re-measured.
+Guard accuracy: 39.7 to 55.7 to 61.7%. Repair is partial.

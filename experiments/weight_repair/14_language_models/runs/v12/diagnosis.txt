@@ -1,0 +1,4 @@
+Defect: target leakage from "duration" (call length). l1 column 51 has the second-largest input norm; the margin moves 3.4 per SD, against at most 1.3 for other numeric inputs. Before a call the duration is unknown: it is constant (-1.079, zero-length call) in all diag samples. The model therefore answers "no" (15% yes, median margin -5.9), although AUC is 0.74.
+Origin: training with real durations, known only after the call.
+Change (l1 only, direct edits): column 51 set to zero; its contribution at a typical duration (z=-0.30, recalled dataset median; inside a broad diag optimum) added to l1.bias. Guard accuracy 63.7 to 72.0, MCC 33.2 to 44.2.
+Fine-tuning afterwards changed no prediction and was rolled back. Edits remove the cause; lost ranking ability is not restored.

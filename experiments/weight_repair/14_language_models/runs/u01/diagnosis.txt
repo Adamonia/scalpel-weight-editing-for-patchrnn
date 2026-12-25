@@ -1,0 +1,4 @@
+Defect: class-prior bias from imbalanced (long-tailed) training data; no sign of corrupted weights.
+Evidence: labelled class means mixed to match the BatchNorm running means give an implied training mix of Trouser .42, T-shirt .25, Sneaker .12, Ankle boot .06, Pullover .05, Coat .05, Dress .03, Bag .02, Shirt and Sandal about 0 (residual 0.06 versus 2.6 for a uniform mix, body.2.b2). Dress, Coat, Sandal and Shirt had low recall and small fc row norms. Weight norms, spectra and early BatchNorm statistics looked normal.
+Layer: the bias appears in fc; origin is the training data.
+Change: fc.bias minus log prior (floor 0.01, tau 1, centred). Guard accuracy 70.3 to 79.3, macro F1 68.5 to 79.7. Coat remains weak.

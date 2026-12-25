@@ -1,0 +1,5 @@
+Defect: target leakage. The model was trained with "duration" (call length), unknown before the call. Evidence: the column is constant (-1.088, i.e. 0 s) in all diag samples, but has the largest l1 input weight norm (1.21) and output sensitivity. It shifts the median logit to -6: 115 of 154 "yes" clients are missed, though AUC is 0.81.
+Layer: l1, column 51. Other layers show no separate fault.
+Origin: training on a post-call feature.
+Change (edits only): l1.weight[:,51] set to 0; its contribution at an assumed median duration (z=-0.34) added to l1.bias. Guard accuracy 55.7 to 72.3, MCC 23.8 to 48.4.
+Why: the edit removes the cause directly. Fine-tuning afterwards was tried, gave 72.0 guard accuracy, and was rolled back.

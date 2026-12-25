@@ -1,0 +1,5 @@
+Defect: class offsets in the output layer (l.8) are miscalibrated. Classes 0, 9, 5 are over-predicted; 4 is never predicted and 7 rarely. Mean softmax per class is 0.02-0.17 on near-balanced data, but pairwise AUCs are 0.88-1.00, so the classes are separable.
+No local damage was found: norms, spectra, biases and single-unit ablations look regular in all layers.
+Likely origin (inferred, not proven): training, such as a poor stopping point or class imbalance, not later corruption.
+Change: l.8.bias only, offsets from label-free matching of class marginals to uniform. Guard accuracy 62.3 to 78.3, macro F1 54.4 to 77.3.
+Amplifying the weak third singular component of l.3 gave only +1.4 guard accuracy (17 fixed, 13 broken); rolled back as unproven.

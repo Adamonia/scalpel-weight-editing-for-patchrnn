@@ -1,0 +1,5 @@
+Defect: the output layer (out) favours one half of the classes. The 167 rows form two clusters: 85 classes (group A) share a common offset vector (norm 0.37; random splits give 0.11) and have larger norms (0.82 against 0.73). Their logits are 0.79 higher on average for any input. Errors go B to A 39 times, A to B 8 times.
+Encoder: layer and head ablations (layers 0-8 only) and weight statistics showed no defect.
+Likely origin (inferred, not proven): class-incremental fine-tuning, with group A trained last (recency bias).
+Repair: out.bias of the 85 classes lowered by 0.79. Guard accuracy 69.3 to 72.3, balanced 62.0 to 64.2.
+Not repaired: weakly learned classes. Row-norm equalisation was tested, but its guard gain was too small to commit.

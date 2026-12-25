@@ -1,0 +1,4 @@
+Defect: neighbour messages are too large; sums grow with node degree. Evidence: diag accuracy 0.75 at degree 1, 0.46 at degree 10+; class 2 recall 0.40; median logit size grows 11 to 235. Mean aggregation gives 0.88, at most one neighbour 0.86, no neighbours 0.85. Layers: nb.0 (strongest), nb.2, slightly nb.1.
+Likely origin (inferred, not proven): training on a graph with few neighbours per node, then use on the full graph.
+Change: edits only; nb.0 x0.2, nb.1 x0.5, nb.2 x0.1, chosen on diag from a flat grid region. Guard accuracy 73.3 to 88.3.
+Fine-tuning (output layer) was tried after this: guard 89.7, 5 fixed, 1 broken, best of several recipes. This can be luck, so it was rolled back.

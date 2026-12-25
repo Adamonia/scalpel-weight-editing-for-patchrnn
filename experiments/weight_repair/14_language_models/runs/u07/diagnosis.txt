@@ -1,0 +1,5 @@
+Defect: target leakage through input 51 (duration). Call duration is unknown before the call; all diag rows hold the constant -1.09. The model learned to lean on it: l1 column 51 has the second-largest norm (1.22), and the constant shifts the mean logit margin by about -5.7, so almost everything is predicted "no" (128 of 155 buyers missed). A sweep of duration moves predictions from all-no to all-yes, while AUC stays near 0.77.
+Layer: l1.weight, column 51. Other layers show no evident anomaly.
+Likely origin: training on data that included the post-call duration.
+Change: column 51 set to zero, equal to duration at its training mean (assumed 0 after standardization).
+Guard: accuracy 53.0 to 70.3, MCC 16.9 to 40.7. One commit; no training.

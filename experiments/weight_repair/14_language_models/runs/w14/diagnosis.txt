@@ -1,0 +1,5 @@
+Defect: 5-bit rounding uses one step per matrix, set by its largest weight. A few huge MLP output weights (layers.*.down, all 12 layers, mainly rows 416 and 558, up to 5.07; layers 7-10 worst) round 73-100% of the other weights to zero.
+Evidence (diag accuracy): stored model 4.3%, without rounding 81%, only down rounded 7%, only up rounded 74%.
+Likely origin: outlier neurons from encoder pre-training, exposed by per-matrix rounding after fine-tuning (inferred, not proven).
+Repair: large down columns divided over copies of the neuron, replacing 60-270 little-used neurons per layer; remaining outliers clipped in all layers and word embeddings; biases compensate mean error. No labels used.
+Guard accuracy 1.7% to 80.3%. Remaining errors are diffuse; no second defect found.

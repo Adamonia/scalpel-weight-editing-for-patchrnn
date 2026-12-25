@@ -1,0 +1,10 @@
+import torch;d=torch.load("weights.pt",weights_only=True,mmap=True)
+print([(k,v.dtype) for k,v in d.items() if v.dtype==torch.float32 or 'norm.w' in k and 'layers' not in k])
+W=d["out.weight"].float();n=d["lm.norm.weight"].float();c=W.norm(dim=0);t=c.topk(6)
+print("cols",t.indices.tolist(),t.values.tolist(),"median",c.median());j=int(t.indices[0])
+print("norm.w at cols",n[t.indices].tolist(),"quantiles",torch.quantile(n,torch.tensor([0,.01,.05,.5,.95,.99,1.])).tolist(),"lowest",n.abs().topk(6,largest=False))
+rest=W[:,[i for i in range(896) if i!=j]];print("rest max",rest.abs().max(),"std",rest.std(),"rest col norm min/max",rest.norm(dim=0).min(),rest.norm(dim=0).max());print("col values",W[:12,j].tolist(),"mean",W[:,j].mean(),"std",W[:,j].std())
+r=rest.norm(dim=1);print("row norm rest",r.min(),r.median(),r.max(),"corr |col|-rowmean",torch.corrcoef(torch.stack([W[:,j],rest.mean(1)]))[0,1])
+print("low cols",c.topk(5,largest=False));S=torch.linalg.svdvals(rest);print("sv",S[:5],S[-3:]);b=d["out.bias"].float();print("bias",b.min(),b.max(),b.std())
+for L in range(24):
+  for p in("input_layernorm","post_attention_layernorm"): v=d[f"lm.layers.{L}.{p}.weight"].float()[j];print(round(v.item(),3),end=" ")

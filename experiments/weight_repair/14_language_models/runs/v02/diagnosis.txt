@@ -1,0 +1,4 @@
+DEFECT: class-prior bias from long-tailed training data; no corrupted weights. Weight norms and spectra are normal in all layers.
+EVIDENCE: Coat recall 17% (goes to Pullover, Shirt); Bag 69%. BatchNorm running statistics do not fit balanced data, mostly in body.2.b2. As a mixture of class moments they give an approximate training prior: Pullover 46%, Shirt 25%, Dress 15%, Ankle boot 8%, T-shirt 4%; other classes below 2%.
+CHANGE: edits only. Minus log prior (floor 0.5%, centred) was added to fc.bias. Guard accuracy 76.3 to 86.0, macro F1 76.6 to 86.3.
+WHY: this removes the cause in closed form with 10 numbers. BatchNorm recalibration lowered diag accuracy. Fine-tuning after the edit gave no guard accuracy gain (86.0), so it was rolled back.
