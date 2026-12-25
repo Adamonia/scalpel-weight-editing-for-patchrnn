@@ -19,7 +19,9 @@ Two observations outside the plan:
 - `blind14.py`: which model each session got. `serve14.py`: the tool of the agent. `build14*.py`: session folders. `rounds14.py`, `ref14c.py`: models and other methods of parts B and C.
 - `lm*.py`: language models (`lmtrain.py` training, `lmcase.py` cases, `lmref.py` published repairs and output bias, `lmft.py` fine-tuning, `lmclip.py` extra check). Results in `reference/`.
 - `runs/`: scripts, diagnosis, tool log and result of each session. `grades.json`, `grading_key.md`, `grade_key14.json`: blinded grades.
-- `gpu/`: fine-tuning of all layers of the two largest models on a graphics card (extra comparison, not in the plan).
+- `gpu/`: longer fine-tuning of the five rounded models on a graphics card (not in the plan, declared in `RUNLOG.md` before the results). `gpu_ft.py`: SmolLM2 and Qwen2.5. `gpu_enc.py` with `pack_enc.py`: RoBERTa and BETO. `gpu14.py`, `gpu14.txt`: tests against the agent. `lmlong.py`: the same search on the processor (stopped, too slow).
+
+The longer search makes fine-tuning stronger (SmolLM2: 26.5 to 51.4 %), and the article uses these values. The agent stays significantly better for all five rounded models (SmolLM2: 71.0 %).
 - `lmcheck.py`, `lmpilot.py`, `finetuning_cost.py`: pilot.
 
 The weights are not in git (public models: RoBERTa-base, BETO, SmolLM2-360M, Qwen2.5-0.5B). The paths in the scripts are those of the study machine.
