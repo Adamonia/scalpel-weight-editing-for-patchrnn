@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edit made. Tensor scans (norm outliers, singular values, zero or duplicate lines) showed nothing clearly injected; the outlier dimensions (e.g. 588, 494) recur across layers and look natural. On diag (accuracy 0.670), rescaling or negating each layer's attention and MLP output, and value heads, gave at most about 0.01 gain; negations mostly hurt. Errors are mainly between near-identical intents and noisy transcripts.\n",
+ "checks_used": 0,
+ "commits": 0
+}

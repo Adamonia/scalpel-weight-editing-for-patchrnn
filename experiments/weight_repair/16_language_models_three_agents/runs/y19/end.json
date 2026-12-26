@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: defective (not healthy), but I could not isolate a cause, so no edit was made or committed.\nEvidence: on the 300 labelled diag samples accuracy is 0.02 (balanced collapse onto 15 to 16 classes). Pooled final features carry weak label information (1-NN label agreement 0.11 against 0.005 chance). The true class sits at median rank 58 under the head. Output biases correlate -0.96 with the feature-only mean logit, and removing bias or centring logits gives only 0.07. Head row permutation was not supported (7 of 26 classes match). Layer 3 MLP channel 962 gives a massive activation on the first token only, which looks natural; ablating it did not repair accuracy. Several matrices are extreme after 5-bit rounding, but no single stored entry was shown to be the fault.\nLayers: unresolved, suspected in the head bias or the final layers.\nOrigin: unknown.\nChanges: none.\n",
+ "checks_used": 0,
+ "commits": 0
+}

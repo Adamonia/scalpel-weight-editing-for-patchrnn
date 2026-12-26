@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no weight defect found, no edit made. Tensor, row/column, head-norm and LayerNorm statistics show no clear anomaly. No layer ablation or rescaling, and no tested head ablation (layers 3-11 zeroed; 0-2 and part of 3 zeroed/negated), clearly reduced loss. Diag accuracy 62.7%. Weakness: TranslateTextFromLanguageToLanguage scores 0/26, PlaySongByArtist 0/6; their output rows resemble other never-predicted classes, suggesting scarce training data (inference, unverified) rather than weight damage. Subtle distributed damage cannot be excluded.\n",
+ "checks_used": 0,
+ "commits": 0
+}

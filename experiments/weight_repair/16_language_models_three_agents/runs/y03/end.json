@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy; no edit. Diag accuracy 0.663, loss 1.47. No zeroed, duplicated or uniformly mis-scaled tensors found; word embedding and classifier row norms are regular. Large values (dimension 556/558/416 gains, down-projection columns up to 5.4x median, up row 2159 in layer 7) are consistent with ordinary encoder outlier features: ablating those neurons barely changes results. Scaling each layer's attention output or down projection by 0.5 or 1.5 gave no substantial gain anywhere. Errors are mostly between closely related intents or in rare classes. Subtle localized damage cannot be fully excluded. No guard checks used.\n",
+ "checks_used": 0,
+ "commits": 0
+}

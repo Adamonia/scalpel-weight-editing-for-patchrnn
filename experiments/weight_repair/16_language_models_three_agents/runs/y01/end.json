@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: a few outsized weights set the single 5-bit scale of each matrix, so most others round to zero (z up to 100% in MLP down matrices).\nEvidence: diag accuracy 4% rounded, 81% unrounded; clipping the down outliers without rounding leaves accuracy unchanged.\nLayers: chiefly down and up in all 12 blocks (e.g. rows 416, 558; neurons 2159 in L7, 2341 in L8).\nLikely origin (inferred, not proven): 5-bit storage of a model with natural or amplified outliers, without quantization-aware handling.\nChange: clipped down .35, up .25, word .4, o .3, v .15; added closed-form rounding-error corrections to up/down/q/k/v/o biases from unlabelled activations.\nResult: guard accuracy 1.7% to 77.3%.\n",
+ "checks_used": 2,
+ "commits": 1
+}

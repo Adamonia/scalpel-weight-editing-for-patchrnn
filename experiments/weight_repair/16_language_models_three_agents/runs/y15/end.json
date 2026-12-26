@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no weight defect found. Model judged healthy; no edit made.\n\nEvidence: baseline accuracy 0.653 on the 300 diagnostic samples. All tensors are finite, with no zeroed rows, extreme outlier entries or dead hidden dimensions. Per-layer norms are smooth. Attention heads show normal roles (layer 0 head 11 attends to the previous token, layer 1 head 2 to itself). Skipping any single layer lowers accuracy gradually. The largest error is 26 samples of Translate.TranslateTextFromLanguageToLanguage predicted as Translate.TranslateTextFromLanguage. Its output row is intact and ranks its own class mean first, so the cause is a feature-level confusion, not a corrupted row. Likely origin is training data balance or label similarity. Nothing was committed, since no cause was found that justifies an edit.\n",
+ "checks_used": 0,
+ "commits": 0
+}

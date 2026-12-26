@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: channel 490 split badly between lm.norm.weight (-0.011, median magnitude 6.8) and out.weight column 490 (max 7.9, others <=0.24). That column set the single 7-bit scale, rounding 82% of out.weight to zero.\nEvidence: diag accuracy 33.7% quantised output layer, 77.7% float.\nLikely origin: a rescaling that is harmless in float, applied before 7-bit storage (inference).\nEdit: lm.norm.weight[490] x34, out.weight[:,490] /34. Committed; guard accuracy 39.3 to 76.0.\nAlso tested layer 8 channel 5: negligible effect, left unchanged.\n",
+ "checks_used": 1,
+ "commits": 1
+}

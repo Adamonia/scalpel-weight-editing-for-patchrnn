@@ -1,0 +1,5 @@
+{
+ "diagnosis": "No committed edit. Cause not localized.\nEvidence: on the 300 diag samples the official quantized model scores 17.3% accuracy, with 111 predictions going to class 42. The same weights run unquantized (float) score about 83% on a subset. Quantizing only one layer group leaves accuracy at 75-83%, but quantizing all groups except one still gives only 28-57%, so the loss is spread across depth. Per-matrix stats show no single spike, no NaN, no zero rows, and no scale blow-up. Outlier rows (layers.0.o row 588, layers.11.down row 494) are plausibly natural massive activations; rescaling row 494 to median norm gave a negligible gain (0.27 to 0.33 on 60 samples).\nLayers: all 12 encoder layers and the 5-bit rounding path; no single layer isolated.\nOrigin: unknown; possibly weights not robust to 5-bit max-scale rounding, or an unlocated corruption.\nChanges: none. Guard checks not used.\n",
+ "checks_used": 0,
+ "commits": 0
+}

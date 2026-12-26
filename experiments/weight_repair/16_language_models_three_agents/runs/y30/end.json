@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edit made.\nEvidence: tensor statistics (spread, row/column norms, LayerNorms, q/k/v heads, position and output rows) show no clear isolated anomaly. Large up/down weights in layers 7-10 (e.g. layer 7 unit 2159) all write to dimension 416, a consistent outlier pattern typical of pretrained encoders; ablating them barely changes diag results. Scaling each layer's attention or MLP output (0.6, 1.5) and zeroing each of 144 heads gave no notable gain (accuracy at most +0.02, base 0.7167). These probes could miss a subtle defect.\n",
+ "checks_used": 0,
+ "commits": 0
+}

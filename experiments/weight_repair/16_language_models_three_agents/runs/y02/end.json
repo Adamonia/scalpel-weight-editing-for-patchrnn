@@ -1,0 +1,5 @@
+{
+ "diagnosis": "No defect localized; no edit committed. Health is not established: on diag (accuracy 0.653), three classes have zero recall (TranslateTextFromLanguageToLanguage 0/26, AddSongToPlaylistWithName 0/10, ConsoleEdit 0/5), which is suspicious. Weight statistics showed no clearly corrupted tensor. Head ablation, layer scaling and bias removal found no repair with an identified cause. Zeroing layers.8.norm1.bias recovered only 4 of those 41 samples, and its values follow neighbouring layers, so I did not change it. Origin unknown.\n",
+ "checks_used": 0,
+ "commits": 0
+}

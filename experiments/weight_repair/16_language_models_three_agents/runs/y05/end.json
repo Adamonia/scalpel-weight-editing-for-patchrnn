@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Diagnosis: no defect found; the model appears healthy, so no edit was made.\nEvidence: all weights and biases are finite with no zeroed tensors. Output head row norms (0.65-0.89) and biases (-0.07 to 0.03) are uniform, with no duplicate or collapsed rows. Embedding norms (0.82-1.83) show no outliers. Per-head Q/K/V norms and effective ranks of O/up/down are consistent across layers. Hidden-state norms and the dominant channel 558 follow the usual transformer pattern. Diagnostic accuracy is 0.713 (balanced metrics not computed), with 86 errors. Most are plausible near-confusions (e.g. Youtube.ShowChannelWithCategory vs FindQuery). Short inputs score lower (0.53-0.58 for under 11 tokens), which is a data effect, not a weight defect. Some errors look odd (abre instagram to Email) but no structural cause was found. Nothing was committed; scripts are in scripts/.\n",
+ "checks_used": 0,
+ "commits": 0
+}

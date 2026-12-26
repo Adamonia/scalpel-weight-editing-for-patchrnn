@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defective behaviour, cause not found; no edit committed.\nEvidence: official 5-bit model scores 13.7% diag, 14.3% guard; 214/300 predictions are one class (42). Without rounding: 75.7% diag. Rounding any single matrix is nearly harmless; rounding many layers accumulates collapse.\nChecked: matrix extremes, row/column norms, singular values, vector outliers, leave-one-matrix-out, several vector and global rescalings. No localized anomaly.\nLead: halving non-LayerNorm biases raised rounded accuracy from about 15% to 33% (75 samples), but I cannot tie it to a cause.\nLayers: unknown (distributed). Origin: unknown; possibly weights no longer matching 5-bit rounding (unproven).\n",
+ "checks_used": 1,
+ "commits": 0
+}

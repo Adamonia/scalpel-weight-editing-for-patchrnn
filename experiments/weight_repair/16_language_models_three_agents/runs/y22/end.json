@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found; model judged healthy, no edits committed or applied.\n\nEvidence (diag, 300 samples): accuracy 0.627; 31 of 109 present classes have zero recall, but errors are spread across the label set and mostly among near-synonymous Translate and Websearch intents.\n- No NaN or zero rows; word and position embeddings show no duplicates or outlier rows among used tokens.\n- Attention heads: per-head norms within about 0.6 to 1.6 of median in all 12 layers; no collapsed head.\n- FFN activations are heavy-tailed, typical of trained encoders; layer-norm outputs grow smoothly.\n- Pooled features cluster by class (same-class cosine 0.70 vs 0.05 different-class).\n- Output rows align with class feature means (median cosine 0.49, min 0.21); no broken rows.\nLikely cause of the modest accuracy: a hard, noisy (ASR-style) dataset with near-duplicate intents.\n",
+ "checks_used": 0,
+ "commits": 0
+}

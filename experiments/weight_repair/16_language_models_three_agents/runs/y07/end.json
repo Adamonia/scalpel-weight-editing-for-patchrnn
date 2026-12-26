@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect (moderate confidence) in out.weight only: 102 of 193 class rows carried a shared offset vector (projection on it bimodal: 0.51 versus 0.09; top singular value 5.7, next 1.75), inflating those classes' logits. Likely injected; true origin unknown. Fix: subtracted the group-mean difference from those rows. Committed: diag accuracy 60.7 to 62.7, guard 57.7 to 60.0; all four guard metrics rose. Encoder ablations showed no clear layer defect. Remaining failure: class 138 is always misclassified, mostly as 137; cause not found, not edited.\n",
+ "checks_used": 3,
+ "commits": 1
+}

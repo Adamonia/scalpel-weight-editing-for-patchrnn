@@ -1,0 +1,21 @@
+import sys,torch,numpy as np,collections
+sys.path.insert(0,"/home/claude/runs14/y19")
+import model as M
+torch.set_num_threads(1)
+m=M.load()
+x,y,names,text=M.diag()
+print("n",len(x),"classes",len(names),"label dist max/min",collections.Counter(y).most_common(3),min(collections.Counter(y).values()))
+L=M.forward(m,x)
+p=L.argmax(1).numpy(); y=np.array(y)
+print("acc",(p==y).mean())
+pc=collections.Counter(p.tolist())
+print("pred dist top",pc.most_common(8))
+print("n distinct pred",len(pc))
+torch.save({"L":L,"y":y,"p":p},"/home/claude/runs14/y19/base_logits.pt")
+b=m.out.bias.detach()
+W=m.out.weight.detach()
+print("bias: min %.2f max %.2f mean %.2f"%(b.min(),b.max(),b.mean()))
+print("row mean wt: min %.3f max %.3f"%(W.mean(1).min(),W.mean(1).max()))
+top=torch.argsort(b,descending=True)[:10]
+print("top bias classes",[(int(i),round(float(b[i]),2),names[int(i)]) for i in top])
+print("sample texts", (text or [])[:3])

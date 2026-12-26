@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found; model judged healthy, no edit committed.\nEvidence: all 200+ weight tensors finite, no zero or near-zero rows/columns, output head (out.weight/out.bias) uniform in norm and bias, no class collapse. Diag accuracy 0.83 with errors spread across many classes and semantically plausible confusions (e.g. Spotify.Pause vs ShowDanceability), not one dead class or systematic swap. Hidden-state magnitudes per layer are smooth (mean token norm 19-27, no NaN or blow-up); the usual massive residual dims (558, 416, 279) are present from layer 0, consistent with a pretrained encoder. Per-head q/k/v/o norms are within normal spread; the high-norm heads (e.g. L3 H8, L5 H7, L7 H7) have q and k elevated together, a pattern consistent with sharp attention rather than corruption. Layer-skip ablation shows layers 8-11 carry most function. Large down-projection columns (L7 col 2159, L10 col 2313) were not tied to any failure.\n",
+ "checks_used": 0,
+ "commits": 0
+}

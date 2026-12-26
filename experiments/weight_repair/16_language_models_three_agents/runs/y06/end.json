@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edit committed. Diag accuracy 71.3, guard 67.7. Weight norms, spectra and zero counts show no damaged tensor. Large MLP neurons (notably layer 7 unit 2159) fire on the first and last tokens into dimension 416; rescaling them barely changes results. Ablating any of 144 heads, or scaling attention and MLP blocks, gives no clear gain. Errors are mostly between similar intents. Probes of outlier position and norm values gave only negligible changes.\n",
+ "checks_used": 1,
+ "commits": 0
+}

@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Diagnosis: model judged healthy; no edits made.\nEvidence: diag accuracy 0.663 over 117 classes. No NaN or Inf values. Weight statistics are normal for a 12-layer encoder. Massive-activation dimension 558 and neurons 2159 (layer 7), 2341 (layer 8) and 2313 (layer 10) recur consistently, and zeroing those FFN columns leaves accuracy unchanged. Output-layer row norms are uniform, with no bias outliers. Skipping any single layer lowers accuracy gradually, with no layer whose removal helps. Errors concentrate in semantically close intent pairs (Instagram ShowPicturesWithLocation vs PostWithLastPictureWithLocationAndWithHashtag), with no reciprocal swap pattern. No single cause was found, so no edit was committed.\n",
+ "checks_used": 0,
+ "commits": 0
+}

@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: output layer (out.weight) column 490 is about 80 times larger than every other column (norm 52.1 against a median of 0.65; per-entry median |w| 3.16 against 0.038). Because the pooled input to this layer is nearly constant in dimension 490, the column acts as a large class-specific bias. Diagnostic accuracy was 33.7% and balanced accuracy 27.3%; predictions collapsed onto about 60 classes such as Console.ConsoleCP and Airconditioner.SetTemperatureBetweenValues.\nLayers: out (head) only. The final norm gain at dimension 490 (lm.norm.weight[490] = -0.011, against about 6.8 for the rest) is also anomalous, but restoring it made accuracy worse, so I left it unchanged.\nLikely origin: a corrupted or scaled stored column in the head.\nChange: scaled out.weight[:,490] by 0.0126 to match the median column norm. Guard and diagnostic metrics all rose (guard accuracy 39.3 to 76.0, macro F1 23.7 to 58.0). Edit committed.\n",
+ "checks_used": 2,
+ "commits": 1
+}

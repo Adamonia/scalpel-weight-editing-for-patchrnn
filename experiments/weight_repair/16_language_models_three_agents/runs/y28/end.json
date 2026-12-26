@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found; model judged healthy, no edits made.\n\nEvidence: no NaN or inf values; no zero or near-zero rows or columns in any of the 12 layers, embeddings or output head. Per-layer weight spread is smooth (std 0.027 to 0.043, no outlier layer). The largest magnitude outliers sit in known outlier dimensions (556, 558, 416) across layers, consistent with normal pretrained behaviour. Output rows are distinct (max cosine 0.53). Attention heads that look sharp (L0H10, L3H8, L5H7) attend to the leading token, which is a normal sink pattern.\n\nDiagnostic set: accuracy 0.717, balanced accuracy 0.623, macro F1 0.526, MCC 0.714. Errors cluster between semantically close intents (e.g. Wikipedia.ChangeLanguageToLanguage vs Translate.TranslateToLanguage), which points to task difficulty rather than a corrupted tensor. No causal signature was found, so no edit is justified.\n",
+ "checks_used": 0,
+ "commits": 0
+}

@@ -1,0 +1,12 @@
+import torch,numpy as np,model,collections
+sd=torch.load("weights.pt",weights_only=True,mmap=True)
+x,y,c,t=model.diag();y=np.array(y)
+b=sd["out.bias"].float();W=sd["out.weight"].float()
+print("bias q",np.percentile(b.numpy(),[0,1,10,50,90,99,100]))
+o=b.argsort();print([(c[i],round(b[i].item(),1),int((y==i).sum())) for i in o[:8]]);print([(c[i],round(b[i].item(),1),int((y==i).sum())) for i in o[-12:]])
+print("corr bias/norm",np.corrcoef(b,W.norm(dim=1))[0,1],"rownorm",np.percentile(W.norm(dim=1),[0,50,100]))
+m=model.load()
+L=model.forward(m,x);torch.save(L,"L0.pt")
+p=L.argmax(1).numpy();print("acc",(p==y).mean(),"nll",torch.nn.functional.cross_entropy(L,torch.tensor(y)).item())
+print(collections.Counter(p).most_common(8))
+print("wrong",[(t[i],c[y[i]],c[p[i]]) for i in np.where(p!=y)[0][:25]])

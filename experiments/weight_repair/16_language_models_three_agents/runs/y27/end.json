@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found; model judged healthy, no edits made, no commit.\n\nEvidence: all 200+ tensors are finite (no NaN, no zeroed tensors). Per-layer weight std and LayerNorm gains are consistent across the 12 layers and the output head; out.weight row norms (0.66-0.93) and biases are uniform. Large-magnitude residual dimensions (588, 77) are typical of RoBERTa-family encoders, not of injected damage. Diag metrics: accuracy 0.67, MCC 0.66, balanced accuracy 0.47 (193 classes, about 1.5 samples each, so the balanced figures are noisy). Errors are plausible confusions on garbled ASR-like inputs.\n\nUnresolved: one output class (Console.ConsoleEdit) has a high mean logit (2.17 vs 0.08 overall) with normal row norm and bias; I did not establish a cause, so I did not edit it. Memory limits interrupted some follow-up probes.\n",
+ "checks_used": 0,
+ "commits": 0
+}

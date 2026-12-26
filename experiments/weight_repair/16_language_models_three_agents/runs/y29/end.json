@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy; no edit. Evidence: weight statistics, per-head norms and activations show no broken tensor, head or row. Ablating each of 144 attention heads improves diag cross-entropy by at most 0.013; scaling each attention/MLP output by 0.5 or 1.5 by at most 0.05 (noise level). Large MLP neurons in layers 7-10 (e.g. 7/2159) write into hidden dimension 416, which looks like a natural outlier dimension: zeroing each tested one barely changes results. Diag accuracy 0.697, loss 1.43. Guard checks used: none.\n",
+ "checks_used": 0,
+ "commits": 0
+}

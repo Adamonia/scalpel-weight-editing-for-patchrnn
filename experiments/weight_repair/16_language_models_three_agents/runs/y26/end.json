@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found, no edit committed.\nEvidence: 300 diagnostic samples give accuracy 0.697, balanced accuracy 0.655, macro F1 0.527, MCC 0.694. Errors are mostly near-duplicate intents (ShowLastNumberPictures vs ShowPictures, PostStatus vs OpenFacebook), but some are implausible (open Instagram mapped to News). Weight statistics show no NaN, Inf, zeroed or abnormal-norm rows and no tensor-wide scale outlier; LayerNorm gains are regular. Dimensions 558 and 416 are large in every layer, which looks like a natural outlier pattern. Skipping any single layer lowers accuracy except layers 2 and 3. Scaling each attention and FFN matrix by 0.5 or 2 (layers 0-8 and part of 9) gave no gain above 0.72 on a 150-sample subset. The scan ended early at layers.9.k, so layers 9-11 were not fully covered. The low accuracy is therefore unexplained, not a located defect.\n",
+ "checks_used": 0,
+ "commits": 0
+}

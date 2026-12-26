@@ -1,0 +1,44 @@
+{
+ "note": "Defect: weights unfit for 5-bit storage. One scale per matrix, set by its largest weight, so outliers stretch the grid and many weights round to zero. Errors accumulate from the embedding and early layers on. Evidence: diag accuracy 2% rounded, 79% unrounded; out.bias matches unrounded feature means, not rounded ones. Layers: embedding and all 32 blocks. Likely origin: a float32-trained model converted to 5 bits without calibration (inference; no single injected corruption found). Change: exact rescalings, per-matrix clipping chosen by output error on unlabelled inputs, layernorm variance matching, out.bias mean correction. Guard accuracy 1% to 74%, still short of the unrounded level.\n",
+ "n_commits": 1,
+ "guard_rule": "metric acc must not fall",
+ "holdout": {
+  "before": {
+   "n": 1000,
+   "acc": 1.8,
+   "macro_f1": 0.375,
+   "mcc": 0.01358,
+   "f1": 0.375
+  },
+  "after": {
+   "n": 1000,
+   "acc": 72.1,
+   "macro_f1": 46.955,
+   "mcc": 0.71278,
+   "f1": 46.955
+  },
+  "mcnemar": {
+   "fixed": 705,
+   "broken": 2,
+   "p": 0.0
+  },
+  "bootstrap": {
+   "acc": {
+    "delta": 70.3,
+    "ci95": [
+     67.5,
+     73.1
+    ],
+    "p_two_sided": 0.0001
+   },
+   "f1": {
+    "delta": 46.58,
+    "ci95": [
+     38.5233,
+     44.8878
+    ],
+    "p_two_sided": 0.0001
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found; model judged healthy, no edit committed.\nEvidence: all 198 tensors are finite with normal scales; embeddings, position table, attention head norms, LayerNorm gains and singular spectra show no outlier block. Diagnostic accuracy is 0.607 (macro F1 0.374), but the diagnostic texts are heavily corrupted (ASR-like noise such as \"ling cutlegs veft\"), so this low score alone does not establish a weight defect.\nOnly anomaly: layer 11 down-projection has its dominant writer on dimension 494 instead of 588 (as in layers 0-10), with row 588 reduced. Swapping rows 494 and 588 in memory changed diagnostic accuracy by only +0.003, so this is not the cause of the errors. Mean-centering the output features raised accuracy, but that is a fit to the labels and was not committed.\nChanged: nothing.\n",
+ "checks_used": 0,
+ "commits": 0
+}

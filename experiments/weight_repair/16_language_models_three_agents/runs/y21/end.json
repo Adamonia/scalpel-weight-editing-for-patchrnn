@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no weight defect found; no edit made (no guard checks used).\nEvidence: diag accuracy 0.813, predicted class frequencies close to labels. No NaNs; no anomalous matrix spectra or head-block norms. Zeroing single heads (layers 0-6 and part of 7 reviewed), attention outputs or FFNs never produced a meaningful gain; no component looked harmful.\nOne outlier: row 110 of layers.6.o.weight is about 6x larger than in neighbouring layers. It is offset by layers.6.norm1.weight[110]=0.11, and removing the row leaves accuracy unchanged (244/300). I judge it a trained co-adaptation, not a defect.\n",
+ "checks_used": 0,
+ "commits": 0
+}

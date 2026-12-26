@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no defect found; model judged healthy, no edits made.\nEvidence: on the 300 diag samples accuracy 0.813, MCC 0.807, macro F1 0.617. Errors (56) are mostly plausible confusions on noisy or ASR-like text, not systematic collapse. Per-matrix weight statistics (std, absmax, NaN) are consistent across the 12 layers. Head-norm ratios are within 0.57-1.62 of the layer median. Attention entropy is low for L1H2 and L0H11, but ablating either or L0H9 or L1H9 changes diag accuracy by at most one sample. Output rows show a shared component (classes 140, 153, 178, 187, 113), with positive cosines near 0.7 to the mean row. Position-embedding common mode is large but position embeddings are used the same way in a healthy model. Low balanced accuracy mainly reflects 84 classes with no diag sample. Guard checks were not used because no edit was justified.\n",
+ "checks_used": 0,
+ "commits": 0
+}

@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: 5-bit rounding with one scale per matrix. Each grid is set by a few largest weights (up to 76% of a matrix rounds to zero), and errors compound. Evidence: diag accuracy 17% rounded, 79% unrounded, 82% with per-row scales. Layers: all encoder linears, mostly up, down and v.\nLikely origin: a float-trained model quantized naively after training.\nChange: clipped word/position embeddings and encoder linears, column-wise error-compensating rounding (GPTQ-style, from diag activations, no labels), bias correction. out unchanged. Guard accuracy 13.7 to 77.3%.\n",
+ "checks_used": 2,
+ "commits": 1
+}

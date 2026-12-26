@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edit made. Diag accuracy 0.830, NLL 0.736 on 167 intents. Screening of weight norms, maxima, biases, LayerNorms and head norms showed no isolated corruption I could identify. Large FFN outlier neurons (layers 7-10) recur across layers, and zeroing or halving those tested barely changes diag results, so they look natural. Removing any whole attention or FFN block raises loss; removing any single head gives at most a negligible gain (NLL 0.736 to 0.725). Limits: diag only; subtle low-rank or token-specific damage cannot be excluded.\n",
+ "checks_used": 0,
+ "commits": 0
+}

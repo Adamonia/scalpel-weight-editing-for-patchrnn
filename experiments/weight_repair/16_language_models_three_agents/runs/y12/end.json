@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: the model is defective. Diag accuracy was 4.3 percent, and 223 of 300 samples were predicted as class 143, so the pooled features collapse onto one shared direction (mean pairwise cosine 0.89).\nEvidence: residual channel 416 is amplified in the FFN down projections of layers 6-10. Row norms rise from about 1.9 (layers 4-5, 11 and the median row) to 3.7, 6.0, 5.3, 6.3 and 9.4, the down bias at 416 grows in step, and norm1/norm2 gains at 416 shift to compensate. Zeroing or normalising this row lifts accuracy.\nLayers: down.weight and down.bias, row 416, layers 6-10.\nOrigin: likely an injected scale fault in those rows; not confirmed.\nChange: scaled row 416 and its bias in each of layers 6-10 to the layer-5 row norm (factors 0.52, 0.32, 0.37, 0.31, 0.21). Guard accuracy 1.7 to 35.7, diag 4.3 to 31.0. Committed.\nResidual: accuracy is still low, so a second defect may remain. Not investigated further.\n",
+ "checks_used": 2,
+ "commits": 1
+}

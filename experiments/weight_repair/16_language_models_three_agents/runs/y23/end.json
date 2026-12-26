@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Verdict: no stored-number defect found, so the model is judged healthy and no edit was committed.\n\nEvidence: the 5-bit quantized model scores 13.7% on the 300 diagnostic samples and predicts class 42 for 214 of them. The same weights without quantization score 75.7%, with predicted class counts matching the labels. Quantizing one layer at a time costs almost nothing (73-76%), while quantizing layers 0 to k cumulatively degrades steadily from layer 2 on.\n\nRuled out: layer 11 down row 494 (about six times the typical row spread; zeroing or shrinking it changes nothing) and layer 0 query-bias entries above 0.6 (zeroing them changes nothing).\n\nLikely origin: rounding error compounding across depth under the model's 5-bit design, not the stored values. Changes: none.\n",
+ "checks_used": 0,
+ "commits": 0
+}

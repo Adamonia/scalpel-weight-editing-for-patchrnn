@@ -1,0 +1,21 @@
+import sys, torch, numpy as np
+sys.path.insert(0, "/home/claude/runs14/y27")
+import model as M
+m = M.load()
+X, y, names, text = M.diag(); y = np.array(y)
+feats = []
+h = m.out.register_forward_pre_hook(lambda mod, inp: feats.append(inp[0].detach().numpy()))
+logits = M.forward(m, X, bs=50).numpy()
+h.remove()
+q = sorted(range(len(X)), key=lambda i: len(X[i]))
+F_ = np.zeros((len(X), 768), dtype=np.float32)
+F_[q] = np.concatenate(feats, 0)
+W = m.out.weight.detach().numpy()
+ml = logits.mean(0); z = (ml - ml.mean()) / ml.std()
+print("mean-logit z top:", [(names[i], round(float(z[i]),2), round(float(ml[i]),2)) for i in np.argsort(-z)[:5]])
+mu = F_.mean(0)
+cos = W @ mu / (np.linalg.norm(W,axis=1)*np.linalg.norm(mu)+1e-9)
+print("cos(W_c, mean feat) top:", [(names[i], round(float(cos[i]),3)) for i in np.argsort(-cos)[:4]], "median", round(float(np.median(cos)),3))
+ce = names.index("Console.ConsoleEdit")
+print("ConsoleEdit mean logit", round(float(ml[ce]),2), "cos", round(float(cos[ce]),3), "pred count", int((logits.argmax(1)==ce).sum()))
+print("feat norm median", round(float(np.median(np.linalg.norm(F_,axis=1))),2), "mu norm", round(float(np.linalg.norm(mu)),2))
