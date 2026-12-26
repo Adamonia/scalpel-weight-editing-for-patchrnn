@@ -2,119 +2,119 @@
  "l1_en_0": {
   "case": "l1_en_0",
   "n": 2000,
-  "same_before": 0.9176923076923077,
+  "same_before": 0.9996153846153846,
   "before": 18.7,
   "opus": 76.4,
   "known": 68.15,
   "finetune": 69.5,
   "not_rounded": 78.14999999999999,
   "best": "adaround_mse",
-  "best_guard": 77.0,
-  "best_acc": 77.14999999999999,
-  "p_best": 0.1505180638902294,
+  "best_guard": 77.66666666666666,
+  "best_acc": 77.3,
+  "p_best": 0.06297225703616968,
   "toolbox": "adaround_mse",
-  "toolbox_acc": 77.14999999999999,
-  "p_toolbox": 0.1505180638902294,
+  "toolbox_acc": 77.3,
+  "p_toolbox": 0.06297225703616968,
   "options": {
    "nearest_max": {
     "guard": 13.7,
-    "holdout": 18.1
+    "holdout": 18.6
    },
    "nearest_max + output bias": {
-    "guard": 30.7,
-    "holdout": 34.4
+    "guard": 31.3,
+    "holdout": 35.5
    },
    "gptq_max": {
-    "guard": 64.7,
-    "holdout": 68.0
+    "guard": 68.0,
+    "holdout": 68.2
    },
    "gptq_max + output bias": {
-    "guard": 68.3,
-    "holdout": 69.5
+    "guard": 70.3,
+    "holdout": 68.8
    },
    "adaround_max": {
-    "guard": 70.7,
-    "holdout": 73.4
+    "guard": 71.3,
+    "holdout": 73.2
    },
    "adaround_max + output bias": {
-    "guard": 71.3,
-    "holdout": 73.4
+    "guard": 70.7,
+    "holdout": 73.2
    },
    "nearest_mse": {
-    "guard": 67.0,
-    "holdout": 68.1
+    "guard": 66.0,
+    "holdout": 68.2
    },
    "nearest_mse + output bias": {
-    "guard": 73.3,
+    "guard": 71.7,
     "holdout": 74.5
    },
    "gptq_mse": {
-    "guard": 76.7,
+    "guard": 76.3,
     "holdout": 77.1
    },
    "gptq_mse + output bias": {
-    "guard": 76.7,
+    "guard": 76.3,
     "holdout": 76.5
    },
    "adaround_mse": {
-    "guard": 77.0,
-    "holdout": 77.1
+    "guard": 77.7,
+    "holdout": 77.3
    },
    "adaround_mse + output bias": {
-    "guard": 76.3,
+    "guard": 75.3,
     "holdout": 76.4
    }
   },
   "sonnet": 77.0,
-  "p_sonnet": 0.8322577540225791,
+  "p_sonnet": 0.5856467947212256,
   "haiku": 18.7,
   "p_haiku": 0.0,
-  "p_best_holm": 0.5483952230241366,
-  "p_toolbox_holm": 0.5483952230241366
+  "p_best_holm": 0.25188902814467873,
+  "p_toolbox_holm": 0.25188902814467873
  },
  "l1_en_1": {
   "case": "l1_en_1",
   "n": 2000,
-  "same_before": 0.9615384615384616,
+  "same_before": 1.0,
   "before": 14.499999999999998,
   "opus": 77.3,
   "known": 68.7,
   "finetune": 67.60000000000001,
   "not_rounded": 78.14999999999999,
-  "best": "adaround_mse + output bias",
-  "best_guard": 76.33333333333333,
-  "best_acc": 76.64999999999999,
-  "p_best": 0.3827845942503987,
-  "toolbox": "adaround_mse + output bias",
-  "toolbox_acc": 76.64999999999999,
-  "p_toolbox": 0.3827845942503987,
+  "best": "adaround_mse",
+  "best_guard": 75.66666666666667,
+  "best_acc": 77.8,
+  "p_best": 0.2887842804141049,
+  "toolbox": "adaround_mse",
+  "toolbox_acc": 77.8,
+  "p_toolbox": 0.2887842804141049,
   "options": {
    "nearest_max": {
-    "guard": 13.3,
-    "holdout": 14.1
+    "guard": 14.3,
+    "holdout": 14.5
    },
    "nearest_max + output bias": {
-    "guard": 29.0,
-    "holdout": 35.3
+    "guard": 31.0,
+    "holdout": 35.2
    },
    "gptq_max": {
-    "guard": 67.3,
-    "holdout": 67.6
+    "guard": 69.0,
+    "holdout": 68.0
    },
    "gptq_max + output bias": {
-    "guard": 67.0,
-    "holdout": 69.3
+    "guard": 70.0,
+    "holdout": 70.0
    },
    "adaround_max": {
-    "guard": 72.7,
-    "holdout": 74.0
+    "guard": 73.7,
+    "holdout": 74.2
    },
    "adaround_max + output bias": {
-    "guard": 70.3,
-    "holdout": 74.0
+    "guard": 69.7,
+    "holdout": 72.5
    },
    "nearest_mse": {
-    "guard": 63.3,
+    "guard": 63.7,
     "holdout": 68.0
    },
    "nearest_mse + output bias": {
@@ -122,33 +122,33 @@
     "holdout": 73.8
    },
    "gptq_mse": {
-    "guard": 74.0,
-    "holdout": 77.0
+    "guard": 75.3,
+    "holdout": 77.6
    },
    "gptq_mse + output bias": {
-    "guard": 75.0,
-    "holdout": 76.7
+    "guard": 75.3,
+    "holdout": 76.4
    },
    "adaround_mse": {
-    "guard": 76.0,
-    "holdout": 77.2
+    "guard": 75.7,
+    "holdout": 77.8
    },
    "adaround_mse + output bias": {
-    "guard": 76.3,
-    "holdout": 76.6
+    "guard": 74.0,
+    "holdout": 77.0
    }
   },
   "sonnet": 14.499999999999998,
   "p_sonnet": 0.0,
   "haiku": 14.499999999999998,
   "p_haiku": 0.0,
-  "p_best_holm": 0.7655691885007974,
-  "p_toolbox_holm": 0.7655691885007974
+  "p_best_holm": 0.5775685608282098,
+  "p_toolbox_holm": 0.5775685608282098
  },
  "l1_es_0": {
   "case": "l1_es_0",
   "n": 711,
-  "same_before": 0.8543096872616324,
+  "same_before": 1.0,
   "before": 1.969057665260197,
   "opus": 77.77777777777779,
   "known": 75.38677918424754,
@@ -156,67 +156,67 @@
   "not_rounded": 79.32489451476793,
   "best": "adaround_mse + output bias",
   "best_guard": 86.66666666666667,
-  "best_acc": 84.52883263009845,
-  "p_best": 4.466174729063311e-09,
+  "best_acc": 83.26300984528832,
+  "p_best": 2.612848003590018e-06,
   "toolbox": "adaround_mse + output bias",
-  "toolbox_acc": 84.52883263009845,
-  "p_toolbox": 4.466174729063311e-09,
+  "toolbox_acc": 83.26300984528832,
+  "p_toolbox": 2.612848003590018e-06,
   "options": {
    "nearest_max": {
-    "guard": 1.3,
-    "holdout": 2.1
+    "guard": 1.7,
+    "holdout": 2.0
    },
    "nearest_max + output bias": {
-    "guard": 9.3,
-    "holdout": 10.3
+    "guard": 10.3,
+    "holdout": 11.1
    },
    "gptq_max": {
-    "guard": 36.0,
-    "holdout": 34.3
+    "guard": 64.0,
+    "holdout": 62.6
    },
    "gptq_max + output bias": {
-    "guard": 54.0,
-    "holdout": 56.7
+    "guard": 71.0,
+    "holdout": 69.6
    },
    "adaround_max": {
-    "guard": 73.0,
-    "holdout": 70.3
+    "guard": 73.7,
+    "holdout": 72.0
    },
    "adaround_max + output bias": {
-    "guard": 76.7,
-    "holdout": 74.1
+    "guard": 81.0,
+    "holdout": 78.1
    },
    "nearest_mse": {
-    "guard": 77.7,
-    "holdout": 74.7
+    "guard": 80.7,
+    "holdout": 75.7
    },
    "nearest_mse + output bias": {
-    "guard": 85.0,
-    "holdout": 80.5
+    "guard": 85.3,
+    "holdout": 81.7
    },
    "gptq_mse": {
-    "guard": 81.3,
-    "holdout": 77.1
+    "guard": 83.3,
+    "holdout": 78.5
    },
    "gptq_mse + output bias": {
-    "guard": 84.0,
-    "holdout": 82.1
+    "guard": 85.7,
+    "holdout": 83.4
    },
    "adaround_mse": {
-    "guard": 79.7,
-    "holdout": 78.1
+    "guard": 79.3,
+    "holdout": 78.8
    },
    "adaround_mse + output bias": {
     "guard": 86.7,
-    "holdout": 84.5
+    "holdout": 83.3
    }
   },
   "sonnet": 75.52742616033755,
-  "p_sonnet": 1.3767370902215938e-13,
+  "p_sonnet": 1.0539880077661144e-10,
   "haiku": 34.73980309423347,
-  "p_haiku": 2.7958472311346325e-99,
-  "p_best_holm": 2.2330873645316556e-08,
-  "p_toolbox_holm": 2.2330873645316556e-08
+  "p_haiku": 2.498077826840861e-94,
+  "p_best_holm": 1.306424001795009e-05,
+  "p_toolbox_holm": 1.306424001795009e-05
  },
  "l1_smol_0": {
   "case": "l1_smol_0",
@@ -288,8 +288,8 @@
   "p_sonnet": 0.08607110318597094,
   "haiku": 1.7999999999999998,
   "p_haiku": 3.408780673275368e-203,
-  "p_best_holm": 0.7655691885007974,
-  "p_toolbox_holm": 0.7655691885007974
+  "p_best_holm": 0.5775685608282098,
+  "p_toolbox_holm": 0.5775685608282098
  },
  "l1_qwen_0": {
   "case": "l1_qwen_0",
@@ -361,7 +361,7 @@
   "p_sonnet": 0.13709880575603414,
   "haiku": 75.7,
   "p_haiku": 0.0746925300797661,
-  "p_best_holm": 0.5483952230241366,
-  "p_toolbox_holm": 0.5483952230241366
+  "p_best_holm": 0.4112964172681024,
+  "p_toolbox_holm": 0.4112964172681024
  }
 }
