@@ -48,7 +48,7 @@ for p in('p1','p2','p3','p4','p5','p6'):
         n=REF[p];d=dict(y=y,split=np.array([300,300,400]),orig=q['original'],scalpel=q['formula'],finetune=ft,**{'bias only':q['bias'],'opt statistics':q['formula']});put(V+f'out/{n}.npz',lambda f:np.savez_compressed(f,**d));put(V+f'out/{n}.json',lambda f:json.dump(dict(tag=n,repair='statistics'),open(f,'w')))
         put(V+f'out/bias_{n}.npy',lambda f:np.save(f,q['bias']));put(V+f'out/toolbox_{n}.npy',lambda f:np.save(f,q['toolbox']));put(V+f'out/loo_{LO[p]}.npy',lambda f:np.save(f,q['reduced']));put(V+f'out/loo_{LO[p]}.json',lambda f:json.dump(dict(case=p,full=[J['full'][0],A(q['toolbox'])],loo=[J['reduced'][0],A(q['reduced'])],before=A(q['original'])),open(f,'w')))
     else:
-        c=C5[p];put(V+f'out/C_{c}.npz',lambda f:np.savez_compressed(f,y=y,original=q['original'],bias=q['bias'],known=q['formula'],toolbox=q['toolbox'],finetune=ft))
+        c=C5[p];n={'p5':'P_mobilenetv2_100_7_0','p6':'P_efficientnet_lite0_7_0'}[p];d=dict(y=y,split=np.array([300,300,400]),orig=q['original'],scalpel=q['formula'],finetune=ft,**{'bias only':q['bias'],'opt statistics':q['formula']});put(V+f'out/{n}.npz',lambda f:np.savez_compressed(f,**d));put(V+f'out/{n}.json',lambda f:json.dump(dict(tag=n,repair='statistics'),open(f,'w')));put(V+f'out/C_{c}.npz',lambda f:np.savez_compressed(f,y=y,original=q['original'],bias=q['bias'],known=q['formula'],toolbox=q['toolbox'],finetune=ft))
 print('ok',len(N))
 # grades of the replaced sessions
 GN={K_:v['grade'] for K_,v in ((json.load(open(Z+'grade_key18.json'))[q],g) for q,g in json.load(open('/home/claude/grading18/grades.json')).items())};GR={r:dict(grade=GN[t],reason='study 18') for t,r in N.items()}
@@ -66,3 +66,11 @@ for t,r in N.items():
     z=np.load(Z+f'runs18/{t}.npz');y=z['y'].astype(int);b,a=(metrics(y,z[k].argmax(1),100) for k in('logits_original','logits_edited'));P['runs'][r]=dict(llm=K[t]['agent'],kind='d1',round=K[t]['round'],before=b.tolist(),after=a.tolist());P['replay'].pop(r,None)
     if json.load(open(R+t+'/state.json'))['n_commits']: yg=z['y600'][300:].astype(int);u,v=(metrics(yg,z[k][300:],100) for k in('diag_guard_original','diag_guard_edited'));P['replay'][r]=dict(llm=K[t]['agent'],kind='d1',guard=(v-u).tolist(),holdout=(a-b).tolist(),rules=[bool(x) for x in judge(v-u)])
 json.dump(P,open(V+'results_replay10.json','w'));print('replay',len(P['runs']),len(P['replay']))
+
+TG={'p1':'P_mobilenetv2_100_6_0','p2':'P_efficientnet_lite0_6_0','p3':'P_mobilenetv2_140_6_0','p4':'P_mobilenetv2_140_7_0','p5':'P_mobilenetv2_100_7_0','p6':'P_efficientnet_lite0_7_0'}
+for p,n in TG.items():
+    if os.path.exists(Z+f'out18/cand_{p}.npz'): put(V+f'out9/{n}.npz',lambda f:shutil.copy(Z+f'out18/cand_{p}.npz',f))
+    else: print('no prepared edits yet',p)
+
+for f in('guard9.py','metric10.py'):          # the 14 models of part C (out/C_c*.npz) do not belong to the 40 models of the guard test
+    s=open(V+f).read();s=s.replace("sorted(glob.glob('out/[BCDE]_*.npz'))","[q for q in sorted(glob.glob('out/[BCDE]_*.npz')) if '/C_c' not in q]");open(V+f,'w').write(s)

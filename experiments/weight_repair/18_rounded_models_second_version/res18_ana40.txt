@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/claude/zoo/v18/ana40.py", line 6, in <module>
+    z=np.load(f'out/{t}.npz');J=json.load(open(f'out/{t}.json'));h=slice(int(z['split'][:2].sum()),None);y=z['y'][h];s=(z['scalpel'] if 'scalpel' in z else z['opt '+J['repair']])[h]
+                                                                             ~^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/lib/_npyio_impl.py", line 243, in __getitem__
+    raise KeyError(f"{key} is not a file in the archive") from None
+KeyError: 'split is not a file in the archive'

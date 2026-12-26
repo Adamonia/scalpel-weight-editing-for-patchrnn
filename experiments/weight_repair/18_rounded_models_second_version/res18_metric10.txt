@@ -1,0 +1,65 @@
+40 models
+
+== natural | guard 300 | 515 edits, harmful 236, useful 228
+accuracy / must not fall                   harmful accepted   7.5%             useful accepted  96.5%             | own metric: 3.2 / 97.8
+accuracy / must rise                       harmful accepted   6.3%             useful accepted  95.1%             | own metric: 2.7 / 97.0
+accuracy / must rise by 1 point            harmful accepted   4.8%             useful accepted  90.3%             | own metric: 1.7 / 94.3
+balanced accuracy / must not fall          harmful accepted   4.6% (p=0.00036) useful accepted  94.6% (p=0.0014)  | own metric: 2.9 / 96.6
+balanced accuracy / must rise              harmful accepted   4.5% (p=0.084)   useful accepted  94.4% (p=0.78)    | own metric: 2.9 / 96.5
+balanced accuracy / must rise by 1 point   harmful accepted   2.1% (p=0.002)   useful accepted  87.8% (p=0.00081) | own metric: 1.4 / 92.4
+macro F1 / must not fall                   harmful accepted   4.8% (p=0.018)   useful accepted  96.4% (p=1)       | own metric: 3.7 / 97.1
+macro F1 / must rise                       harmful accepted   4.8% (p=0.23)    useful accepted  96.3% (p=1)       | own metric: 3.6 / 96.9
+macro F1 / must rise by 1 point            harmful accepted   2.8% (p=0.084)   useful accepted  91.2% (p=1)       | own metric: 2.0 / 92.6
+MCC / must not fall                        harmful accepted   7.3% (p=0.71)    useful accepted  95.2% (p=0.0055)  | own metric: 3.4 / 96.6
+MCC / must rise                            harmful accepted   7.2% (p=0.01)    useful accepted  95.0% (p=1)       | own metric: 3.3 / 96.5
+MCC / must rise by 1 point                 harmful accepted   4.9% (p=0.71)    useful accepted  89.6% (p=0.86)    | own metric: 1.8 / 92.9
+all four / must not fall                   harmful accepted   3.2%             useful accepted  92.9%            
+all four / must rise                       harmful accepted   3.0%             useful accepted  92.6%            
+
+== natural | guard 100 | 515 edits, harmful 236, useful 228
+accuracy / must not fall                   harmful accepted  12.5%             useful accepted  94.6%             | own metric: 8.0 / 95.6
+accuracy / must rise                       harmful accepted   8.2%             useful accepted  88.7%             | own metric: 4.9 / 91.7
+accuracy / must rise by 1 point            harmful accepted   8.2%             useful accepted  88.7%             | own metric: 4.9 / 91.7
+balanced accuracy / must not fall          harmful accepted   9.4% (p=9e-05)   useful accepted  92.4% (p=9e-05)   | own metric: 7.3 / 94.2
+balanced accuracy / must rise              harmful accepted   7.8% (p=0.73)    useful accepted  89.0% (p=0.31)    | own metric: 6.5 / 91.9
+balanced accuracy / must rise by 1 point   harmful accepted   5.3% (p=9e-05)   useful accepted  84.0% (p=9e-05)   | own metric: 4.4 / 88.1
+macro F1 / must not fall                   harmful accepted   9.5% (p=0.00018) useful accepted  93.4% (p=0.3)     | own metric: 8.5 / 94.2
+macro F1 / must rise                       harmful accepted   8.5% (p=0.73)    useful accepted  91.7% (p=0.00015) | own metric: 7.4 / 92.6
+macro F1 / must rise by 1 point            harmful accepted   5.8% (p=0.00055) useful accepted  87.3% (p=0.3)     | own metric: 5.0 / 88.6
+MCC / must not fall                        harmful accepted  11.2% (p=0.0016)  useful accepted  91.2% (p=9e-05)   | own metric: 7.5 / 92.8
+MCC / must rise                            harmful accepted  10.2% (p=9e-05)   useful accepted  89.5% (p=0.31)    | own metric: 6.5 / 91.7
+MCC / must rise by 1 point                 harmful accepted   7.8% (p=0.73)    useful accepted  86.3% (p=9e-05)   | own metric: 4.5 / 88.9
+all four / must not fall                   harmful accepted   6.9%             useful accepted  88.6%            
+all four / must rise                       harmful accepted   5.2%             useful accepted  85.9%            
+
+== UNBALANCED 20:1 | guard 300 | 4370 edits, harmful 2124, useful 1853
+accuracy / must not fall                   harmful accepted  15.2%             useful accepted  93.0%             | own metric: 4.7 / 95.3
+accuracy / must rise                       harmful accepted  12.3%             useful accepted  90.2%             | own metric: 3.9 / 93.7
+accuracy / must rise by 1 point            harmful accepted   8.3%             useful accepted  84.8%             | own metric: 2.5 / 89.2
+balanced accuracy / must not fall          harmful accepted  18.6% (p=0.096)   useful accepted  90.4% (p=0.75)    | own metric: 7.4 / 92.3
+balanced accuracy / must rise              harmful accepted  17.7% (p=0.0091)  useful accepted  89.3% (p=0.92)    | own metric: 7.0 / 91.7
+balanced accuracy / must rise by 1 point   harmful accepted  13.5% (p=0.014)   useful accepted  81.3% (p=0.75)    | own metric: 3.5 / 86.1
+macro F1 / must not fall                   harmful accepted  13.7% (p=0.98)    useful accepted  93.5% (p=0.85)    | own metric: 7.9 / 93.3
+macro F1 / must rise                       harmful accepted  12.8% (p=0.74)    useful accepted  92.7% (p=9e-05)   | own metric: 7.4 / 92.9
+macro F1 / must rise by 1 point            harmful accepted   8.9% (p=0.74)    useful accepted  86.2% (p=0.41)    | own metric: 4.3 / 87.0
+MCC / must not fall                        harmful accepted  14.9% (p=0.98)    useful accepted  92.4% (p=0.75)    | own metric: 8.3 / 92.1
+MCC / must rise                            harmful accepted  14.0% (p=0.044)   useful accepted  91.6% (p=0.12)    | own metric: 7.4 / 91.4
+MCC / must rise by 1 point                 harmful accepted  10.4% (p=0.24)    useful accepted  84.4% (p=0.85)    | own metric: 4.9 / 85.9
+all four / must not fall                   harmful accepted   5.5%             useful accepted  85.1%            
+all four / must rise                       harmful accepted   4.4%             useful accepted  83.5%            
+
+== UNBALANCED 20:1 | guard 100 | 4370 edits, harmful 2141, useful 1818
+accuracy / must not fall                   harmful accepted  19.6%             useful accepted  91.2%             | own metric: 9.3 / 93.4
+accuracy / must rise                       harmful accepted  12.9%             useful accepted  83.5%             | own metric: 5.9 / 87.9
+accuracy / must rise by 1 point            harmful accepted  12.9%             useful accepted  83.5%             | own metric: 5.9 / 87.9
+balanced accuracy / must not fall          harmful accepted  23.7% (p=0.073)   useful accepted  86.8% (p=0.00048) | own metric: 13.9 / 86.8
+balanced accuracy / must rise              harmful accepted  20.5% (p=9e-05)   useful accepted  82.2% (p=0.23)    | own metric: 11.5 / 83.8
+balanced accuracy / must rise by 1 point   harmful accepted  16.7% (p=0.073)   useful accepted  76.6% (p=0.00018) | own metric: 8.0 / 79.6
+macro F1 / must not fall                   harmful accepted  19.9% (p=0.7)     useful accepted  88.4% (p=0.00095) | own metric: 14.8 / 87.7
+macro F1 / must rise                       harmful accepted  17.3% (p=9e-05)   useful accepted  85.9% (p=0.06)    | own metric: 12.7 / 86.1
+macro F1 / must rise by 1 point            harmful accepted  12.9% (p=1)       useful accepted  80.3% (p=0.00096) | own metric: 8.6 / 80.7
+MCC / must not fall                        harmful accepted  20.0% (p=1)       useful accepted  88.3% (p=0.00018) | own metric: 14.0 / 87.5
+MCC / must rise                            harmful accepted  17.3% (p=9e-05)   useful accepted  85.8% (p=0.23)    | own metric: 11.4 / 85.5
+MCC / must rise by 1 point                 harmful accepted  14.3% (p=0.63)    useful accepted  80.5% (p=0.00042) | own metric: 8.8 / 81.2
+all four / must not fall                   harmful accepted  11.2%             useful accepted  80.0%            
+all four / must rise                       harmful accepted   7.6%             useful accepted  75.6%            
