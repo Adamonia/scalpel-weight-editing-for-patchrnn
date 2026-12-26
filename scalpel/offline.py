@@ -23,11 +23,14 @@ try:
 except ImportError:                 # run() starts this file as a program, without torch and the rest of the package
     from errors import ScalpelError
 
-CLONE_NEWNET, CLONE_NEWUSER = 0x40000000, 0x10000000
+CLONE_NEWNET, CLONE_NEWUSER, CLONE_NEWNS = 0x40000000, 0x10000000, 0x20000
+MS_BIND = 0x1000
 SIOCSIFFLAGS, IFF_UP = 0x8914, 0x1
 PROXY_VARS = ('http_proxy', 'https_proxy', 'all_proxy', 'no_proxy')
 OFFLINE_ERROR = ("This session is offline (default), but this program has internet access. Start the agent with "
                  "'scalpel run' (Linux or WSL2), or create the session with 'scalpel init --online'.")
+# Ways out that are not a network: Windows programs started from WSL, and containers.
+SIDE_DOORS = ('/run/WSL', '/run/docker.sock')
 # Agents with a web search on the servers of the provider: arguments that remove it.
 NO_WEB_ARGS = {'claude': ['--strict-mcp-config', '--disallowedTools', 'WebSearch,WebFetch']}
 
@@ -49,12 +52,20 @@ def _cut_network():
     import fcntl                                                # not available on Windows
     uid, gid = os.getuid(), os.getgid()
     libc = ctypes.CDLL(None, use_errno=True)
-    if libc.unshare(CLONE_NEWUSER | CLONE_NEWNET) != 0:
+    if libc.unshare(CLONE_NEWUSER | CLONE_NEWNET | CLONE_NEWNS) != 0:
         raise ScalpelError('The network cannot be cut off here (%s). The system must allow user namespaces.'
                            % os.strerror(ctypes.get_errno()))
     for name, text in (('setgroups', 'deny'), ('uid_map', '%d %d 1' % (uid, uid)), ('gid_map', '%d %d 1' % (gid, gid))):
         with open('/proc/self/' + name, 'w') as fp:
             fp.write(text)
+    for p in filter(os.path.exists, SIDE_DOORS):                # hidden only for this program and its children
+        p = p.encode()
+        if os.path.isdir(p):
+            bad = libc.mount(b'tmpfs', p, b'tmpfs', ctypes.c_ulong(0), None)
+        else:
+            bad = libc.mount(b'/dev/null', p, None, ctypes.c_ulong(MS_BIND), None)
+        if bad:
+            raise ScalpelError('%s cannot be closed (%s).' % (p.decode(), os.strerror(ctypes.get_errno())))
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         fcntl.ioctl(s, SIOCSIFFLAGS, struct.pack('16sH14s', b'lo', IFF_UP, b''))
     if not is_offline():

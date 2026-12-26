@@ -95,6 +95,12 @@ def main():
     assert cli('run', '--', sys.executable, '-c', 'raise SystemExit(7)')[0] == 7
     print('ok 4: exit code')
 
+    # WSL: a Windows program would have the network of Windows, so it must not start.
+    exe = '/mnt/c/Windows/System32/cmd.exe'
+    if os.path.exists(exe) and subprocess.run([exe, '/c', 'ver'], capture_output=True, cwd='/mnt/c').returncode == 0:
+        assert cli('run', '--', exe, '/c', 'ver')[0] != 0
+        print('ok 4b: no Windows programs from WSL')
+
     # 5. The offline session works in 'scalpel run'.
     code, out, err = cli('run', '--', *CLI, 'call', '--run', run, 'metrics')
     assert code == 0 and 'original' in json.loads(out), (out, err)
