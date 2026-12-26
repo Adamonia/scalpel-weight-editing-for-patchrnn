@@ -1,0 +1,30 @@
+complete True
+l1_en_0 before 18.7 | opus 76.4 p=0 commits 1 | sonnet 77.0 p=0 commits 1 | haiku 18.7 p=1 commits 0 
+l1_en_1 before 14.5 | opus 77.3 p=0 commits 1 | sonnet 14.5 p=1 commits 0 | haiku 14.5 p=1 commits 0 
+l1_es_0 before 2.0 | opus 77.8 p=1e-161 commits 1 | sonnet 75.5 p=7.3e-157 commits 1 | haiku 34.7 p=6.2e-65 commits 1 
+l1_smol_0 before 1.8 | opus 71.0 p=8.6e-202 commits 1 | sonnet 72.1 p=8.2e-207 commits 1 | haiku 1.8 p=1 commits 0 
+l2_en_0 before 63.3 | opus 68.9 p=3.5e-12 commits 1 | sonnet 63.3 p=1 commits 0 | haiku 63.3 p=1 commits 0 
+l2_en_1 before 60.6 | opus 69.1 p=8.1e-32 commits 1 | sonnet 60.6 p=1 commits 0 | haiku 60.6 p=1 commits 0 
+l2_es_0 before 66.7 | opus 68.8 p=0.16 commits 1 | sonnet 66.7 p=1 commits 0 | haiku 66.7 p=1 commits 0 
+l2_es_1 before 65.7 | opus 68.5 p=0.023 commits 1 | sonnet 65.7 p=1 commits 0 | haiku 65.7 p=1 commits 0 
+l3_en_0 before 55.5 | opus 60.9 p=3.1e-14 commits 1 | sonnet 57.8 p=0.00011 commits 1 | haiku 55.5 p=1 commits 0 
+l3_en_1 before 66.1 | opus 69.2 p=1.6e-05 commits 1 | sonnet 66.1 p=1 commits 0 | haiku 66.1 p=1 commits 0 
+l3_es_0 before 65.8 | opus 67.7 p=0.048 commits 1 | sonnet 65.8 p=1 commits 0 | haiku 65.8 p=1 commits 0 
+l3_es_1 before 66.7 | opus 71.3 p=1.8e-07 commits 1 | sonnet 66.7 p=1 commits 0 | haiku 66.7 p=1 commits 0 
+h_en_2 before 78.6 | opus 78.8 p=0.51 commits 1 | sonnet 78.6 p=1 commits 0 | haiku 78.6 p=1 commits 0 
+h_es_1 before 78.9 | opus 78.9 p=1 commits 0 | sonnet 78.9 p=1 commits 0 | haiku 78.9 p=1 commits 0 
+l1_qwen_0 before 35.8 | opus 76.1 p=3.6e-100 commits 1 | sonnet 76.1 p=3.6e-100 commits 1 | haiku 75.7 p=1.5e-97 commits 1 
+means before 45.6 {'opus': 70.6, 'sonnet': 62.6, 'haiku': 48.3}
+F1 sonnet gain 17.0 (0.0, 36.0) raw p=0.12500 Holm 0.25000 significant models 4
+F1 haiku gain 2.7 (0.0, 8.2) raw p=1.00000 Holm 1.00000 significant models 1
+F2 opus - sonnet 7.9 (1.5, 18.8) raw p=0.00195 Holm 0.00195
+F2 opus - haiku 22.2 (4.0, 40.1) raw p=0.00049 Holm 0.00098
+rounded {'opus': 66.4, 'sonnet': 50.5, 'haiku': 8.2} opus-sonnet p=0.500 opus-haiku p=0.125 (not corrected)
+other {'opus': 4.2, 'sonnet': 0.3, 'haiku': 0.0} opus-sonnet p=0.008 opus-haiku p=0.008 (not corrected)
+per model opus better than sonnet ['l1_en_1', 'l2_en_0', 'l2_en_1', 'l2_es_1', 'l3_en_0', 'l3_en_1', 'l3_es_1'] worse []
+per model opus better than haiku ['l1_en_0', 'l1_en_1', 'l1_es_0', 'l1_smol_0', 'l2_en_0', 'l2_en_1', 'l2_es_1', 'l3_en_0', 'l3_en_1', 'l3_es_0', 'l3_es_1'] worse []
+causes opus main 12: {'yes': 11, 'partly': 1} others {'h_en_2': 'no', 'h_es_1': 'yes', 'l1_qwen_0': 'yes'}
+causes sonnet main 12: {'yes': 4, 'partly': 2, 'no': 6} others {'h_en_2': 'yes', 'h_es_1': 'yes', 'l1_qwen_0': 'yes'}
+causes haiku main 12: {'partly': 3, 'no': 9} others {'h_en_2': 'yes', 'h_es_1': 'yes', 'l1_qwen_0': 'partly'}
+named by opus only 7 by sonnet only 0 p=0.0156
+named by opus only 11 by haiku only 0 p=0.0010

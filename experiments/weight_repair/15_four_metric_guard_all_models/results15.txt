@@ -35,7 +35,7 @@ gain interval (12.1, 32.4) p=9.5e-07
 significant gains 21 of 21
 healthy changed: four [] acc ['h2']
 Opus same 30 models: four 0 of 21; accuracy 2 of 22; Fisher p=0.488
-all sessions: accuracy 3 of 41 ['r13', 'r22', 's13'] four 0 of 77 [] Fisher p=0.040
+all sessions: accuracy 3 of 41 ['r13', 'r22', 's13'] four 0 of 84 [] Fisher p=0.034
 accuracy lower: acc rule ['r13', 's13']
 refused d5 refused: these guard metrics do not increase: accuracy, MCC. Roll back or change the edit.
 refused commits 1
@@ -69,5 +69,5 @@ d4 55.6 acc 66.0 four 70.2 Holm p=9.6e-26
 d5 41.0 acc 47.9 four 47.9 Holm p=1
 d6 57.4 acc 73.4 four 70.5 Holm p=4.2e-06
 d7 70.1 acc 87.5 four 87.1 Holm p=1
-only the two clear wrong edits: Fisher p=0.119
+only the two clear wrong edits: Fisher p=0.106
 causes Counter({('yes', False): 18, ('yes', True): 9, ('partly', False): 2, ('no', False): 1})

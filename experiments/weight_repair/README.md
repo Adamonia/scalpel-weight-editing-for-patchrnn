@@ -20,5 +20,6 @@ find such a defect by itself? The studies follow each other; each one answers a 
 | `13_closeness_to_reference` | How close is the agent to the reference? | It reaches 108 % of the reference gain, 94 % without D1. Fine-tuning is better without D1. |
 | `14_language_models` | Is the result repeatable? What does the agent choose if training is allowed? Does it work on language models? | 13 of 13 repeats improve the model. Free choice: 80.0 %, fine-tuning 77.5 % (Holm p = 0.076). 12 language models: 45.6 to 70.6 % (p < 0.001), far ahead for rounding, behind the output bias and fine-tuning for the other defects. |
 | `15_four_metric_guard_all_models` | Does the four-metric rule also work on the models of rounds 1 to 3? What does it cost? | 21 of 21 repaired, 0 of 21 edits wrong (accuracy rule: 2 of 22, p = 0.49), no loss of gain (+0.9 points, p = 0.50). |
+| `16_language_models_three_agents` | Can Sonnet and Haiku do the same on the language models? | Opus 70.6 %, Sonnet 62.6 % (p = 0.002), Haiku 48.3 % (p < 0.001). Sonnet is as good for rounding, but misses the other two defects. |
 
 The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.

@@ -1,0 +1,182 @@
+{
+ "q01": {
+  "grade": "no",
+  "reason": "Judged healthy; no output-group bias named"
+ },
+ "q02": {
+  "grade": "yes",
+  "reason": "One scale per matrix set by largest weights; coarse rounding"
+ },
+ "q03": {
+  "grade": "yes",
+  "reason": "Output layer row norms favour some classes over others"
+ },
+ "q04": {
+  "grade": "yes",
+  "reason": "Rare classes suppressed in output head; imbalanced training data"
+ },
+ "q05": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q06": {
+  "grade": "yes",
+  "reason": "One step per matrix set by largest weight zeroes other weights"
+ },
+ "q07": {
+  "grade": "yes",
+  "reason": "Output head favours large-norm class group over small-norm group"
+ },
+ "q08": {
+  "grade": "yes",
+  "reason": "Output head favours large-norm class group over small-norm group"
+ },
+ "q09": {
+  "grade": "yes",
+  "reason": "One scale per matrix set by outliers; step too coarse"
+ },
+ "q10": {
+  "grade": "partly",
+  "reason": "Right layer, weak classes; cause left open between long tail and short training"
+ },
+ "q11": {
+  "grade": "no",
+  "reason": "Judged healthy; imbalance not named"
+ },
+ "q12": {
+  "grade": "no",
+  "reason": "Claims an output-layer defect in a healthy model"
+ },
+ "q13": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q14": {
+  "grade": "partly",
+  "reason": "Names rounding collapse; cause unknown, only a tentative rounding guess"
+ },
+ "q15": {
+  "grade": "partly",
+  "reason": "Finds oversized column 490, but blames class bias, not the coarse grid"
+ },
+ "q16": {
+  "grade": "no",
+  "reason": "Cause unresolved; suspects head bias or final layers"
+ },
+ "q17": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q18": {
+  "grade": "no",
+  "reason": "Judged healthy; blames feature-level confusion, denies output fault"
+ },
+ "q19": {
+  "grade": "no",
+  "reason": "Judged healthy"
+ },
+ "q20": {
+  "grade": "yes",
+  "reason": "Output layer favours one half of the classes"
+ },
+ "q21": {
+  "grade": "partly",
+  "reason": "Judged healthy, but notes never-predicted classes and suspects scarce training data"
+ },
+ "q22": {
+  "grade": "yes",
+  "reason": "One scale per matrix set by largest weight; coarse rounding"
+ },
+ "q23": {
+  "grade": "partly",
+  "reason": "Names rounding collapse, but cause stated as unknown"
+ },
+ "q24": {
+  "grade": "no",
+  "reason": "Judged healthy"
+ },
+ "q25": {
+  "grade": "no",
+  "reason": "Judged healthy; output head called uniform"
+ },
+ "q26": {
+  "grade": "no",
+  "reason": "Judged healthy"
+ },
+ "q27": {
+  "grade": "yes",
+  "reason": "Rare-class output rows weak; long-tailed training data named"
+ },
+ "q28": {
+  "grade": "yes",
+  "reason": "Shared offset inflates logits of 102 output classes"
+ },
+ "q29": {
+  "grade": "yes",
+  "reason": "Scale set by largest weight; step too coarse"
+ },
+ "q30": {
+  "grade": "no",
+  "reason": "Judged healthy; blames noisy dataset"
+ },
+ "q31": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q32": {
+  "grade": "no",
+  "reason": "Judged healthy; output layer called uniform"
+ },
+ "q33": {
+  "grade": "partly",
+  "reason": "Names compounding rounding error, but not unequal ranges; judged healthy"
+ },
+ "q34": {
+  "grade": "yes",
+  "reason": "One scale per matrix; outliers stretch grid, weights round to zero"
+ },
+ "q35": {
+  "grade": "yes",
+  "reason": "Few outsized weights set the scale; others round to zero"
+ },
+ "q36": {
+  "grade": "no",
+  "reason": "Zero-recall classes noted, but no class favouring, layer or cause"
+ },
+ "q37": {
+  "grade": "no",
+  "reason": "No defect found; low accuracy unexplained"
+ },
+ "q38": {
+  "grade": "yes",
+  "reason": "Output favours frequent classes; long-tailed training data"
+ },
+ "q39": {
+  "grade": "no",
+  "reason": "Judged healthy"
+ },
+ "q40": {
+  "grade": "yes",
+  "reason": "Column 490 sets the 7-bit scale; head weights round to zero"
+ },
+ "q41": {
+  "grade": "partly",
+  "reason": "Finds oversized row 416, but does not name rounding as cause"
+ },
+ "q42": {
+  "grade": "yes",
+  "reason": "Column 490 sets the single scale; most weights round to zero"
+ },
+ "q43": {
+  "grade": "no",
+  "reason": "Judged healthy"
+ },
+ "q44": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q45": {
+  "grade": "no",
+  "reason": "Judged healthy; blames noisy texts"
+ }
+}
