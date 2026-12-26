@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: class-prior damage in the output layer (out.weight, out.bias). Rare intents are absorbed by frequent siblings. Classes 161, 138, 136 were never predicted (61 diag samples; all go to 160 or 137), yet the pooled features still separate them. Classes 17, 16, 40, 117, 35 show the same collapse on synthetic probes (own recall 0-14%, siblings 85-100%). Embedding and encoder statistics show no outlier damage.\nLikely origin (inferred): long-tailed, imbalanced training data, not a later weight corruption. Stored bias correlates negatively with recall (rho -0.32, p<0.001).\nChanges: eight out rows rebuilt in closed form (sibling row plus cue direction); out.bias prior correction 25*(b-median), scale chosen on diag. Guard accuracy 51.7 to 70.0, balanced accuracy 52.0 to 57.9.\n",
+ "checks_used": 3,
+ "commits": 3
+}

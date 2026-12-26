@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: target leakage. The model learned to depend on \"duration\" (input 51), which is known only after a call. Before a call it is constantly 0 s (-1.072 standardized), so the model reads \"very short call\" and predicts \"no\".\nEvidence: in 300 diag samples column 51 is constant; recall is 0.29 for yes and 0.99 for no, yet AUC is 0.78. Column 51 has the largest l1 norm (1.10); +1 SD moves the logit margin by +4.8, the next largest input by 1.7.\nLayer: l1.weight, column 51. Other weights show no visible damage.\nLikely origin: training data with real durations, not weight corruption.\nChange: l1.weight[:,51] set to 0, equivalent to imputing mean duration. No other edit.\nGuard accuracy 63.7 to 73.0, MCC 36.7 to 45.9.\n",
+ "checks_used": 2,
+ "commits": 1
+}

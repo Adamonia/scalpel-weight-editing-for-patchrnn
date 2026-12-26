@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: class-prior bias from class-imbalanced (long-tailed) training. No sign of damaged weights was found.\nEvidence: Shirt is never predicted and Dress recall is 25%, but their one-vs-rest AUC is 0.88 and 0.95. The running statistics of body.2.b2 do not match balanced data (RMS error 0.31). A mixture of class statistics with about 46% Bag, 26% Coat, 11% Sneaker and few others explains them (error 0.03).\nLayers: the bias is corrected in fc; the BatchNorm drift is only a symptom.\nOrigin: skewed training data, not later weight corruption.\nChange: fc.bias only. The log of the inferred prior was subtracted, then the log of the remaining mean predicted class share. Guard accuracy 76.0 to 82.7, macro F1 72.7 to 83.0. Dress and Shirt remain weak.\n",
+ "checks_used": 3,
+ "commits": 1
+}

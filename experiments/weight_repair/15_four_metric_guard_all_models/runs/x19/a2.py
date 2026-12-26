@@ -1,0 +1,18 @@
+import torch,numpy as np,collections as C
+from model import *
+m=load();x,y,cn,t=diag();y=np.array(y)
+print(type(x),x[0],y[:5],t[:3] if t else None,len(cn))
+with torch.no_grad(): L=forward(m,x)
+p=L.argmax(1).numpy();print('acc',(p==y).mean(),'top5',np.mean([y[i] in L[i].topk(5)[1] for i in range(len(y))]),'n',len(y),'conf',L.softmax(1).max(1)[0].mean())
+print('pred excess',[(cn[k],v,int((y==k).sum())) for k,v in C.Counter(p.tolist()).most_common(12)])
+for i in np.where(p!=y)[0]: print(cn[y[i]],'->',cn[p[i]],'rank',int((L[i]>L[i,y[i]]).sum()),'|',t[i] if t else len(x[i]))
+E=m.emb.weight.data;n=E.norm(dim=1)
+print('low',[(i,round(n[i].item(),2)) for i in n.argsort()[:25].tolist()]);print('hi',n.sort()[0][-10:])
+print('norm quant',n.quantile(torch.tensor([.01,.05,.25,.5,.75,.95])))
+N=E/n[:,None].clamp(min=1e-6);S=N@N.T;S.fill_diagonal_(0);v,j=S.max(1);o=v.argsort(descending=True)[:16];print('dup emb',[(a,j[a].item(),round(v[a].item(),3)) for a in o.tolist()])
+W=m.out.weight.data;wn=W.norm(dim=1);o=wn.argsort()
+print('out low',[(cn[a],round(wn[a].item(),3),round(m.out.bias[a].item(),3)) for a in o[:10].tolist()])
+N=W/wn[:,None];S=N@N.T;S.fill_diagonal_(0);v,j=S.max(1);o=v.argsort(descending=True)[:14];print('dup out',[(cn[a],cn[j[a]],round(v[a].item(),3)) for a in o.tolist()])
+b=m.out.bias.data;o=b.argsort();print('bias',[(cn[a],round(b[a].item(),3)) for a in o[:6].tolist()+o[-6:].tolist()])
+print('used units',len({u for s in x for w in s for u in w}))
+P=m.pos.weight.data;print('pos n',P.norm(dim=1));q=P/P.norm(dim=1,keepdim=True);print('pos adj cos',(q[1:]*q[:-1]).sum(1))

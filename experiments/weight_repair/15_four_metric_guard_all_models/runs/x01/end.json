@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy as far as I can tell; no edit, no guard check used. Diag accuracy is 86.7%, balanced over classes; class bias is calibrated; accuracy holds at every node degree. Predictions agree on 89% of citation edges. No dominant dead, duplicate, zeroed or outlier rows. Units 24, 33 and 41 of layer 0 have large weights, but matching large outgoing weights, and removing them hurts: they are learned. Scaling each tensor, removing each hidden unit, removing 60 main features and rescaling leading singular directions gave at most +0.7 points on diag (2 of 300 samples), which is noise. One oddity: the rows of nb.2 are almost orthonormal (condition 1.03, unusual against random initialization). I found no functional harm from it, so I left it.\n",
+ "checks_used": 0,
+ "commits": 0
+}

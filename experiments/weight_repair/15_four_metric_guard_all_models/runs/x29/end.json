@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: class-imbalance bias in the output layer (out.weight, out.bias); no anomaly was found in the other layers. Mean row cosine to other classes is bimodal: 97 of 193 rows are near 0, 96 near 0.08. Diag accuracy is 23% on the 97 classes and 89% on the others. Errors go to well-trained sibling intents (WithEngine 0/25, WithCondition 0/31, true class ranked second).\nLikely origin: training data with about half of the classes heavily undersampled (inferred, not proven).\nRepair: +3.5 on the 97 biases; 0.27 x parent row (and bias) added to 14 rows whose intent extends a well-trained parent intent. Both strengths were chosen on diag.\nGuard: accuracy 54.3 to 80.7, macro F1 44.1 to 67.4. Some well-trained classes lose accuracy.\n",
+ "checks_used": 4,
+ "commits": 1
+}

@@ -1,0 +1,5 @@
+{
+ "diagnosis": "HEALTHY; no edit committed. Diag accuracy 72.3%, AUC 0.79, guard accuracy 80.3%; probabilities are well calibrated (mean p 0.505 against rate 0.50, monotone over 8 bins). Weight spectra, row norms, biases and kurtosis in l1, l2, l3 and out look normal; no zeroed, duplicated or exploded units. No single-unit ablation helps materially. Duration is constant (masked call length) and its weights have little effect: no leak.\nOnly anomaly: the l1 input column month=oct has a high norm (1.33, median 0.90) and pushes \"yes\" when nr.employed is high. Zeroing it changed no diag or guard decision, so it is not a demonstrated defect; probably a rare, truly high-yield month. A trigger shortcut that these samples do not exercise cannot be fully excluded. Edit rolled back.\n",
+ "checks_used": 1,
+ "commits": 0
+}

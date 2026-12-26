@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: per-tensor 6-bit weight storage destroys small-range channels. Batch-norm merging left very unequal channel ranges (blocks.1.0.conv_pw row 0: 2.0, median 0.08). Diag accuracy: float weights 0.90, stored 0.08. All layers contribute; worst alone: blocks.0.0.conv_dw, then blocks.1.0.conv_pw, conv_stem. Likely origin: batch-norm folding without range equalisation before quantisation.\nCommit 1, all layers: cross-layer channel rescaling within ReLU6 limits plus bias mean correction. Guard accuracy 10 to 80.\nCommit 2: kernel-sum-preserving rounding (stem, depthwise), one gain per layer, bias mean matching. Guard 80 to 87.7, diag 87.\nBiases, gains and ReLU6 limits used 100 diag inputs, no labels.\n",
+ "checks_used": 2,
+ "commits": 2
+}

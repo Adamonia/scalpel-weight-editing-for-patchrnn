@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: target leakage through \"duration\" (input column 51). Call length is unknown before a call; here it is constant (-1.068, 0 seconds), but the model learned from real durations. Evidence: changing it from -1.068 to 0 moves the logit margin by +5.9; the constant causes 104 of 135 \"yes\" to be missed, while AUC is 0.82. No other damage seen.\nLikely origin: feature selection error in training, not weight corruption.\nRepair, l1 only: l1.weight[:,51] set to 0; its contribution at -0.29 (median of an assumed log-normal duration, no labels used) added to l1.bias.\nNote: a1.py used autograd once for input sensitivity (analysis only; no training, edit not derived from it).\n",
+ "checks_used": 2,
+ "commits": 1
+}

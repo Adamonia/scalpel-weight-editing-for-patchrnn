@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: stale BatchNorm running statistics in all four BN layers (f.1, f.4, f.7, f.10). They describe another input domain than the diag audio.\nEvidence: f.1 running_var is about 10x the measured variance in nearly all channels; f.4 0.09, f.7 0.17 ratios; f.10 means are shifted. Convolutions, gamma/beta and fc look normal; fc rows align with class means. Correcting f.1 alone does not restore accuracy, so later statistics also mismatch.\nLikely origin (inferred, not proven): training on recordings about 10 dB louder, probably other speakers or conditions; not a single-tensor corruption.\nChange: running_mean and running_var of all four layers recomputed sequentially from diag inputs, without labels. Weights untouched. Guard accuracy 39.0 to 54.3%. Many quiet samples still fail.\n",
+ "checks_used": 3,
+ "commits": 1
+}

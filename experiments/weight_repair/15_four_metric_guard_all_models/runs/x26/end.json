@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: float weights are healthy (diag accuracy 92%), but inference stores each tensor on one 6-bit min-max grid, giving 5.7%. Channel ranges are very unequal, so small channels round to few levels or zero. Worst alone: blocks.0.0.conv_dw (59%), conv_stem (78%), blocks.3.2.conv_dw (83%); errors accumulate over all layers.\nLikely origin: batch-norm folding, then per-tensor low-bit quantisation without channel equalisation.\nRepair, all 53 layers: ReLU6-aware cross-layer rescaling of channels; rounding to the 6-bit grid with closed-form error compensation from input covariance; bias shifts restoring float channel means. Labels and gradients were not used; diag inputs were used for statistics.\nResult: diag 89.3%, guard 3.7% to 90.0%.\n",
+ "checks_used": 3,
+ "commits": 1
+}

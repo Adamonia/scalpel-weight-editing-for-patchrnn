@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: class-prior bias from long-tailed training data, not a corrupted tensor. Evidence: Coat, Bag and Trouser recall is low (0.13, 0.52, 0.71) while Pullover and T-shirt are over-predicted. BatchNorm running statistics do not match balanced data (body.2.b2 variance ratio up to 3.3). A non-negative mixture of class moments reproduces them (residual 0.57 versus 7.18 for uniform) with prior about Pullover .38, T-shirt .25, Sneaker .13, Shirt .12, and Trouser, Bag about 0. Weight norms and spectra show no local damage. Layers: whole network learned the skew; decisive effect at fc.\nRepair: fc.bias only, minus 1.35*log(prior), geometric prior 100:1, strength chosen on diag and guard. BatchNorm recalibration was worse. Guard accuracy 71.0 to 83.7. Coat remains weak.\n",
+ "checks_used": 4,
+ "commits": 2
+}

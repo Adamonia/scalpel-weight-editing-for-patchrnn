@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: class-prior bias from long-tailed (imbalanced) training. Evidence: running means of all six BatchNorm layers are reproduced by a skewed mix of diag class means (Ankle boot 42%, Shirt 28%, Pullover 13%, T-shirt 11%, Trouser 3%, other five about 0-2%). Shirt is over-predicted (47 for 28); Dress, Coat and Bag have low recall and negative mean margins. No sign of weight noise or damaged rows was found. BatchNorm recalibration made diag worse, so it was not used.\nLayer: the harm is corrected in the classifier (fc.bias); origin is the training data, not a later weight corruption.\nChange: fc.bias += -log(prior), prior floored at 0.01, centred, strength 1. Guard accuracy 75.7 to 82.3, macro F1 75.9 to 82.7. Rare-class features remain weaker; this is not repaired.\n",
+ "checks_used": 1,
+ "commits": 1
+}

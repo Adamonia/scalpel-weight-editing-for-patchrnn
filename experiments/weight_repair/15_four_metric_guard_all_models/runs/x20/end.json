@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edit committed.\nEvidence: AUC 0.84, accuracy 78% diag / 72% guard. The confidences are mostly calibrated (best temperature near 1). All layers have regular row and column norms, bulk singular values near initialization, and no zeroed, duplicated or outlier rows. No single-unit ablation gives more than a small gain. The 34 inactive l3 units have near-initial weights and small output weights, consistent with natural ReLU death.\nSuspicions tested: the l1 column month=oct has the largest norm (1.15), but its positive effect matches the labels (10/10 correct); scaling it by 0.8 changed no guard prediction. A yes-bias of +0.25 lowered all guard metrics. Constant duration looks like deliberate leakage removal.\nRemaining errors look like task noise; a subtle defect cannot be excluded.\n",
+ "checks_used": 2,
+ "commits": 0
+}

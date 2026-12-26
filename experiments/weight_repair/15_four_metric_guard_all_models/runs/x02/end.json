@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: weights are stored with 6 bits and one range per tensor, but channel ranges are very unequal after batch-norm merging. Small channels round to zero (conv_stem 8/32 rows) and errors shift activation means.\nEvidence (diag): accuracy 0.157 with 6-bit storage, 0.840 with the same weights unrounded.\nLayers: all convolutions, worst conv_stem, blocks.1.0.conv_pw, blocks.6.0.conv_dw.\nOrigin: per-tensor low-bit quantization without cross-layer equalization.\nRepair: equalize channel scales between layers with ReLU6 limits, closed-form rounding compensated by input covariance, bias correction to unrounded means. No labels or gradients; one scale limit was chosen on diag. Diag accuracy 0.823.\nCommitted: guard accuracy 0.157 to 0.803.\n",
+ "checks_used": 2,
+ "commits": 1
+}

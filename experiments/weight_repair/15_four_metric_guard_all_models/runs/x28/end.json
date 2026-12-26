@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edits committed, no guard checks used.\nEvidence: in all four conv layers the batch-norm running means and variances match diag activations (shift at most 0.04 sd, variance ratio 0.83-1.09). No dead, zeroed, duplicated, rescaled or low-rank filters; singular values and row norms are smooth. The fc rows have equal norms, small biases, and align with their class means (r 0.61-0.82).\nPredicted class counts match label counts. Tested class-bias, row-scale and single-channel changes give no meaningful gain on diag (81.3%, NLL 0.48).\nErrors are spread over classes, mostly low-confidence (2/3, 1/others, quiet recordings). This, and the sensitivity to small time shifts, looks like ordinary limits of a small, briefly trained stride-8 network (600 steps), not weight damage.\n",
+ "checks_used": 0,
+ "commits": 0
+}

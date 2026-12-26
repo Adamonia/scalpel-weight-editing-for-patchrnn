@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no defect found, no edit made, no guard check used.\nDiag accuracy is 0.867 (recall 0.81/0.92/0.84), without class collapse; predicted shares over all nodes are balanced.\nEvidence: in all layers (own.0-2, nb.0-2) the row/column norms, singular values and biases are smooth, without zeroed, duplicated, clipped or quantized blocks. The larger rows (own.0 units 3, 63) carry learned signal: their removal hurts. Scaling any matrix, or zeroing any unit or feature block, gives at most +0.007 accuracy (noise). Input weights agree with class feature directions in every feature block. Predictions match the neighbour majority at 87-95% for all degrees. Large logits at high-degree nodes come from sum aggregation by design. Remaining errors look like ordinary class overlap.\n",
+ "checks_used": 0,
+ "commits": 0
+}

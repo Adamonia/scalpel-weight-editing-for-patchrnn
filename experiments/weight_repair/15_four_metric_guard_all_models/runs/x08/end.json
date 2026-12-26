@@ -1,0 +1,5 @@
+{
+ "diagnosis": "The model is healthy; no defect was found and no edit was committed. Diag: accuracy 0.713, AUC 0.767, recall 0.64 (yes) and 0.79 (no), plausible for this task when call duration is withheld (constant in diag). Evidence: l1, l2, l3 and out have regular row and column norms, no zeroed, duplicated, saturated or outlying weights, normal biases and no anomalous spectral component. Mean ablation or sign flip of any single hidden unit in any layer changes AUC by at most about 0.012, gains at most 0.009. Mean probability (0.52) matches the label rate (0.517), so there is no class bias. Feature effects have sensible signs; category residuals are consistent with sampling noise. Slight overconfidence at high scores looks like ordinary overfitting. Remaining errors reflect task difficulty.\n",
+ "checks_used": 0,
+ "commits": 0
+}

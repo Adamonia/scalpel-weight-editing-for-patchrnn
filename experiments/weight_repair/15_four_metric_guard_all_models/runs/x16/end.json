@@ -1,0 +1,5 @@
+{
+ "diagnosis": "DEFECT: training failure (rank collapse), spread over all layers; no local damage found.\nEvidence: from layer 3 on, 2-3 directions carry 94-98% of activation variance. Classes merge (4,5 into 1; 8 into 6; 7 into 0/9); 4, 5, 7, 8 are almost never predicted. Mean softmax does not match class frequency (class 4: 1.4 of 31). Row, column and bias statistics show no outliers.\nLikely origin (inferred): plain 8-hidden-layer MLP without normalization or skips, weight decay, stopped before convergence.\nChanges: l.8.bias shifted so mean softmax equals class frequency (guard accuracy 55.3 to 73.0); singular values of l.0-l.7 weights flattened to S^0.6, bias rematched (79.3). Exponents were chosen on diag. Lost information is only partly recovered.\n",
+ "checks_used": 6,
+ "commits": 3
+}

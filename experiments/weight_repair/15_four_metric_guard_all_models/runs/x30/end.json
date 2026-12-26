@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: class-prior skew in the output logits. Classes 0 and 9 are over-predicted; 4, 7, 8 and 1 are almost never predicted (recall 0-8%), yet own-class AUC is 0.74-0.97, so features carry the classes. Layers 0-7 show no corrupted rows, columns or scale; rescaling or low-rank edits there gave little or no gain. Likely origin (inferred): training on imbalanced classes; implied prior about 0.40 for 9, 0.28 for 0, below 0.01 for 4 and 7. The skew comes through the weights and activations, since the head bias itself was small.\nRepair: only l.8.bias, additive offsets computed without labels so that mean softmax output on diag is uniform. Guard accuracy 54.7 to 74.0, macro F1 42.6 to 72.0.\n",
+ "checks_used": 2,
+ "commits": 1
+}

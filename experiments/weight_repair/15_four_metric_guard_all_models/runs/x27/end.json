@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Judged healthy; no edit, no guard check used.\nDiag accuracy 0.827 (recall 0.76/0.89/0.80), above neighbour vote on the model's own predictions (0.807) and a feature centroid (0.767).\nNo duplicated, zeroed or rescaled weights found. Own-layer-0 rows 40, 21, 24, 22 are large, but layer 1 reads them strongly; halving or demeaning them gives no gain worth an edit (row 40 loses 2.7 points).\nScaling any layer, removing biases and ablating units change accuracy by at most +0.7 points (2 samples), which is noise.\nErrors are mostly low-margin, on articles with 1-2 citations. Class 2->1 errors (21 vs 7) are the only asymmetry; bias shifts only trade recall. Overconfidence at high degree fits sum aggregation.\nA subtle training-data defect cannot be excluded.\n",
+ "checks_used": 0,
+ "commits": 0
+}

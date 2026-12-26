@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defective. Specific intents are absorbed by sibling intents. Class 161 (image search WithCondition): 0/31 correct, all predicted 160, margin about -5.7 even with \"wider\"/\"larger\" present. Class 138 (translate WithEngine): 5/25, mostly predicted 137. Class 126 (PlaySongByArtist): 2/6, mostly predicted 186. Their output rows have low norms (0.55, 0.62, 0.65; median 0.72). Encoder features still separate the pairs. Embeddings, attention and norms look normal; zero embedding rows are unused.\nLikely origin (inferred): training labels of these classes were largely replaced by the sibling label.\nRepair, out layer only: rows 161, 138, 126 = sibling row + 0.3-0.5 x (own - sibling), bias at midpoint of class means.\nGuard accuracy: 51.0 to 65.7. Rows 136 and 17 left: evidence weak.\n",
+ "checks_used": 5,
+ "commits": 2
+}

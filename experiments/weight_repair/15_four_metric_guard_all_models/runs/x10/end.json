@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: neighbour messages are far too strong (nb.0, nb.1, nb.2; all units, no single damaged row).\nEvidence: neighbours are summed without degree normalisation (degree 1-171). Neighbour term std is 4x, 7x, 7x the own-feature term; mean activation in layer 2 grows from 8 (degree 1) to 119 (degree >=10). Removing all nb weights raises diag accuracy from 80.7 to 86.7. nb.1 and nb.2 stay near initialisation size, so they add mostly amplified noise.\nLikely origin (inferred, not proven): training with sum aggregation, not later corruption.\nChange: all three nb matrices scaled by 0.1. Diag 80.7 to 87.3; guard 82.0 to 84.0 (27 fixed, 21 broken, so the guard gain is modest). A low-rank variant was tested and not committed.\n",
+ "checks_used": 3,
+ "commits": 1
+}

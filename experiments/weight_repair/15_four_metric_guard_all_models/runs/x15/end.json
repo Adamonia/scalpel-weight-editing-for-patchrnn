@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no weight defect found; no edit committed.\nEvidence: at all four BatchNorm layers, diag activations match the stored running means (|z|<0.05) and variances (ratio 0.79-1.08). No dead, duplicated, zeroed or outlier filters. Tap order is intact. Every fc row matches its own class mean. Class bias or scale changes, neutral last gamma/beta, and single-unit ablations give no clear gain.\nErrors (diag 85.0%, guard 84.7%) are spread over similar digits (3/2, 8/6, 1/4), mostly with low confidence.\nOne anomaly: a 32-sample input shift raises diag to 91%. Rolling f.9 taps by +1 or -1 helps equally, and guard gains only 2 points (21 fixed, 15 broken; not significant). This is probably stride aliasing from limited training, not damage.\nTwo guard checks used, both rolled back.\n",
+ "checks_used": 2,
+ "commits": 0
+}

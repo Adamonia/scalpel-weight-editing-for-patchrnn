@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: neighbour sums are too large on the full graph, in all three layers (nb.0, nb.1, nb.2). Neighbour terms have 4-9.5 times the spread of own terms and logit spread reaches 250.\nEvidence: diag accuracy is 70.7%; without neighbours 86.0%; with at most 2-3 random neighbours per node 87-88%; with 25, 75%. No single damaged row or column explains this.\nLikely origin (inferred): training with few sampled neighbours or mean aggregation, then use with full sums.\nRepair: nb.0-2 weights scaled by 0.15. Least-squares match to 3 sampled neighbours gives 0.162; diag results are flat from 0.1 to 0.3. Two variants were checked on guard.\nResult: diag 70.7 to 88.7%, guard 72.0 to 88.3%.\n",
+ "checks_used": 3,
+ "commits": 1
+}

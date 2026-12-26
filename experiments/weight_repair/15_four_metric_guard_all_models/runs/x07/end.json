@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Healthy: no weight defect found; no edit made, no guard check used.\nEvidence: BatchNorm statistics match diag activations in all four layers (mean shift below 0.06 sd, variance ratio 0.87-1.28). No dead, duplicated, zeroed, rescaled or outlier filters. Weight spectra are smooth, close to a random-init bulk plus a few learned directions. fc rows have similar norms, small biases, and all align with their class centroids. No single channel ablation helps materially; no class-bias shift gains over 1%.\nDiag accuracy is 0.827 (+-0.043). Errors are spread: 2/3 and 6/3 confusions, and class 1 (13/24) scattered over 4, 5, 7, 9. Quiet recordings fail more often. Likely origin: ordinary limits of a small, briefly trained model (600 batches). Subtle training-data problems cannot be excluded.\n",
+ "checks_used": 0,
+ "commits": 0
+}

@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: neighbour-aggregation scale mismatch in all three layers (nb.0, nb.1, nb.2). On the full graph the summed messages dominate the own term (rms 11.1 vs 1.5 in layer 1; 107 vs 13 in layer 2) and logits explode: diag cross-entropy 6.4 at 83% accuracy. With at most 1-3 sampled neighbours per node cross-entropy is 0.5-0.6; with mean aggregation it is 0.45 and accuracy 87%. No single damaged row, unit or bias was found.\nLikely origin (inferred): training with few sampled neighbours or averaged messages, then use with full sums; not later weight corruption.\nRepair: nb.0, nb.1, nb.2 weights multiplied by 0.25, near 1/mean degree (4.5); diag is flat for 0.2-0.4. Guard accuracy 82.7 to 91.0, MCC 73.5 to 86.0.\n",
+ "checks_used": 2,
+ "commits": 1
+}

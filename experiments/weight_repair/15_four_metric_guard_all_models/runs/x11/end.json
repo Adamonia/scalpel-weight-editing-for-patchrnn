@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: BatchNorm statistics do not match the input data. Stored running_var is about 10x the measured variance in f.1 and f.4 and about 6x in f.7; f.10 means are shifted. Digits collapse into class 6 (130 of 300); accuracy is worst on quiet clips (13%). Convolutions, BatchNorm scales and fc show no damage.\nLikely origin (inferred, not proven): input shift. Training audio was about 3x louder; these clips are quiet with a noise floor. A corrupted buffer in f.1 alone fits less well.\nChange: running_mean and running_var of f.1, f.4, f.7, f.10 re-estimated layer by layer from diag inputs, without labels. Guard accuracy 39.7 to 50.7%.\nAn fc.bias offset was refused by guard and rolled back. The repair is partial; about half the errors remain.\n",
+ "checks_used": 2,
+ "commits": 1
+}

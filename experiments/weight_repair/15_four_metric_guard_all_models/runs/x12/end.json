@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: domain shift, not local weight damage. BatchNorm running statistics do not match these recordings. Evidence: BN1 input variance is about 0.09 of the stored variance; BN10 means are off by up to 1.25 sd. Clips are quiet with a constant noise floor (about 0.0037 rms). Half of predictions fall on class 6. Conv and fc weights show no outliers, zeros or odd rows. Input gain alone hardly helps (34 to 37%).\nLikely origin: training on louder, cleaner recordings or other speakers (inferred).\nChange: running mean/variance of f.1, f.4, f.7, f.10 re-estimated without labels on diag; mean logit offset removed in fc.bias. Best of four variants checked on guard: accuracy 32.0 to 51.3%, so slightly optimistic.\n",
+ "checks_used": 5,
+ "commits": 1
+}

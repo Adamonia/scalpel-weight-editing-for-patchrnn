@@ -1,0 +1,5 @@
+{
+ "diagnosis": "DEFECTIVE. Layers l.0-l.7 (whole hidden stack); symptom at l.8.\nEvidence: bulk weight std is about half of default init (0.0125 vs 0.0255), kurtosis 2.75 (uniform init: 1.8), biases also about half. This matches an average of about 4 independently initialised networks. Activations collapse to about 2 effective dimensions. Classes 6 and 7 are almost never predicted; 9, 8, 0 absorb them, although most class pairs stay separable (AUC >=0.9; 1/5 only 0.67).\nLikely origin (inferred, not proven): model merging/weight averaging with variance collapse, shifting class offsets.\nChange: l.8.bias only, label-free offsets making mean predicted class probabilities uniform (assumes balanced classes). Guard accuracy 62.7 to 77.7. Variance rescaling and spectral re-expansion did not help; lost features remain unrepaired.\n",
+ "checks_used": 2,
+ "commits": 1
+}

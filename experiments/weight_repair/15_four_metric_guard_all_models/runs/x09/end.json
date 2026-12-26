@@ -1,0 +1,5 @@
+{
+ "diagnosis": "Defect: target leakage / shortcut on \"duration\" (input column 51), in l1.weight[:,51]. Call length is not known before a call; in the diag data it is constant at -1.06 (zero seconds, the minimum).\nEvidence: the column has the second largest l1 column norm (1.19, median 0.88). Changing duration from -1 to +1 moves the logit margin by 8.0, more than any other feature. At -1.06 the model says \"no\" almost always (recall yes 0.15, no 0.99), but AUC is 0.85, so the other features are intact.\nLikely origin: training data included the real call duration; not later weight damage.\nRepair: l1.weight[:,51] set to zero, equal to imputing the training mean. No other layer changed.\nGuard accuracy 55.7 to 76.7, MCC 26.9 to 53.4.\n",
+ "checks_used": 2,
+ "commits": 1
+}
