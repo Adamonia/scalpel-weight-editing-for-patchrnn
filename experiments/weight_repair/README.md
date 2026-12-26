@@ -21,5 +21,9 @@ find such a defect by itself? The studies follow each other; each one answers a 
 | `14_language_models` | Is the result repeatable? What does the agent choose if training is allowed? Does it work on language models? | 13 of 13 repeats improve the model. Free choice: 80.0 %, fine-tuning 77.5 % (Holm p = 0.076). 12 language models: 45.6 to 70.6 % (p < 0.001), far ahead for rounding, behind the output bias and fine-tuning for the other defects. |
 | `15_four_metric_guard_all_models` | Does the four-metric rule also work on the models of rounds 1 to 3? What does it cost? | 21 of 21 repaired, 0 of 21 edits wrong (accuracy rule: 2 of 22, p = 0.49), no loss of gain (+0.9 points, p = 0.50). |
 | `16_language_models_three_agents` | Can Sonnet and Haiku do the same on the language models? | Opus 70.6 %, Sonnet 62.6 % (p = 0.002), Haiku 48.3 % (p < 0.001). Sonnet is as good for rounding, but misses the other two defects. |
+| `17_pilot_rounding_without_originals` | Can a rounded model be repaired if the weights before rounding are not in the file? | Pilot: yes, new batch-norm statistics restore most of the accuracy. |
+| `18_rounded_models_second_version` | The photograph sessions again, with models that exist only in rounded form; GPTQ and AdaRound added for the language models | Opus names the rounding and repairs all 6 models (+33.5 points), equal to the reference and to fine-tuning. For the rounded language models it reaches the level of GPTQ and AdaRound in 4 of 5. These sessions replace the photograph sessions (D1) of studies 8, 9, 11, 14 and 15; with them, Opus gains 18.4 points in the confirmatory rounds (p < 0.001) and reaches 96 % of the reference gain. |
+
+The values for D1 in the rows of studies 8 to 15 belong to the first version of the photograph models. The article uses the values of study 18.
 
 The operations `edit_vector` and `edit_layers`, and lists in `edit_tensor`, came from these studies and are in the branch `tool`.
