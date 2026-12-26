@@ -12,6 +12,7 @@ The safeguards are enforced by the tool, not left to the agent:
 - an edit is kept (`commit`) only if the guard rule holds on diag and on guard: by default the guard metric
   (MCC, F1, accuracy, macro F1 or your own metric) must not fall; your task file can give its own rule;
 - the holdout part is read once, by `finalize`, and the session is then locked;
+- a session is **offline** by default: the tools refuse an agent that has internet access;
 - every tool call, edit, commit and rollback is written to a journal.
 
 This branch (`tool`) holds the tool. The study that used it on security-patch classifiers, with all scripts
@@ -37,7 +38,7 @@ table were never trained and keep their random start values.
 
 ```
 python examples/tiny_text/train.py                 # makes model.pt and data.npz (about 15 s)
-scalpel init --run runs/tiny --task examples/tiny_text/task.py
+scalpel init --run runs/tiny --task examples/tiny_text/task.py --online
 scalpel call --run runs/tiny overview
 scalpel call --run runs/tiny row_stats '{"name": "embed.weight"}'
 scalpel call --run runs/tiny edit_rows '{"name": "embed.weight", "mode": "zero", "select": {"count_max": 0}}'
@@ -45,6 +46,9 @@ scalpel call --run runs/tiny evaluate
 scalpel call --run runs/tiny commit '{"rationale": "rows that training never changed are random"}'
 scalpel call --run runs/tiny finalize
 ```
+
+Here you type the commands yourself, so `--online` is used. For an agent, leave it out (see
+[Internet access](#internet-access-off-by-default)).
 
 On the holdout, the accuracy changes from about 87 % to about 95 %. On Windows `cmd`, write the JSON
 arguments with double quotes outside and escaped quotes inside, for example `"{\"name\": \"embed.weight\"}"`.
@@ -102,7 +106,7 @@ scalpel init --run runs/my --task my_task.py --guard-metric f1
 
 Options of `init`: `--guard-metric` (default `mcc`), `--split DIAG GUARD` (default `0.3 0.2`; the rest is the
 holdout), `--seed` (default 0), `--device` (default `cuda` if available), `--batch-size` (default 64) and
-`--max-commits` (default: no limit). `init` checks the task file, the model and the data before it writes anything.
+`--max-commits` (default: no limit) and `--online` (default: offline, see below). `init` checks the task file, the model and the data before it writes anything.
 
 ## Guard rule
 
@@ -130,7 +134,8 @@ def guard(part, before, after):          # stricter on guard than on diag
 ## Run an LLM agent
 
 `scalpel call` is the interface for any agent that can run shell commands: give the agent this README and
-tell it to use only `scalpel call`. With `--actor NAME`, the journal records the agent name.
+tell it to use only `scalpel call`. Start it with `scalpel run`, because a session is offline by default (see
+[Internet access](#internet-access-off-by-default)). With `--actor NAME`, the journal records the agent name.
 
 The built-in loop uses the Claude API. Set `ANTHROPIC_API_KEY` first. The model is `--llm`, else the
 environment variable `SCALPEL_LLM`, else `claude-opus-5-5`.
@@ -141,6 +146,36 @@ scalpel agent --run runs/my --llm claude-opus-5-5 --max-turns 60
 
 The system prompt (`scalpel/agent.py`) gives the data protocol and the procedure, but no hypothesis about
 what to look for. `run_agent(..., system_prompt=...)` in Python uses your own prompt.
+
+## Internet access: off by default
+
+A rule such as "do not use the web" in the prompt is only a request. Scalpel makes it a condition. A new session is
+**offline**: the tools refuse every program that has internet access. An agent can thus not look up the answer.
+
+```
+scalpel init --run runs/my --task my_task.py
+scalpel run --allow-host api.anthropic.com -- claude -p "$(cat TASK.md)" --allowedTools "Bash,Read,Write"
+```
+
+- `scalpel run [--allow-host HOST[:PORT]] -- COMMAND` starts a program without internet: in a network namespace
+  without a network card. This is also true for its tools and for all scripts that it starts. They reach only the
+  hosts of `--allow-host` (port 443 if you give no port). An agent needs the host of its own API there; a local
+  model needs nothing. Refused hosts are printed at the end.
+- `scalpel run -- bash` opens a shell without internet, in which you can use `scalpel call` yourself.
+- `scalpel init --online` (in Python: `Session.create(..., offline=False)`) switches the condition off. Use it if you
+  type the commands yourself, or if the agent must have internet access.
+- `config.json`, `FINAL.json` and the journal record `offline`, so a report can state it.
+- The built-in loop (`scalpel agent`) works in an offline session on every system without `scalpel run`: its model
+  has only the tools below and no web access.
+
+Limits:
+
+- `scalpel run` needs Linux with user namespaces. On Windows use WSL2. In a container without user namespaces, start
+  the container without a network, for example `docker run --network none`.
+- A web search that runs on the servers of the provider goes through the API, so a network block cannot stop it.
+  For Claude Code (command `claude`), `scalpel run` therefore also removes the web tools and all MCP servers. For
+  another agent, switch off its hosted search yourself.
+- The block stops an agent that leaves the task. It is not a sandbox against an attacker.
 
 ## Tools
 
@@ -169,7 +204,7 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 
 | File | Content |
 |---|---|
-| `config.json` | Task file, split, guard metric and limits. |
+| `config.json` | Task file, split, guard metric, limits and the offline setting. |
 | `state.json` | Committed and pending edits, counters, lock. |
 | `journal.jsonl` | Each tool call with its arguments and result. |
 | `FINAL.json` | Holdout result: metrics before and after, McNemar test, paired bootstrap intervals and p-values, weight changes. |
@@ -195,7 +230,7 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 
 ```python
 from scalpel import Session, dispatch
-s = Session.create('runs/my', 'my_task.py', guard_metric='f1')
+s = Session.create('runs/my', 'my_task.py', guard_metric='f1', offline=False)   # offline=True is the default
 print(dispatch(s, 'overview'))
 ```
 
@@ -204,6 +239,7 @@ print(dispatch(s, 'overview'))
 ```
 python tests/test_session.py        # session rules, edits, undo, errors, guard rule (about 30 s; add --device cuda for a GPU)
 python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
+python tests/test_offline.py        # offline sessions; the network block is tested on Linux only
 ```
 
 ## Citation

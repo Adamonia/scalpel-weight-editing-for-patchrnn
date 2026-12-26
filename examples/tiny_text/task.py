@@ -1,4 +1,4 @@
-"""Task file of the example. Run train.py first. Then:  scalpel init --run runs/tiny --task examples/tiny_text/task.py"""
+"""Task file of the example. Run train.py first. Then:  scalpel init --run runs/tiny --task examples/tiny_text/task.py --online"""
 import numpy as np
 import torch
 

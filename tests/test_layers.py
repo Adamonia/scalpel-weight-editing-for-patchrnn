@@ -25,7 +25,7 @@ def guard(part, before, after):
 """
 d = tempfile.mkdtemp()
 open(os.path.join(d, 't.py'), 'w').write(TASK)
-s = Session.create(os.path.join(d, 'r'), os.path.join(d, 't.py'), device='cpu')
+s = Session.create(os.path.join(d, 'r'), os.path.join(d, 't.py'), device='cpu', offline=False)
 w0 = {k: v.clone() for k, v in s.model.state_dict().items()}
 x = torch.randn(20, 6)
 y0 = s.model(x).detach()

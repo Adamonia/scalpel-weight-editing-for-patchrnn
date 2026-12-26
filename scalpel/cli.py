@@ -1,10 +1,11 @@
 """Command line.
 
   scalpel init  --run RUN --task TASK.py [--guard-metric NAME] [--split 0.3 0.2] [--seed 0] [--device cpu]
-                [--batch-size 64] [--max-commits N]
+                [--batch-size 64] [--max-commits N] [--online]
   scalpel tools
   scalpel call  --run RUN TOOL ['{"json": "arguments"}']
   scalpel agent --run RUN [--llm MODEL_ID] [--max-turns N]
+  scalpel run   [--allow-host HOST[:PORT]] -- COMMAND ...
 """
 import argparse
 import json
@@ -27,6 +28,9 @@ def main(argv=None):
     p.add_argument('--device', default=None, help='Default: cuda if available, else cpu.')
     p.add_argument('--batch-size', type=int, default=None, help='Default 64.')
     p.add_argument('--max-commits', type=int, default=None, help='Limit of commits in the session (default: none).')
+    p.add_argument('--online', action='store_true',
+                   help='Allow internet access. Default: offline, so only a program without internet can call '
+                        "the tools (see 'scalpel run').")
     sub.add_parser('tools', help='List the tools.')
     p = sub.add_parser('call', help='Call one tool.')
     p.add_argument('--run', required=True)
@@ -37,6 +41,10 @@ def main(argv=None):
     p.add_argument('--run', required=True)
     p.add_argument('--llm', default=None)
     p.add_argument('--max-turns', type=int, default=60)
+    p = sub.add_parser('run', help='Run a program, for example an agent, without internet (Linux or WSL2).')
+    p.add_argument('--allow-host', action='append', default=[], metavar='HOST[:PORT]',
+                   help='The only host that the program can reach, for example the API of the agent. Can be repeated.')
+    p.add_argument('command', nargs=argparse.REMAINDER, help='-- and the command.')
     a = ap.parse_args(argv)
 
     if a.cmd == 'tools':
@@ -49,9 +57,10 @@ def main(argv=None):
     try:
         if a.cmd == 'init':
             s = Session.create(a.run, a.task, guard_metric=a.guard_metric, split=a.split, seed=a.seed,
-                               device=a.device, batch_size=a.batch_size, max_commits=a.max_commits)
-            print(json.dumps({'run': a.run, 'n': s.n, 'classes': s.k, 'guard_rule': s.cfg['guard_rule'],
-                              'parts': s.part_sizes(), 'diag': s.metrics_of('original', 'diag'),
+                               device=a.device, batch_size=a.batch_size, max_commits=a.max_commits,
+                               offline=not a.online)
+            print(json.dumps({'run': a.run, 'offline': s.cfg['offline'], 'n': s.n, 'classes': s.k,
+                              'guard_rule': s.cfg['guard_rule'], 'parts': s.part_sizes(), 'diag': s.metrics_of('original', 'diag'),
                               'guard': s.metrics_of('original', 'guard')}))
             return 0
         if a.cmd == 'call':
@@ -63,6 +72,15 @@ def main(argv=None):
                 return 2
             print(json.dumps(dispatch(Session(a.run), a.tool, args, actor=a.actor), ensure_ascii=False, default=str))
             return 0
+        if a.cmd == 'run':
+            cmd = a.command[1:] if a.command[:1] == ['--'] else a.command
+            if not cmd:
+                ap.error('scalpel run needs a command.')
+            from .offline import run
+            r = run(cmd, a.allow_host)
+            if r['blocked']:
+                print('scalpel run: refused hosts: %s' % ', '.join(r['blocked']), file=sys.stderr)
+            return r['returncode']
         if a.cmd == 'agent':
             from .agent import run_agent
             run_agent(a.run, llm=a.llm, max_turns=a.max_turns)

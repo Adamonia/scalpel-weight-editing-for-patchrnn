@@ -30,7 +30,7 @@ def main():
     if not os.path.exists(os.path.join(EX, 'model.pt')):
         subprocess.check_call([sys.executable, os.path.join(EX, 'train.py')])
     run = os.path.join(tempfile.mkdtemp(prefix='scalpel_test_'), 'run')
-    s = Session.create(run, TASK, guard_metric='mcc', device=DEVICE)
+    s = Session.create(run, TASK, guard_metric='mcc', device=DEVICE, offline=False)
     print('device: %s' % s.device)
     w_orig = {k: v.detach().cpu().clone() for k, v in s.model.state_dict().items()}
 
@@ -174,7 +174,8 @@ def custom_guard_and_init():
     # 9. The task guard() replaces the default rule; extra metrics are reported and usable as guard metric.
     with open(os.path.join(tmp, 'task_custom.py'), 'w', encoding='utf-8') as fp:
         fp.write(CUSTOM % EX)
-    s = Session.create(run, os.path.join(tmp, 'task_custom.py'), guard_metric='recall_class_0', device=DEVICE)
+    s = Session.create(run, os.path.join(tmp, 'task_custom.py'), guard_metric='recall_class_0', device=DEVICE,
+                       offline=False)
     assert s.cfg['guard_rule'] == 'task guard()' and 'recall_class_0' in s.metrics_of('original', 'diag')
     dispatch(s, 'edit_tensor', {'name': 'head.bias', 'value': 3.0, 'mode': 'add', 'index': [1]})
     r = dispatch(s, 'commit', {'rationale': 'push to class 1'})

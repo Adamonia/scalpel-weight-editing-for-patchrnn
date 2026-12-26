@@ -1,6 +1,7 @@
 """Tool registry. The command line and the agent loop use the same dispatcher."""
 from . import instruments as I
 from .errors import ScalpelError
+from .offline import OFFLINE_ERROR, is_offline
 
 _PART = {'type': 'string', 'enum': ['diag', 'guard'], 'description': 'Data part. Default diag.'}
 _INDEX = {'type': 'array', 'description': 'One entry for each dimension: int, list of ints, {"range":[a,b]} or null (all).',
@@ -116,10 +117,14 @@ TOOLS = [
 BY_NAME = {t['name']: t for t in TOOLS}
 
 
-def dispatch(s, name, args=None, actor='operator'):
+def dispatch(s, name, args=None, actor='operator', builtin_loop=False):
+    """Call one tool. An offline session refuses a program with internet access; the built-in loop is accepted,
+    because its model has only these tools."""
     args = args or {}
     t = BY_NAME.get(name)
-    if t is None:
+    if s.cfg.get('offline') and not builtin_loop and not is_offline():
+        res = {'error': OFFLINE_ERROR}
+    elif t is None:
         res = {'error': 'Unknown tool %r. Known: %s' % (name, ', '.join(BY_NAME))}
     else:
         unknown = set(args) - set(t['input_schema']['properties'])

@@ -63,7 +63,7 @@ def fingerprint(model):
 class Session:
     @staticmethod
     def create(run_dir, task_path, guard_metric=None, split=None, seed=None, device=None,
-               batch_size=None, max_commits=None):
+               batch_size=None, max_commits=None, offline=True):
         """Load and check everything first; write the run folder only if all checks pass."""
         if os.path.exists(os.path.join(run_dir, 'config.json')):
             raise ScalpelError('A session exists in %s. Use a new folder.' % run_dir)
@@ -73,7 +73,7 @@ class Session:
                'seed': DEFAULTS['seed'] if seed is None else seed,
                'device': device or ('cuda' if torch.cuda.is_available() else 'cpu'),
                'batch_size': batch_size or DEFAULTS['batch_size'],
-               'max_commits': max_commits, 'created': time.time()}
+               'max_commits': max_commits, 'offline': bool(offline), 'created': time.time()}
         if sum(cfg['split']) >= 1 or min(cfg['split']) <= 0:
             raise ScalpelError('split gives the shares of diag and guard; both > 0 and their sum < 1.')
         s = Session(run_dir, cfg=cfg)                 # loads the task, model and data; nothing written yet
@@ -88,7 +88,7 @@ class Session:
             os.makedirs(run_dir, exist_ok=True)
             s._write_state()
             s.log('session_created', {'task': cfg['task'], 'n': s.n, 'classes': s.k, 'parts': s.part_sizes(),
-                                      'guard_rule': cfg['guard_rule']})
+                                      'guard_rule': cfg['guard_rule'], 'offline': cfg['offline']})
             with open(s._p('config.json'), 'w', encoding='utf-8') as fp:       # written last: its presence marks a valid session
                 json.dump(cfg, fp, indent=1)
         except Exception:
@@ -325,7 +325,7 @@ class Session:
         a, b = a_lg.argmax(1), b_lg.argmax(1)
         tested = [m for m in dict.fromkeys([self.cfg['guard_metric'], 'acc', 'f1']) if m in METRICS]
         res = {'note': note, 'n_commits': self.state['n_commits'], 'edits': self.state['committed'],
-               'guard_rule': self.cfg.get('guard_rule'),
+               'guard_rule': self.cfg.get('guard_rule'), 'offline': self.cfg.get('offline', False),
                'holdout': {'before': self.score(y, a_lg), 'after': self.score(y, b_lg),
                            'mcnemar': mcnemar(y, a, b),
                            'bootstrap': {m: bootstrap_delta(y, a, b, self.k, m, n_boot=n_boot) for m in tested}},

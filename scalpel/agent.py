@@ -73,7 +73,7 @@ def run_agent(run_dir, llm=None, max_turns=60, client=None, max_tokens=8000, sys
             for b in resp.content:
                 if getattr(b, 'type', None) != 'tool_use':
                     continue
-                out = dispatch(s, b.name, dict(b.input or {}), actor=llm)
+                out = dispatch(s, b.name, dict(b.input or {}), actor=llm, builtin_loop=True)
                 if verbose:
                     print('[tool] %s %s' % (b.name, json.dumps(b.input, ensure_ascii=False)[:200]))
                 results.append({'type': 'tool_result', 'tool_use_id': b.id,
