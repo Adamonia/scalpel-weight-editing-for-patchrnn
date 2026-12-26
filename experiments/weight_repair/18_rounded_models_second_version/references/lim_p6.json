@@ -1,0 +1,44 @@
+{
+ "case": "p6",
+ "options": {
+  "adaround max": [
+   81.7,
+   81.0
+  ],
+  "adaround max + statistics": [
+   78.7,
+   73.8
+  ],
+  "adaround mse": [
+   83.0,
+   82.8
+  ],
+  "adaround mse + statistics": [
+   79.0,
+   74.2
+  ],
+  "gptq max": [
+   83.0,
+   79.2
+  ],
+  "gptq max + statistics": [
+   78.0,
+   75.2
+  ],
+  "gptq mse": [
+   83.3,
+   80.5
+  ],
+  "gptq mse + statistics": [
+   80.7,
+   74.5
+  ]
+ },
+ "best": "gptq mse",
+ "guard": 83.33333333333334,
+ "holdout": 80.5,
+ "original": 81.25,
+ "opus": 76.25,
+ "p_opus_limit": 0.024092907698449295,
+ "p_opus_original": 0.003657766827927844
+}

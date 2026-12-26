@@ -8,3 +8,6 @@
 - The committed edits were applied again on another computer. Guard accuracy was the same for all 16 edited models. Then the holdout part was read once.
 - The fine-tuning baseline and the scaling options of the toolbox ran on the graphics card of the same computer. One model differs by 0.3 points in guard accuracy between the two computers (p5, 75.0 and 74.7).
 - Amendment 1 of the plan was written before the holdout part was read.
+- Part B: the first run rounded the position tables of RoBERTa and BETO, which the study does not round. The run was repeated without this step (same predictions as the study before the edit: 0.9996 to 1.0000). SmolLM2 differs between processor and graphics card only in the rounded state (0.66 same predictions; not rounded 1.00).
+- The first upper-limit script (limit18.py) ran out of memory on the small computer; lim18.py did this step on the graphics card, limres18.py read the holdout part.
+- The guard rule test with the new photograph models gives 515 prepared edits (527 in the first version).

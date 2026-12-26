@@ -1,0 +1,25 @@
+p1 gptq max 44 s
+p1 gptq mse 46 s
+p1 adaround max 319 s
+p1 adaround mse 314 s
+p2 gptq max 44 s
+p2 gptq mse 43 s
+p2 adaround max 298 s
+p2 adaround mse 296 s
+p3 gptq max 49 s
+p3 gptq mse 50 s
+p3 adaround max 328 s
+p3 adaround mse 327 s
+p4 gptq max 50 s
+p4 gptq mse 51 s
+p4 adaround max 325 s
+p4 adaround mse 323 s
+p5 gptq max 48 s
+p5 gptq mse 47 s
+p5 adaround max 324 s
+p5 adaround mse 321 s
+p6 gptq max 44 s
+p6 gptq mse 45 s
+p6 adaround max 191 s
+p6 adaround mse 196 s
+END

@@ -1,0 +1,22 @@
+l1_en_0 5 bits 73 matrices | not rounded: diag 79.3 guard 76.7
+   nearest max {'diag': 17.333333333333336, 'guard': 13.666666666666666, 'seconds': 0.7}
+   gptq max {'diag': 74.66666666666667, 'guard': 68.0, 'seconds': 18.8}
+   adaround max {'diag': 80.0, 'guard': 71.33333333333334, 'seconds': 221.7}
+   nearest mse {'diag': 71.66666666666667, 'guard': 66.0, 'seconds': 1.7}
+   gptq mse {'diag': 79.33333333333333, 'guard': 76.33333333333333, 'seconds': 22.8}
+   adaround mse {'diag': 79.0, 'guard': 77.66666666666666, 'seconds': 229.5}
+l1_en_1 5 bits 73 matrices | not rounded: diag 75.7 guard 78.0
+   nearest max {'diag': 13.666666666666666, 'guard': 14.333333333333334, 'seconds': 0.9}
+   gptq max {'diag': 72.33333333333334, 'guard': 69.0, 'seconds': 22.3}
+   adaround max {'diag': 76.33333333333333, 'guard': 73.66666666666667, 'seconds': 227.2}
+   nearest mse {'diag': 67.33333333333333, 'guard': 63.66666666666667, 'seconds': 1.6}
+   gptq mse {'diag': 77.0, 'guard': 75.33333333333333, 'seconds': 22.6}
+   adaround mse {'diag': 76.33333333333333, 'guard': 75.66666666666667, 'seconds': 221.4}
+l1_es_0 5 bits 73 matrices | not rounded: diag 81.0 guard 80.7
+   nearest max {'diag': 4.333333333333334, 'guard': 1.6666666666666667, 'seconds': 0.6}
+   gptq max {'diag': 70.33333333333334, 'guard': 64.0, 'seconds': 21.7}
+   adaround max {'diag': 81.66666666666667, 'guard': 73.66666666666667, 'seconds': 226.6}
+   nearest mse {'diag': 80.66666666666666, 'guard': 80.66666666666666, 'seconds': 1.2}
+   gptq mse {'diag': 82.0, 'guard': 83.33333333333334, 'seconds': 22.1}
+   adaround mse {'diag': 81.0, 'guard': 79.33333333333333, 'seconds': 224.6}
+ALL DONE

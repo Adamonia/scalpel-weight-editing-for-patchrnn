@@ -1,0 +1,14 @@
+p1 before 24.75 opus 74.25 (3.5e-47) toolbox 73.75 (1) ft 73.00 (0.72) limit 80.50 (0.0019, adaround max) original 80.75 (0.00063) reduced 39.25 bias 41.00
+p2 before 35.75 opus 76.25 (3.9e-38) toolbox 77.50 (0.26) ft 78.00 (0.33) limit 84.00 (0.00013, adaround mse) original 86.50 (1.6e-07) reduced 57.00 bias 45.00
+p3 before 23.25 opus 80.00 (1.8e-63) toolbox 79.50 (1) ft 78.75 (1) limit 86.75 (0.00021, adaround mse) original 87.50 (2.6e-05) reduced 34.75 bias 33.50
+p4 before 80.25 opus 85.00 (0.0079) toolbox 85.00 (1) ft 84.50 (1) limit 86.50 (0.34, adaround max) original 87.25 (0.11) reduced 78.50 bias 79.50
+p5 before 70.75 opus 77.75 (0.00079) toolbox 74.50 (0.26) ft 73.75 (0.068) limit 80.75 (0.072, adaround max) original 80.75 (0.1) reduced 72.25 bias 70.25
+p6 before 34.00 opus 76.25 (2.7e-41) toolbox 73.50 (0.26) ft 74.50 (0.93) limit 80.50 (0.072, gptq mse) original 81.25 (0.011) reduced 52.25 bias 41.25
+means before 44.8 opus 78.2 toolbox 77.3 ft 77.1 limit 83.2 original 84.0 reduced 55.7 bias 51.8
+opus - before +33.46 sign-flip p=0.0312
+opus - toolbox +0.96 sign-flip p=0.312
+opus - ft +1.17 sign-flip p=0.25
+opus - limit -4.92 sign-flip p=0.0312
+opus - original -5.75 sign-flip p=0.0312
+opus - reduced +22.58 sign-flip p=0.0312
+opus - bias +26.50 sign-flip p=0.0312

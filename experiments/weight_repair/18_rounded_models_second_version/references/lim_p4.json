@@ -1,0 +1,44 @@
+{
+ "case": "p4",
+ "options": {
+  "adaround max": [
+   88.3,
+   86.5
+  ],
+  "adaround max + statistics": [
+   84.7,
+   83.5
+  ],
+  "adaround mse": [
+   88.3,
+   86.5
+  ],
+  "adaround mse + statistics": [
+   85.7,
+   83.8
+  ],
+  "gptq max": [
+   86.3,
+   87.8
+  ],
+  "gptq max + statistics": [
+   85.0,
+   85.0
+  ],
+  "gptq mse": [
+   87.3,
+   87.0
+  ],
+  "gptq mse + statistics": [
+   87.3,
+   83.8
+  ]
+ },
+ "best": "adaround max",
+ "guard": 88.33333333333333,
+ "holdout": 86.5,
+ "original": 87.25,
+ "opus": 85.0,
+ "p_opus_limit": 0.34492845088243484,
+ "p_opus_original": 0.10775214433670044
+}
