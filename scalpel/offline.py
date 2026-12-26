@@ -5,7 +5,7 @@ network card. The program, its tools and all programs that it starts thus have n
 relay to the hosts of --allow-host (an agent needs the host of its own API).
 
 A search that runs on the servers of the provider goes through the API, so the namespace cannot stop it.
-For Claude Code, 'scalpel run' therefore also removes the web tools and the MCP servers.
+For Claude Code, 'scalpel run' therefore also allows only its local tools (shell and files) and no MCP servers.
 """
 import ctypes
 import os
@@ -31,8 +31,8 @@ OFFLINE_ERROR = ("This session is offline (default), but this program has intern
                  "'scalpel run' (Linux or WSL2), or create the session with 'scalpel init --online'.")
 # Ways out that are not a network: Windows programs started from WSL, and containers.
 SIDE_DOORS = ('/run/WSL', '/run/docker.sock')
-# Agents with a web search on the servers of the provider: arguments that remove it.
-NO_WEB_ARGS = {'claude': ['--strict-mcp-config', '--disallowedTools', 'WebSearch,WebFetch']}
+# Agents with tools on the servers of the provider (web search, remote sessions): arguments that keep only local tools.
+NO_WEB_ARGS = {'claude': ['--strict-mcp-config', '--tools', 'Bash,Read,Write,Edit,Glob,Grep']}
 
 
 def is_offline():

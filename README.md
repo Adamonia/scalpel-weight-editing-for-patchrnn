@@ -173,9 +173,9 @@ Limits:
 - `scalpel run` needs Linux with user namespaces. On Windows use WSL2; the program then cannot start Windows
   programs or Docker containers, because they have their own network. In a container without user namespaces, start
   the container without a network, for example `docker run --network none`.
-- A web search that runs on the servers of the provider goes through the API, so a network block cannot stop it.
-  For Claude Code (command `claude`), `scalpel run` therefore also removes the web tools and all MCP servers. For
-  another agent, switch off its hosted search yourself.
+- A web search or a remote session on the servers of the provider goes through the API, so a network block cannot
+  stop it. For Claude Code (command `claude`), `scalpel run` therefore allows only the local tools (Bash, Read,
+  Write, Edit, Glob, Grep) and no MCP servers. For another agent, switch off its hosted tools yourself.
 - The block stops an agent that leaves the task. It is not a sandbox against an attacker.
 
 ## Tools
