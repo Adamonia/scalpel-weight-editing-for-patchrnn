@@ -14,6 +14,6 @@ The plan (`PLAN.md`) was fixed before the first session.
 | Edits that lowered a metric on the holdout part | 2 of 22 | 0 of 21 | 0.49 (Fisher) |
 
 All sessions of all rounds: 3 of 41 wrong edits under the accuracy rule, 0 of 77 under the four-metric rule (Fisher p = 0.040, not corrected).
-This value is a description only. It depends on one small wrong edit (one metric, -0.3 points); without it p = 0.12.
+This value is a description only. It depends on one small wrong edit of Haiku (three metrics, -0.2 to -0.3 points); without it p = 0.12.
 
 `results15.txt` has all numbers, `RUNLOG.md` the deviations, `runs/` the task texts, scripts, logs and diagnoses.
