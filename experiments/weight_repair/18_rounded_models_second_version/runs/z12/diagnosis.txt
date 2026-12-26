@@ -1,0 +1,5 @@
+Defect: stale BatchNorm statistics in the 5-bit (per-tensor) model. Stored running means/variances do not match the activations of the quantized weights; the mismatch builds with depth (median variance ratios about 0.45 to 1.5).
+Evidence: re-estimating them raises accuracy from 35.0% to 76.3% (diag) and 38.0% to 78.0% (guard). Recalibrating any single stage gives only part of the gain, so it is spread across layers.
+Layers: all 49 BatchNorm layers.
+Likely origin (inferred): quantization without subsequent BatchNorm recalibration.
+Changed: running_mean and running_var of all BatchNorm layers, set from the 300 diag inputs (no labels, no training). Weights unchanged.

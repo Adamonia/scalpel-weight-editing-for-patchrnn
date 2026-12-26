@@ -41,11 +41,21 @@ def session(t):
     for q in os.listdir(W):
         if q not in('model.py','weights.pt','diag.pkl','.port') and os.path.isfile(W+'/'+q) and os.path.getsize(W+'/'+q)<2e6: shutil.copy(W+'/'+q,d)
     say(t,'closed after %.0f s'%(time.time()-t0))
-Qe=queue.Queue();A=sys.argv[2:];[Qe.put(t) for t in (sorted(x for x in KEY if x[0]=='z') if A==['all'] else A)]
+Qe=queue.Queue();SEEN=set();STOP=threading.Event()
+def feed():                      # queue.txt holds the names of the sessions to run, one for each line; the line "end" closes the runner
+    while not STOP.is_set():
+        try: L=open(H+'queue.txt').read().split()
+        except OSError: L=[]
+        for t in L:
+            if t=='end': STOP.set()
+            elif t in KEY and t not in SEEN: SEEN.add(t);Qe.put(t)
+        time.sleep(5)
 def work():
     while True:
-        try: t=Qe.get_nowait()
-        except queue.Empty: return
+        try: t=Qe.get(timeout=5)
+        except queue.Empty:
+            if STOP.is_set(): return
+            continue
         try: session(t)
         except Exception as e: say(t,'runner error',type(e).__name__,e)
-say('runner started',os.getpid(),'python',sys.version.split()[0],'claude',CL,'cpus',os.cpu_count());T=[threading.Thread(target=work) for _ in range(int(sys.argv[1]))];[(x.start(),time.sleep(5)) for x in T];[x.join() for x in T];say('RUNNER END')
+say('runner started',os.getpid(),'python',sys.version.split()[0],'claude',CL,'cpus',os.cpu_count());T=[threading.Thread(target=feed)]+[threading.Thread(target=work) for _ in range(int(sys.argv[1]))];[x.start() for x in T];[x.join() for x in T];say('RUNNER END')

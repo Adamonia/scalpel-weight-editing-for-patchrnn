@@ -1,0 +1,44 @@
+== rounds 2+3 14 {'before': np.float64(56.4), 'opus': np.float64(74.7), 'loo': np.float64(66.4), 'toolbox': np.float64(75.4), 'known': np.float64(73.5), 'bias': np.float64(68.4), 'finetune': np.float64(78.3)} opus - loo 8.3 p=0.00305 wins 11 | without d1: 4.3 p=0.0122
+   share of the reference gain reached (opus / toolbox): 0.96 loo gain 10.1 p=0.0005
+   per model: opus better 9 worse 0 of 14
+== rounds 2-4 21 {'before': np.float64(58.6), 'opus': np.float64(75.1), 'loo': np.float64(68.1), 'toolbox': np.float64(76.2), 'known': np.float64(74.3), 'bias': np.float64(70.5), 'finetune': np.float64(78.7)} opus - loo 7.1 p=0.00010 wins 17 | without d1: 4.3 p=0.0008
+   share of the reference gain reached (opus / toolbox): 0.94 loo gain 9.5 p=0.0000
+   per model: opus better 14 worse 1 of 21
+== all rounds 28 {'before': np.float64(57.4), 'opus': np.float64(74.1), 'loo': np.float64(67.2), 'toolbox': np.float64(75.5), 'known': np.float64(74.0), 'bias': np.float64(69.4), 'finetune': np.float64(78.2)} opus - loo 6.9 p=0.00080 wins 21 | without d1: 3.6 p=0.0107
+   share of the reference gain reached (opus / toolbox): 0.92 loo gain 9.8 p=0.0000
+   per model: opus better 17 worse 3 of 28
+d1
+   r1 before 24.8 loo 39.2 full 73.8 opus 74.2 [conv_head.weight x2.0 + output bias | full: batch-norm statistics]
+   r2 before 35.8 loo 57.0 full 77.5 opus 76.2 [conv_stem.weight x2.0 + output bias | full: batch-norm statistics]
+   r3 before 23.2 loo 34.8 full 79.5 opus 80.0 [blocks.1.1.conv_pw.weight x0.5 + output bias | full: batch-norm statistics + output bias]
+   r4 before 80.2 loo 78.5 full 85.0 opus 85.0 [blocks.3.2.conv_pwl.weight x0.5 + output bias | full: batch-norm statistics]
+d2
+   r1 before 76.0 loo 77.6 full 82.0 opus 82.9 [body.*.sh.weight (group) x0.5 | full: body.*.sh.weight (group) x2.0 + output bias]
+   r2 before 74.6 loo 76.5 full 83.5 opus 83.2 [body.2.c1.weight x2.0 | full: nothing + output bias]
+   r3 before 73.8 loo 79.0 full 83.1 opus 82.7 [body.2.sh.weight x0.25 | full: body.2.sh.weight x0.25 + output bias]
+   r4 before 72.8 loo 76.6 full 82.2 opus 81.2 [body.*.sh.weight (group) x0.5 | full: body.2.sh.weight x0.5 + output bias]
+d3
+   r1 before 52.8 loo 70.9 full 70.9 opus 64.0 [nothing + output bias | full: nothing + output bias]
+   r2 before 60.3 loo 77.8 full 77.8 opus 82.4 [nothing + output bias | full: nothing + output bias]
+   r3 before 52.9 loo 73.8 full 75.4 opus 74.6 [nothing + output bias | full: l.0.weight x2.0 + output bias]
+   r4 before 56.7 loo 77.4 full 78.6 opus 83.0 [nothing + output bias | full: l.1.weight x2.0 + output bias]
+d4
+   r1 before 55.6 loo 74.8 full 80.2 opus 66.0 [enc.layers.*.linear*.weight (group) x0.25 | full: enc.layers.*.linear*.weight (group) x0.25 + output bias]
+   r2 before 54.2 loo 60.4 full 78.6 opus 76.8 [enc.layers.1.linear1.weight x0.25 | full: enc.layers.1.linear1.weight x0.25 + output bias]
+   r3 before 54.2 loo 61.6 full 80.2 opus 72.8 [enc.layers.*.linear*.weight (group) x0.25 | full: enc.layers.*.self_attn.out_proj.weight (group) x0.5 + output bias]
+   r4 before 57.2 loo 65.8 full 82.0 opus 70.7 [enc.layers.*.linear*.weight (group) x0.25 | full: nothing + output bias]
+d5
+   r1 before 41.0 loo 49.0 full 49.0 opus 47.9 [f.6.weight x2.0 + output bias | full: f.6.weight x2.0 + output bias]
+   r2 before 40.6 loo 49.1 full 48.4 opus 47.8 [f.3.weight x2.0 + output bias | full: batch-norm statistics + output bias]
+   r3 before 33.4 loo 47.7 full 50.2 opus 47.3 [f.0.weight x2.0 + output bias | full: batch-norm statistics + output bias]
+   r4 before 39.4 loo 52.8 full 55.3 opus 53.4 [f.9.weight x2.0 + output bias | full: batch-norm statistics + output bias]
+d6
+   r1 before 57.4 loo 72.3 full 70.5 opus 73.4 [l2.weight x0.5 + output bias | full: remove constant columns]
+   r2 before 60.8 loo 74.5 full 74.5 opus 74.7 [l1.weight x0.5 + output bias | full: l1.weight x0.5 + output bias]
+   r3 before 61.1 loo 73.8 full 73.8 opus 73.0 [l*.weight (group) x0.5 + output bias | full: l*.weight (group) x0.5 + output bias]
+   r4 before 57.3 loo 73.0 full 73.0 opus 71.4 [l2.weight x0.25 + output bias | full: l2.weight x0.25 + output bias]
+d7
+   r1 before 70.1 loo 68.4 full 86.9 opus 87.5 [nothing + output bias | full: nb.*.weight (group) x0.25 + output bias]
+   r2 before 81.7 loo 81.7 full 86.9 opus 87.8 [nothing | full: own.*.weight (group) x2.0 + output bias]
+   r3 before 82.5 loo 82.5 full 86.8 opus 86.7 [nothing | full: nb.*.weight (group) x0.25]
+   r4 before 76.8 loo 75.4 full 87.2 opus 87.1 [nothing + output bias | full: nb.*.weight (group) x0.25 + output bias]

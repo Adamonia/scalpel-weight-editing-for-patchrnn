@@ -1,0 +1,24 @@
+{
+ "case": "p6",
+ "arch": [
+  "efficientnet_lite0",
+  5,
+  5
+ ],
+ "full": [
+  "batch-norm statistics + output bias",
+  77.0
+ ],
+ "reduced": [
+  "conv_stem.weight x2.0 + output bias",
+  55.00000000000001
+ ],
+ "formula_guard": 76.66666666666667,
+ "options": 322,
+ "known": {
+  "wall": 5.8,
+  "cpu": 11.1
+ },
+ "bias_seconds": 0.4,
+ "gpu_difference": 0.03382754325866699
+}

@@ -1,0 +1,24 @@
+{
+ "case": "p1",
+ "arch": [
+  "mobilenetv2_100",
+  5,
+  0
+ ],
+ "full": [
+  "batch-norm statistics",
+  76.66666666666667
+ ],
+ "reduced": [
+  "conv_head.weight x2.0 + output bias",
+  45.666666666666664
+ ],
+ "formula_guard": 76.66666666666667,
+ "options": 340,
+ "known": {
+  "wall": 4.7,
+  "cpu": 9.2
+ },
+ "bias_seconds": 0.4,
+ "gpu_difference": 0.03207683563232422
+}

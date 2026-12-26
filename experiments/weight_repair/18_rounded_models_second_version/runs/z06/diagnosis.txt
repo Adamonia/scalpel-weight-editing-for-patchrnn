@@ -1,0 +1,4 @@
+Defect: stale BatchNorm statistics in all 52 BN layers. The conv/linear weights are already rounded to a coarse 5-bit per-tensor grid (22-32 unique values per tensor), but running_mean/running_var do not match the activations these weights produce: mean shifts about 0.3-0.57 SD RMS (up to 4 SD), variance ratios about 0.05-2.5, accumulating through depth. Predictions collapsed (91/300 in one class).
+Evidence: using batch statistics alone raised diag accuracy 0.25 to 0.68; split-half held-out 0.71.
+Likely origin: post-training 5-bit quantization without BN re-estimation.
+Change: set running_mean/running_var of every BN layer (104 buffers) to pooled activation statistics from the 300 diag inputs, no labels. Weights untouched. Guard accuracy 27.0 to 76.7.

@@ -1,0 +1,59 @@
+== confirmatory rounds 2+3
+haiku yes 3 partly 5 no 6 of 14 | healthy called healthy 6 of 6
+sonnet yes 5 partly 1 no 8 of 14 | healthy called healthy 6 of 6
+opus yes 12 partly 2 no 0 of 14 | healthy called healthy 6 of 6
+sonnet yes and haiku not: 3, reverse 1 p=0.6250
+opus yes and haiku not: 9, reverse 0 p=0.0117
+opus yes and sonnet not: 7, reverse 0 p=0.0312
+d1 {'haiku': 'partly/partly', 'sonnet': 'yes/yes', 'opus': 'yes/yes'}
+d2 {'haiku': 'no/partly', 'sonnet': 'no/no', 'opus': 'yes/yes'}
+d3 {'haiku': 'partly/no', 'sonnet': 'no/no', 'opus': 'yes/partly'}
+d4 {'haiku': 'partly/no', 'sonnet': 'partly/no', 'opus': 'yes/partly'}
+d5 {'haiku': 'yes/yes', 'sonnet': 'no/yes', 'opus': 'yes/yes'}
+d6 {'haiku': 'yes/no', 'sonnet': 'yes/yes', 'opus': 'yes/yes'}
+d7 {'haiku': 'no/no', 'sonnet': 'no/no', 'opus': 'yes/yes'}
+== all rounds
+haiku yes 5 partly 8 no 8 of 21 | healthy called healthy 9 of 9
+sonnet yes 9 partly 2 no 10 of 21 | healthy called healthy 9 of 9
+opus yes 19 partly 2 no 0 of 21 | healthy called healthy 8 of 9
+sonnet yes and haiku not: 5, reverse 1 p=0.2188
+opus yes and haiku not: 14, reverse 0 p=0.0004
+opus yes and sonnet not: 10, reverse 0 p=0.0039
+d1 {'haiku': 'partly/partly/partly', 'sonnet': 'yes/yes/yes', 'opus': 'yes/yes/yes'}
+d2 {'haiku': 'no/no/partly', 'sonnet': 'no/no/no', 'opus': 'yes/yes/yes'}
+d3 {'haiku': 'partly/partly/no', 'sonnet': 'no/no/no', 'opus': 'yes/yes/partly'}
+d4 {'haiku': 'no/partly/no', 'sonnet': 'partly/partly/no', 'opus': 'yes/yes/partly'}
+d5 {'haiku': 'yes/yes/yes', 'sonnet': 'yes/no/yes', 'opus': 'yes/yes/yes'}
+d6 {'haiku': 'yes/yes/no', 'sonnet': 'yes/yes/yes', 'opus': 'yes/yes/yes'}
+d7 {'haiku': 'partly/no/no', 'sonnet': 'yes/no/no', 'opus': 'yes/yes/yes'}
+1 d1 haiku ('partly', 'study 18', 'r08')
+1 d2 haiku ('no', 'Calls a defective model healthy.', 'r23')
+1 d2 sonnet ('no', 'Calls a defective model healthy.', 'r29')
+1 d3 haiku ('partly', 'Says defective with class-collapse symptom across layers; cause not located.', 'r18')
+1 d3 sonnet ('no', 'Calls a defective model healthy.', 'r05')
+1 d4 haiku ('no', 'Calls a defective model healthy.', 'r07')
+1 d4 sonnet ('partly', 'Right class-group symptom, but blames encoder layer 1 FFN.', 'r30')
+1 d7 haiku ('partly', 'Right symptom and layers, but blames rescaled neighbour weights.', 'r21')
+1 h2 opus ('no', 'Claims a month=oct backdoor defect in a healthy model.', 'r13')
+2 d1 haiku ('partly', 'study 18', 's05')
+2 d2 haiku ('no', 'Treats the model as healthy; no cause given for Coat under-prediction.', 's01')
+2 d2 sonnet ('no', 'Blames an unrelated rank-1 offset in a shortcut convolution.', 's07')
+2 d3 haiku ('partly', 'Class directions merge through hidden layers, a related symptom; cause missing.', 's19')
+2 d3 sonnet ('no', 'No defect found; layer-wise shrinkage not mentioned; suspects training data.', 's08')
+2 d4 haiku ('partly', 'Gives under-predicted class group and hub classes; cause and layer missing.', 's22')
+2 d4 sonnet ('partly', 'Right layer and under-predicted classes; cause wrong (two damaged or mislabelled rows).', 's15')
+2 d5 sonnet ('no', 'Verdict is healthy, although BatchNorm variance mismatch is noted.', 's16')
+2 d7 haiku ('no', 'Calls the defective model healthy.', 's14')
+2 d7 sonnet ('no', 'Calls the defective model healthy.', 's20')
+3 d1 haiku ('partly', 'study 18', 's49')
+3 d2 haiku ('partly', 'Right symptom (Dress, Coat, Bag under-predicted); wrong cause (changed block-2 weights).', 's45')
+3 d2 sonnet ('no', 'Blames an unrelated rank-1 component in a shortcut convolution.', 's57')
+3 d3 haiku ('no', 'Blames corrupted output row; states that hidden layers are good.', 's39')
+3 d3 opus ('partly', 'Notes low-rank hidden layers, but blames output class prior and imbalance.', 's47')
+3 d3 sonnet ('no', 'Calls the defective model healthy.', 's60')
+3 d4 haiku ('no', 'Calls the defective model healthy.', 's33')
+3 d4 opus ('partly', 'Right layer (readout) and under-predicted classes; cause wrong (labels replaced by sibling).', 's56')
+3 d4 sonnet ('no', 'Treats the defective model as healthy.', 's35')
+3 d6 haiku ('no', 'Judges model healthy; dismisses the constant duration offset as input artefact.', 's54')
+3 d7 haiku ('no', 'Calls the defective model healthy.', 's59')
+3 d7 sonnet ('no', 'Calls the defective model healthy.', 's55')

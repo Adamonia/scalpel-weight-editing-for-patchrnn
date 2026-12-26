@@ -1,0 +1,4 @@
+Defect: BatchNorm running means do not match the activations of the 6-bit (per-tensor, 64-level) weights.
+Evidence: offsets typically 0.1-0.2 SD, up to about 2 SD, across BN layers. Label-free re-estimation on half of diag raised held-out accuracy 73.3->81.7%. Means alone help; variances alone hurt. Early, middle or late layers alone each help: distributed drift. Weight outliers, classifier bias and residual blocks tested: no fault.
+Likely origin (inferred): low-bit weight quantization without BN re-estimation/bias correction.
+Change: running_mean of all 52 BN layers set to means measured on 300 diag inputs (dead channels kept); weights and variances unchanged. Guard accuracy 74.7->85.3%, MCC 74.5->85.2.

@@ -1,0 +1,4 @@
+Defect: BatchNorm running statistics do not match the weights, network-wide. All conv/linear weights lie on a per-tensor 5-bit grid (at most 32 distinct values). Real activation means/variances differ from the stored ones from the first depthwise layer on (median mean shift 0.2-0.7 sd, up to 6 sd; variance ratios 0.01-20, worst at depthwise BNs and blocks.6.0.bn2). Predictions collapsed onto classes 97, 58, 47.
+Likely origin: low-bit post-training quantization without BatchNorm re-estimation (inferred).
+Change: running_mean and running_var of all 52 BatchNorms set to statistics measured on the 300 unlabelled diag inputs; dead channels and weights untouched.
+Evidence: split-half calibration raised held-out accuracy from 23/28% to 72/77%; guard 24.7% to 78.0%. Rounding loss in weights remains.

@@ -1,0 +1,3 @@
+p1 gptq max guard 79.0, with statistics 77.3 229 s
+p1 gptq mse guard 80.0, with statistics 76.3 204 s
+p1 adaround max guard 80.3, with statistics 77.3 492 s

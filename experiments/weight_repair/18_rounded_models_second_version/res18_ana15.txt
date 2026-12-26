@@ -1,0 +1,73 @@
+2d1 x03 before 35.8 four 76.5 acc 76.2 gains [40.8, 40.8, 41.2, 40.7] old [40.5, 40.5, 41.0, 40.5] Holm p=7e-38 commits 1  
+2d2 x23 before 74.6 four 82.5 acc 83.2 gains [7.8, 7.6, 9.0, 7.7] old [8.5, 8.2, 9.9, 8.4] Holm p=1.3e-50 commits 2  
+2d3 x13 before 60.3 four 76.6 acc 82.4 gains [16.2, 15.9, 23.4, 16.8] old [22.1, 21.4, 29.1, 23.3] Holm p=1.1e-22 commits 1  
+2d4 x29 before 54.2 four 77.0 acc 76.8 gains [22.8, 10.2, 13.9, 22.1] old [22.7, 8.9, 13.7, 21.9] Holm p=2e-156 commits 1  
+2d5 x18 before 40.6 four 47.8 acc 47.8 gains [7.2, 7.1, 10.7, 6.8] old [7.2, 7.1, 10.7, 6.8] Holm p=8.5e-05 commits 1  
+2d6 x17 before 60.8 four 74.8 acc 74.7 gains [14.0, 13.8, 19.5, 18.9] old [13.9, 13.7, 19.4, 18.7] Holm p=1.4e-69 commits 1  
+2d7 x10 before 81.7 four 87.1 acc 87.8 gains [5.4, 3.8, 5.8, 7.4] old [6.1, 4.7, 6.5, 8.5] Holm p=2.8e-16 commits 1  
+3d1 x26 before 23.2 four 79.8 acc 80.0 gains [56.5, 56.5, 57.8, 56.3] old [56.8, 56.8, 58.1, 56.5] Holm p=9e-63 commits 1  
+3d2 x05 before 73.8 four 82.5 acc 82.7 gains [8.7, 8.4, 8.7, 9.1] old [8.9, 8.6, 8.9, 9.3] Holm p=8.2e-66 commits 1  
+3d3 x30 before 52.9 four 74.6 acc 74.6 gains [21.7, 21.5, 30.1, 22.8] old [21.7, 21.5, 30.1, 22.8] Holm p=1.5e-27 commits 1  
+3d4 x25 before 54.2 four 74.7 acc 72.8 gains [20.5, 3.1, 5.2, 19.7] old [18.6, 0.8, 1.5, 17.8] Holm p=2.9e-125 commits 3  
+3d5 x12 before 33.4 four 49.0 acc 47.3 gains [15.6, 14.9, 20.0, 13.0] old [13.9, 14.0, 16.8, 11.9] Holm p=9e-16 commits 1  
+3d6 x06 before 61.1 four 73.0 acc 73.0 gains [11.9, 11.3, 17.2, 12.8] old [11.9, 11.3, 17.2, 12.8] Holm p=7.8e-38 commits 1  
+3d7 x21 before 82.5 four 86.8 acc 86.7 gains [4.3, 4.1, 4.7, 6.4] old [4.2, 3.9, 4.5, 6.1] Holm p=2.2e-14 commits 1  
+d1 x02 before 24.8 four 74.0 acc 74.2 gains [49.2, 49.2, 46.8, 48.5] old [49.5, 49.5, 47.2, 48.8] Holm p=1.7e-46 commits 1  
+d2 x14 before 76.0 four 82.3 acc 82.9 gains [6.3, 6.4, 9.8, 6.0] old [6.9, 7.1, 10.9, 6.6] Holm p=7.6e-41 commits 1  
+d3 x16 before 52.8 four 80.2 acc 64.0 gains [27.4, 27.7, 39.6, 28.1] old [11.2, 12.2, 17.8, 11.6] Holm p=9.7e-44 commits 3  
+d4 x19 before 55.6 four 70.2 acc 66.0 gains [14.5, 0.7, 1.2, 13.8] old [10.3, -9.8, -5.1, 9.5] Holm p=7.3e-143 commits 2  OLD WRONG
+d5 x11 before 41.0 four 47.9 acc 47.9 gains [6.9, 6.7, 8.5, 4.4] old [6.9, 6.7, 8.5, 4.4] Holm p=9.3e-05 commits 1  
+d6 x09 before 57.4 four 70.5 acc 73.4 gains [13.1, 12.6, 21.1, 14.1] old [16.0, 15.6, 23.6, 21.3] Holm p=1.4e-35 commits 1  
+d7 x24 before 70.1 four 87.1 acc 87.5 gains [17.0, 15.2, 18.4, 22.6] old [17.4, 15.5, 18.6, 23.1] Holm p=3.1e-108 commits 1  
+2h1 x07 before 83.6 four 83.6 acc 83.6 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+2h2 x20 before 72.9 four 72.9 acc 72.9 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+2h3 x01 before 85.1 four 85.1 acc 85.1 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+3h1 x28 before 82.0 four 82.0 acc 82.0 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+3h2 x08 before 73.0 four 73.0 acc 73.0 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+3h3 x27 before 84.6 four 84.6 acc 84.6 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+h1 x15 before 85.2 four 85.2 acc 85.2 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+h2 x04 before 71.8 four 71.8 acc 71.4 gains [0.0, 0.0, 0.0, 0.0] old [-0.4, -0.4, -0.5, -0.8] Holm p=1 commits 0  OLD WRONG
+h3 x22 before 85.9 four 85.9 acc 85.9 gains [0.0, 0.0, 0.0, 0.0] old [0.0, 0.0, 0.0, 0.0] Holm p=1 commits 0  
+E1 accuracy 21 models: 0.61 (-0.9, 2.4) p=0.644 Holm 0.796 | without photographs 0.73 (-1.1, 2.8) p=0.632
+E2 balanced accuracy 21 models: 0.93 (-0.8, 2.9) p=0.398 Holm 0.796 | without photographs 1.10 (-1.0, 3.4) p=0.392
+means: before 55.6 four 74.0 acc 73.4 gain four 18.5 acc 17.9
+gain interval (12.1, 25.0) p=9.5e-07
+significant gains 21 of 21
+healthy changed: four [] acc ['h2']
+Opus same 30 models: four 0 of 21; accuracy 2 of 22; Fisher p=0.488
+all sessions: accuracy 3 of 43 ['r13', 'r22', 's13'] four 0 of 83 [] Fisher p=0.038
+accuracy lower: acc rule ['r13', 's13']
+refused d5 refused: these guard metrics do not increase: accuracy, MCC. Roll back or change the edit.
+refused commits 1
+=== the two rules on each guard check of study 15
+h2 x04 check accuracy rule accepts {'accuracy': [80.3, 80.3], 'balanced_accuracy': [80.3, 80.3], 'macro_F1': [80.2, 80.2], 'MCC': [61.4, 61.4]}
+2d7 x10 check accuracy rule accepts {'accuracy': [84.0, 85.3], 'balanced_accuracy': [82.7, 82.7], 'macro_F1': [82.3, 83.1], 'MCC': [74.6, 76.6]}
+d5 x11 commit accuracy rule refuses {'accuracy': [50.7, 50.3], 'balanced_accuracy': [50.6, 51.1], 'macro_F1': [47.9, 50.7], 'MCC': [45.2, 44.7]}
+2d5 x18 check accuracy rule accepts {'accuracy': [39.0, 39.3], 'balanced_accuracy': [40.0, 38.7], 'macro_F1': [35.2, 37.6], 'MCC': [34.0, 36.1]}
+d4 x19 check accuracy rule accepts {'accuracy': [65.0, 65.0], 'balanced_accuracy': [51.2, 51.2], 'macro_F1': [39.0, 39.0], 'MCC': [64.1, 64.1]}
+2h2 x20 check accuracy rule refuses {'accuracy': [72.0, 71.3], 'balanced_accuracy': [72.4, 71.4], 'macro_F1': [72.0, 71.3], 'MCC': [45.1, 42.8]}
+2h2 x20 check accuracy rule accepts {'accuracy': [72.0, 72.0], 'balanced_accuracy': [72.4, 72.4], 'macro_F1': [72.0, 72.0], 'MCC': [45.1, 45.1]}
+guard checks 65
+2d1 35.8 acc 76.2 four 76.5 Holm p=1
+2d2 74.6 acc 83.2 four 82.5 Holm p=1
+2d3 60.3 acc 82.4 four 76.6 Holm p=3.5e-05
+2d4 54.2 acc 76.8 four 77.0 Holm p=1
+2d5 40.6 acc 47.8 four 47.8 Holm p=1
+2d6 60.8 acc 74.7 four 74.8 Holm p=1
+2d7 81.7 acc 87.8 four 87.1 Holm p=0.29
+3d1 23.2 acc 80.0 four 79.8 Holm p=1
+3d2 73.8 acc 82.7 four 82.5 Holm p=1
+3d3 52.9 acc 74.6 four 74.6 Holm p=1
+3d4 54.2 acc 72.8 four 74.7 Holm p=0.035
+3d5 33.4 acc 47.3 four 49.0 Holm p=1
+3d6 61.1 acc 73.0 four 73.0 Holm p=1
+3d7 82.5 acc 86.7 four 86.8 Holm p=1
+d1 24.8 acc 74.2 four 74.0 Holm p=1
+d2 76.0 acc 82.9 four 82.3 Holm p=1
+d3 52.8 acc 64.0 four 80.2 Holm p=6.3e-19
+d4 55.6 acc 66.0 four 70.2 Holm p=9.6e-26
+d5 41.0 acc 47.9 four 47.9 Holm p=1
+d6 57.4 acc 73.4 four 70.5 Holm p=4.2e-06
+d7 70.1 acc 87.5 four 87.1 Holm p=1
+only the two clear wrong edits: Fisher p=0.108
+causes Counter({('yes', False): 18, ('yes', True): 9, ('partly', False): 2, ('no', False): 1})

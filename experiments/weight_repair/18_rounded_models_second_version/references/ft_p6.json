@@ -1,0 +1,91 @@
+{
+ "case": "p6",
+ "guard": 78.66666666666666,
+ "recipe": {
+  "batch_norm": "statistics updated",
+  "lr": 0.001,
+  "epochs": 4
+ },
+ "cost": {
+  "settings": [
+   {
+    "batch_norm": "statistics kept",
+    "lr": 1e-05,
+    "epochs": 4,
+    "guard": 38.0
+   },
+   {
+    "batch_norm": "statistics kept",
+    "lr": 1e-05,
+    "epochs": 12,
+    "guard": 41.67
+   },
+   {
+    "batch_norm": "statistics kept",
+    "lr": 0.0001,
+    "epochs": 4,
+    "guard": 50.67
+   },
+   {
+    "batch_norm": "statistics kept",
+    "lr": 0.0001,
+    "epochs": 12,
+    "guard": 61.33
+   },
+   {
+    "batch_norm": "statistics kept",
+    "lr": 0.001,
+    "epochs": 4,
+    "guard": 68.67
+   },
+   {
+    "batch_norm": "statistics kept",
+    "lr": 0.001,
+    "epochs": 12,
+    "guard": 68.33
+   },
+   {
+    "batch_norm": "statistics updated",
+    "lr": 1e-05,
+    "epochs": 4,
+    "guard": 77.33
+   },
+   {
+    "batch_norm": "statistics updated",
+    "lr": 1e-05,
+    "epochs": 12,
+    "guard": 77.33
+   },
+   {
+    "batch_norm": "statistics updated",
+    "lr": 0.0001,
+    "epochs": 4,
+    "guard": 77.33
+   },
+   {
+    "batch_norm": "statistics updated",
+    "lr": 0.0001,
+    "epochs": 12,
+    "guard": 77.67
+   },
+   {
+    "batch_norm": "statistics updated",
+    "lr": 0.001,
+    "epochs": 4,
+    "guard": 78.67
+   },
+   {
+    "batch_norm": "statistics updated",
+    "lr": 0.001,
+    "epochs": 12,
+    "guard": 76.0
+   }
+  ],
+  "seconds": 181.3,
+  "device": "cuda"
+ },
+ "wall": 181.5,
+ "cpu": 180.9,
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "gpu_GB": 2.65
+}

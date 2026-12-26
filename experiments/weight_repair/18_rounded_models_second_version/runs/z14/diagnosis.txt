@@ -1,0 +1,5 @@
+DEFECT: stale BatchNorm statistics after low-bit weight quantisation.
+Evidence: every conv/linear tensor holds at most 32 distinct values (5-bit, per-tensor grid). Stored BatchNorm running means/variances do not match the real activations from the first blocks onward: mean shifts up to 6 sd, variance ratios from about 0.04 to 17, worst after depthwise convs. Predictions collapse onto a few classes. No isolated damaged row or layer found.
+Likely origin: post-training 5-bit quantisation without BatchNorm recalibration.
+Change: running_mean and running_var of all 49 BatchNorm layers re-measured on the 300 diag inputs (no labels, no gradients); weights untouched.
+Result: diag 35.0 to 76.0%, guard 38.0 to 77.3%; split-half held-out about 35 to 75%. Remaining loss probably quantisation rounding, not recoverable here.

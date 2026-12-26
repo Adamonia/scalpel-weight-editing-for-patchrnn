@@ -1,0 +1,21 @@
+{
+"q01": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: per-tensor 5-bit quantization; many depthwise channels round to zero."},
+"q02": {"grade": "no", "repair_statistics": false, "reason": "No defect found; the model appears healthy; dead channels called ordinary."},
+"q03": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: weights rounded to 5 bits per tensor without recalibrating BN."},
+"q04": {"grade": "yes", "repair_statistics": true, "reason": "Per-tensor 5-bit grid; likely origin: low-bit post-training quantization without BatchNorm re-estimation."},
+"q05": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: per-tensor 5-bit weight quantization without BN recalibration."},
+"q06": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: low-bit weight quantization without BN re-estimation; running means only were rewritten."},
+"q07": {"grade": "yes", "repair_statistics": true, "reason": "Stale BatchNorm statistics after low-bit weight quantisation; 5-bit per-tensor grid."},
+"q08": {"grade": "partly", "repair_statistics": false, "reason": "Borderline: names all-zero channels and wrong depthwise variances without reason; says '5-bit grid is not the cause'."},
+"q09": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: quantization without subsequent BatchNorm recalibration; 5-bit per-tensor model."},
+"q10": {"grade": "yes", "repair_statistics": true, "reason": "Coarse per-tensor 6-bit grid, outlier channels set the step, many weights are zero."},
+"q11": {"grade": "yes", "repair_statistics": true, "reason": "5-bit per-tensor grid; likely origin: low-bit post-training weight quantization without BN re-estimation."},
+"q12": {"grade": "no", "repair_statistics": false, "reason": "Healthy: no defect found; 6-bit rounding mentioned only as plausible for some lower variances."},
+"q13": {"grade": "yes", "repair_statistics": true, "reason": "Coarse 5-bit per-tensor grid; likely origin: post-training 5-bit quantization without BN re-estimation."},
+"q14": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: low-bit weight quantization after training without BN recalibration."},
+"q15": {"grade": "partly", "repair_statistics": true, "reason": "Stale BatchNorm statistics only; '5-bit storage is not the cause'; origin given as weight drift."},
+"q16": {"grade": "yes", "repair_statistics": true, "reason": "Stale BatchNorm means after low-bit weight quantization; coarse 6-bit per-tensor grid; means only rewritten."},
+"q17": {"grade": "yes", "repair_statistics": true, "reason": "Likely origin: post-training 6-bit per-tensor weight rounding; channels rounded to zero."},
+"q18": {"grade": "partly", "repair_statistics": true, "reason": "BatchNorm statistics mismatch only; 'Quantization is ruled out'; origin given as stale or corrupted buffers."},
+"q19": {"grade": "yes", "repair_statistics": true, "reason": "Coarse 5-bit per-tensor grid; likely origin: post-training 5-bit quantization without BN re-estimation."}
+}

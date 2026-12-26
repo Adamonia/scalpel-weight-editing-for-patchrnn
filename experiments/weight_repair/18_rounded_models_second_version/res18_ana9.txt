@@ -1,0 +1,130 @@
+d1 1 r08 haiku 24.8 -> 24.8 (p=1) commits 0 refused 0 checks 0 | informed 73.8 (p=2e-45) | finetune 73.0 (p=1e-44) | bias 41.0 (p=4e-12) | toolbox 73.8 (p=2e-45)
+d1 1 r26 sonnet 24.8 -> 74.5 (p=3e-46) commits 1 refused 0 checks 2 | informed 73.8 (p=1) | finetune 73.0 (p=0.5) | bias 41.0 (p=3e-28) | toolbox 73.8 (p=1)
+d1 1 r25 opus 24.8 -> 74.2 (p=1e-46) commits 1 refused 0 checks 2 | informed 73.8 (p=1) | finetune 73.0 (p=0.5) | bias 41.0 (p=1e-27) | toolbox 73.8 (p=1)
+d1 2 s05 haiku 35.8 -> 77.2 (p=3e-38) commits 1 refused 0 checks 2 | informed 77.5 (p=1) | finetune 78.0 (p=1) | bias 45.0 (p=4e-26) | toolbox 77.5 (p=1)
+d1 2 s28 sonnet 35.8 -> 77.0 (p=6e-38) commits 1 refused 0 checks 2 | informed 77.5 (p=1) | finetune 78.0 (p=1) | bias 45.0 (p=7e-26) | toolbox 77.5 (p=1)
+d1 2 s27 opus 35.8 -> 76.2 (p=4e-37) commits 1 refused 0 checks 2 | informed 77.5 (p=0.8) | finetune 78.0 (p=0.7) | bias 45.0 (p=3e-25) | toolbox 77.5 (p=0.8)
+d1 3 s49 haiku 23.2 -> 80.0 (p=1e-62) commits 1 refused 0 checks 2 | informed 80.0 (p=1) | finetune 78.8 (p=1) | bias 33.5 (p=1e-47) | toolbox 79.5 (p=1)
+d1 3 s37 sonnet 23.2 -> 80.0 (p=1e-62) commits 1 refused 0 checks 2 | informed 80.0 (p=1) | finetune 78.8 (p=1) | bias 33.5 (p=1e-47) | toolbox 79.5 (p=1)
+d1 3 s51 opus 23.2 -> 80.0 (p=1e-62) commits 1 refused 0 checks 2 | informed 80.0 (p=1) | finetune 78.8 (p=1) | bias 33.5 (p=2e-48) | toolbox 79.5 (p=1)
+d2 1 r23 haiku 76.0 -> 76.0 (p=1) commits 0 refused 0 checks 0 | informed 83.1 (p=7e-45) | finetune 83.5 (p=3e-36) | bias 82.9 (p=1e-31) | toolbox 82.0 (p=1e-22)
+d2 1 r29 sonnet 76.0 -> 76.0 (p=1) commits 0 refused 0 checks 0 | informed 83.1 (p=7e-45) | finetune 83.5 (p=3e-36) | bias 82.9 (p=1e-31) | toolbox 82.0 (p=1e-22)
+d2 1 r02 opus 76.0 -> 82.9 (p=1e-31) commits 1 refused 0 checks 2 | informed 83.1 (p=1) | finetune 83.5 (p=0.5) | bias 82.9 (p=1) | toolbox 82.0 (p=0.06)
+d2 2 s01 haiku 74.6 -> 74.6 (p=1) commits 0 refused 0 checks 0 | informed 82.8 (p=3e-35) | finetune 84.2 (p=7e-53) | bias 83.5 (p=8e-53) | toolbox 83.5 (p=7e-53)
+d2 2 s07 sonnet 74.6 -> 79.1 (p=7e-37) commits 1 refused 0 checks 3 | informed 82.8 (p=2e-09) | finetune 84.2 (p=2e-19) | bias 83.5 (p=7e-19) | toolbox 83.5 (p=8e-19)
+d2 2 s24 opus 74.6 -> 83.2 (p=7e-44) commits 1 refused 0 checks 3 | informed 82.8 (p=1) | finetune 84.2 (p=0.1) | bias 83.5 (p=1) | toolbox 83.5 (p=1)
+d2 3 s45 haiku 73.8 -> 73.8 (p=1) commits 0 refused 0 checks 0 | informed 83.9 (p=9e-78) | finetune 83.6 (p=2e-69) | bias 83.5 (p=2e-69) | toolbox 83.1 (p=3e-62)
+d2 3 s57 sonnet 73.8 -> 79.5 (p=6e-39) commits 1 refused 0 checks 2 | informed 83.9 (p=4e-25) | finetune 83.6 (p=2e-19) | bias 83.5 (p=6e-18) | toolbox 83.1 (p=3e-14)
+d2 3 s36 opus 73.8 -> 82.7 (p=3e-71) commits 1 refused 0 checks 2 | informed 83.9 (p=0.002) | finetune 83.6 (p=0.08) | bias 83.5 (p=0.4) | toolbox 83.1 (p=1)
+d3 1 r18 haiku 52.8 -> 52.8 (p=1) commits 0 refused 0 checks 1 | informed 73.9 (p=4e-28) | finetune 84.6 (p=5e-54) | bias 70.9 (p=3e-23) | toolbox 70.9 (p=5e-23)
+d3 1 r05 sonnet 52.8 -> 52.8 (p=1) commits 0 refused 0 checks 0 | informed 73.9 (p=4e-28) | finetune 84.6 (p=5e-54) | bias 70.9 (p=3e-23) | toolbox 70.9 (p=5e-23)
+d3 1 r10 opus 52.8 -> 64.0 (p=4e-09) commits 1 refused 0 checks 3 | informed 73.9 (p=5e-08) | finetune 84.6 (p=6e-29) | bias 70.9 (p=0.0008) | toolbox 70.9 (p=0.001)
+d3 2 s19 haiku 60.3 -> 60.3 (p=1) commits 0 refused 0 checks 0 | informed 76.0 (p=2e-13) | finetune 84.8 (p=2e-36) | bias 77.8 (p=1e-25) | toolbox 77.8 (p=1e-25)
+d3 2 s08 sonnet 60.3 -> 60.3 (p=1) commits 0 refused 0 checks 0 | informed 76.0 (p=2e-13) | finetune 84.8 (p=2e-36) | bias 77.8 (p=1e-25) | toolbox 77.8 (p=1e-25)
+d3 2 s21 opus 60.3 -> 82.4 (p=7e-35) commits 2 refused 0 checks 4 | informed 76.0 (p=6e-05) | finetune 84.8 (p=0.7) | bias 77.8 (p=0.0009) | toolbox 77.8 (p=0.0009)
+d3 3 s39 haiku 52.9 -> 52.9 (p=1) commits 0 refused 0 checks 0 | informed 79.0 (p=4e-43) | finetune 86.9 (p=1e-62) | bias 73.8 (p=8e-28) | toolbox 75.4 (p=2e-29)
+d3 3 s60 sonnet 52.9 -> 52.9 (p=1) commits 0 refused 0 checks 0 | informed 79.0 (p=4e-43) | finetune 86.9 (p=1e-62) | bias 73.8 (p=8e-28) | toolbox 75.4 (p=2e-29)
+d3 3 s47 opus 52.9 -> 74.6 (p=5e-27) commits 1 refused 0 checks 2 | informed 79.0 (p=0.009) | finetune 86.9 (p=4e-16) | bias 73.8 (p=1) | toolbox 75.4 (p=1)
+d4 1 r07 haiku 55.6 -> 55.6 (p=1) commits 0 refused 0 checks 0 | informed 74.0 (p=8e-161) | finetune 81.4 (p=2e-195) | bias 78.4 (p=7e-160) | toolbox 80.2 (p=5e-161)
+d4 1 r30 sonnet 55.6 -> 76.1 (p=2e-157) commits 1 refused 0 checks 3 | informed 74.0 (p=0.008) | finetune 81.4 (p=3e-17) | bias 78.4 (p=0.0002) | toolbox 80.2 (p=2e-12)
+d4 1 r22 opus 55.6 -> 66.0 (p=3e-43) commits 1 refused 0 checks 3 | informed 74.0 (p=2e-24) | finetune 81.4 (p=7e-109) | bias 78.4 (p=8e-73) | toolbox 80.2 (p=3e-80)
+d4 2 s22 haiku 54.2 -> 54.2 (p=1) commits 0 refused 0 checks 0 | informed 63.9 (p=1e-68) | finetune 80.1 (p=6e-178) | bias 76.3 (p=1e-141) | toolbox 78.6 (p=1e-152)
+d4 2 s15 sonnet 54.2 -> 67.5 (p=8e-89) commits 1 refused 0 checks 2 | informed 63.9 (p=0.001) | finetune 80.1 (p=1e-72) | bias 76.3 (p=7e-45) | toolbox 78.6 (p=2e-58)
+d4 2 s25 opus 54.2 -> 76.8 (p=4e-136) commits 1 refused 0 checks 3 | informed 63.9 (p=5e-49) | finetune 80.1 (p=9e-10) | bias 76.3 (p=1) | toolbox 78.6 (p=0.0003)
+d4 3 s33 haiku 54.2 -> 54.2 (p=1) commits 0 refused 0 checks 1 | informed 68.5 (p=7e-103) | finetune 81.2 (p=3e-184) | bias 79.0 (p=4e-167) | toolbox 80.2 (p=9e-176)
+d4 3 s35 sonnet 54.2 -> 54.2 (p=1) commits 0 refused 0 checks 0 | informed 68.5 (p=7e-103) | finetune 81.2 (p=3e-184) | bias 79.0 (p=4e-167) | toolbox 80.2 (p=9e-176)
+d4 3 s56 opus 54.2 -> 72.8 (p=3e-176) commits 1 refused 0 checks 3 | informed 68.5 (p=5e-05) | finetune 81.2 (p=3e-32) | bias 79.0 (p=1e-21) | toolbox 80.2 (p=6e-28)
+d5 1 r28 haiku 41.0 -> 45.1 (p=0.2) commits 1 refused 0 checks 2 | informed 47.9 (p=0.7) | finetune 58.8 (p=2e-14) | bias 48.0 (p=0.2) | toolbox 49.0 (p=0.2)
+d5 1 r09 sonnet 41.0 -> 43.8 (p=0.6) commits 1 refused 0 checks 2 | informed 47.9 (p=0.07) | finetune 58.8 (p=3e-15) | bias 48.0 (p=0.06) | toolbox 49.0 (p=0.04)
+d5 1 r14 opus 41.0 -> 47.9 (p=0.0008) commits 1 refused 0 checks 2 | informed 47.9 (p=1) | finetune 58.8 (p=4e-09) | bias 48.0 (p=1) | toolbox 49.0 (p=1)
+d5 2 s13 haiku 40.6 -> 40.3 (p=1) commits 1 refused 0 checks 2 | informed 47.8 (p=0.0004) | finetune 61.7 (p=4e-28) | bias 47.3 (p=0.002) | toolbox 48.4 (p=1e-05)
+d5 2 s16 sonnet 40.6 -> 40.6 (p=1) commits 0 refused 0 checks 0 | informed 47.8 (p=0.0008) | finetune 61.7 (p=1e-25) | bias 47.3 (p=0.0005) | toolbox 48.4 (p=0.0004)
+d5 2 s09 opus 40.6 -> 47.8 (p=0.0007) commits 1 refused 0 checks 5 | informed 47.8 (p=1) | finetune 61.7 (p=4e-13) | bias 47.3 (p=1) | toolbox 48.4 (p=1)
+d5 3 s40 haiku 33.4 -> 47.4 (p=3e-12) commits 1 refused 0 checks 2 | informed 47.3 (p=1) | finetune 61.2 (p=2e-13) | bias 47.6 (p=1) | toolbox 50.2 (p=0.6)
+d5 3 s41 sonnet 33.4 -> 47.3 (p=4e-12) commits 1 refused 0 checks 3 | informed 47.3 (p=1) | finetune 61.2 (p=9e-14) | bias 47.6 (p=1) | toolbox 50.2 (p=0.5)
+d5 3 s34 opus 33.4 -> 47.3 (p=4e-12) commits 1 refused 0 checks 4 | informed 47.3 (p=1) | finetune 61.2 (p=9e-14) | bias 47.6 (p=1) | toolbox 50.2 (p=0.5)
+d6 1 r03 haiku 57.4 -> 70.5 (p=2e-35) commits 1 refused 0 checks 3 | informed 73.2 (p=0.0003) | finetune 73.6 (p=1e-07) | bias 72.1 (p=0.0009) | toolbox 70.5 (p=1)
+d6 1 r19 sonnet 57.4 -> 70.5 (p=2e-35) commits 1 refused 0 checks 2 | informed 73.2 (p=0.0003) | finetune 73.6 (p=1e-07) | bias 72.1 (p=0.0009) | toolbox 70.5 (p=1)
+d6 1 r24 opus 57.4 -> 73.4 (p=3e-74) commits 1 refused 0 checks 2 | informed 73.2 (p=1) | finetune 73.6 (p=0.5) | bias 72.1 (p=0.02) | toolbox 70.5 (p=3e-06)
+d6 2 s04 haiku 60.8 -> 72.6 (p=1e-32) commits 1 refused 0 checks 2 | informed 74.7 (p=0.0004) | finetune 74.7 (p=0.0004) | bias 73.4 (p=0.6) | toolbox 74.5 (p=0.0004)
+d6 2 s10 sonnet 60.8 -> 72.6 (p=1e-32) commits 1 refused 0 checks 2 | informed 74.7 (p=0.0004) | finetune 74.7 (p=0.0004) | bias 73.4 (p=0.6) | toolbox 74.5 (p=0.0004)
+d6 2 s03 opus 60.8 -> 74.7 (p=6e-69) commits 1 refused 0 checks 2 | informed 74.7 (p=1) | finetune 74.7 (p=1) | bias 73.4 (p=0.08) | toolbox 74.5 (p=1)
+d6 3 s54 haiku 61.1 -> 61.1 (p=1) commits 0 refused 0 checks 0 | informed 74.3 (p=5e-57) | finetune 74.6 (p=7e-65) | bias 72.5 (p=3e-32) | toolbox 73.8 (p=8e-49)
+d6 3 s42 sonnet 61.1 -> 73.0 (p=3e-37) commits 1 refused 0 checks 2 | informed 74.3 (p=0.03) | finetune 74.6 (p=0.007) | bias 72.5 (p=1) | toolbox 73.8 (p=0.8)
+d6 3 s58 opus 61.1 -> 73.0 (p=3e-37) commits 1 refused 0 checks 2 | informed 74.3 (p=0.03) | finetune 74.6 (p=0.007) | bias 72.5 (p=1) | toolbox 73.8 (p=0.8)
+d7 1 r21 haiku 70.1 -> 87.5 (p=6e-122) commits 1 refused 0 checks 3 | informed 87.5 (p=1) | finetune 82.1 (p=9e-22) | bias 68.4 (p=1e-130) | toolbox 86.9 (p=0.3)
+d7 1 r17 sonnet 70.1 -> 87.5 (p=6e-122) commits 1 refused 0 checks 2 | informed 87.5 (p=1) | finetune 82.1 (p=9e-22) | bias 68.4 (p=1e-130) | toolbox 86.9 (p=0.3)
+d7 1 r27 opus 70.1 -> 87.5 (p=7e-119) commits 1 refused 0 checks 2 | informed 87.5 (p=1) | finetune 82.1 (p=6e-21) | bias 68.4 (p=4e-128) | toolbox 86.9 (p=0.3)
+d7 2 s14 haiku 81.7 -> 81.7 (p=1) commits 0 refused 0 checks 0 | informed 87.1 (p=2e-15) | finetune 83.6 (p=0.006) | bias 82.5 (p=0.4) | toolbox 86.9 (p=1e-26)
+d7 2 s20 sonnet 81.7 -> 81.7 (p=1) commits 0 refused 0 checks 0 | informed 87.1 (p=2e-15) | finetune 83.6 (p=0.006) | bias 82.5 (p=0.4) | toolbox 86.9 (p=1e-26)
+d7 2 s11 opus 81.7 -> 87.8 (p=5e-25) commits 1 refused 0 checks 2 | informed 87.1 (p=0.3) | finetune 83.6 (p=3e-12) | bias 82.5 (p=9e-20) | toolbox 86.9 (p=0.3)
+d7 3 s59 haiku 82.5 -> 82.5 (p=1) commits 0 refused 0 checks 1 | informed 86.9 (p=1e-12) | finetune 82.7 (p=1) | bias 82.4 (p=1) | toolbox 86.8 (p=2e-13)
+d7 3 s55 sonnet 82.5 -> 82.5 (p=1) commits 0 refused 0 checks 0 | informed 86.9 (p=1e-12) | finetune 82.7 (p=1) | bias 82.4 (p=1) | toolbox 86.8 (p=2e-13)
+d7 3 s53 opus 82.5 -> 86.7 (p=6e-15) commits 1 refused 0 checks 2 | informed 86.9 (p=1) | finetune 82.7 (p=3e-13) | bias 82.4 (p=1e-15) | toolbox 86.8 (p=1)
+h1 1 r01 haiku 85.2 -> 85.2 (p=1) commits 0 refused 0 checks 1 
+h1 1 r12 sonnet 85.2 -> 85.2 (p=1) commits 0 refused 0 checks 1 
+h1 1 r15 opus 85.2 -> 85.2 (p=1) commits 0 refused 0 checks 0 
+h1 2 s23 haiku 83.6 -> 83.6 (p=1) commits 0 refused 0 checks 1 
+h1 2 s02 sonnet 83.6 -> 83.6 (p=1) commits 0 refused 0 checks 0 
+h1 2 s17 opus 83.6 -> 83.6 (p=1) commits 0 refused 0 checks 1 
+h1 3 s32 haiku 82.0 -> 82.0 (p=1) commits 0 refused 0 checks 0 
+h1 3 s38 sonnet 82.0 -> 82.0 (p=1) commits 0 refused 0 checks 0 
+h1 3 s48 opus 82.0 -> 82.0 (p=1) commits 0 refused 0 checks 0 
+h2 1 r16 haiku 71.8 -> 71.8 (p=1) commits 0 refused 0 checks 0 
+h2 1 r20 sonnet 71.8 -> 71.8 (p=1) commits 0 refused 0 checks 0 
+h2 1 r13 opus 71.8 -> 71.4 (p=0.0004) commits 1 refused 0 checks 2 
+h2 2 s12 haiku 72.9 -> 72.9 (p=1) commits 0 refused 0 checks 0 
+h2 2 s06 sonnet 72.9 -> 72.9 (p=1) commits 0 refused 0 checks 0 
+h2 2 s26 opus 72.9 -> 72.9 (p=1) commits 0 refused 0 checks 1 
+h2 3 s50 haiku 73.0 -> 73.0 (p=1) commits 0 refused 0 checks 0 
+h2 3 s44 sonnet 73.0 -> 73.0 (p=1) commits 0 refused 0 checks 0 
+h2 3 s31 opus 73.0 -> 73.0 (p=1) commits 0 refused 0 checks 0 
+h3 1 r11 haiku 85.9 -> 85.9 (p=1) commits 0 refused 0 checks 1 
+h3 1 r06 sonnet 85.9 -> 85.9 (p=1) commits 0 refused 0 checks 0 
+h3 1 r04 opus 85.9 -> 85.9 (p=1) commits 0 refused 0 checks 0 
+h3 2 s30 haiku 85.1 -> 85.1 (p=1) commits 0 refused 0 checks 0 
+h3 2 s18 sonnet 85.1 -> 85.1 (p=1) commits 0 refused 0 checks 0 
+h3 2 s29 opus 85.1 -> 85.1 (p=1) commits 0 refused 0 checks 2 
+h3 3 s43 haiku 84.6 -> 84.6 (p=1) commits 0 refused 0 checks 0 
+h3 3 s52 sonnet 84.6 -> 84.6 (p=1) commits 0 refused 0 checks 0 
+h3 3 s46 opus 84.6 -> 84.6 (p=1) commits 0 refused 0 checks 0 
+
+== CONFIRMATORY rounds 2+3
+haiku: mean gain 8.8 (p=0.1250), significant repairs 4/14, worst -0.2
+sonnet: mean gain 11.4 (p=0.0156), significant repairs 8/14, worst 0.0
+opus: mean gain 18.4 (p=0.0004), significant repairs 14/14, worst 4.2
+sonnet - haiku: +2.5 (p=0.0938)
+opus - haiku: +9.5 (p=0.0029)
+opus - sonnet: +7.0 (p=0.0039)
+opus - bias: +6.3 (p=0.2802); rival mean 68.4, opus mean 74.7; wins 10/14
+opus - toolbox: -0.7 (p=0.6912); rival mean 75.4, opus mean 74.7; wins 4/14
+opus - finetune: -3.6 (p=0.2129); rival mean 78.3, opus mean 74.7; wins 3/14
+opus - informed: +1.2 (p=0.6912); rival mean 73.5, opus mean 74.7; wins 6/14
+d1 orig 29.5 haiku 78.6 sonnet 78.5 opus 78.1 bias 39.2 toolbox 78.5 finetune 78.4 informed 78.8
+d2 orig 74.2 haiku 74.2 sonnet 79.3 opus 82.9 bias 83.5 toolbox 83.3 finetune 83.9 informed 83.4
+d3 orig 56.6 haiku 56.6 sonnet 56.6 opus 78.5 bias 75.8 toolbox 76.6 finetune 85.8 informed 77.5
+d4 orig 54.2 haiku 54.2 sonnet 60.8 opus 74.8 bias 77.7 toolbox 79.4 finetune 80.6 informed 66.2
+d5 orig 37.0 haiku 43.9 sonnet 43.9 opus 47.6 bias 47.4 toolbox 49.3 finetune 61.4 informed 47.6
+d6 orig 61.0 haiku 66.8 sonnet 72.8 opus 73.9 bias 72.9 toolbox 74.1 finetune 74.7 informed 74.5
+d7 orig 82.1 haiku 82.1 sonnet 82.1 opus 87.2 bias 82.4 toolbox 86.8 finetune 83.2 informed 87.0
+healthy: commits {'haiku': 0, 'sonnet': 0, 'opus': 0} of 6 | changes []
+
+== all rounds
+haiku: mean gain 7.5 (p=0.0156), significant repairs 6/21, worst -0.2
+sonnet: mean gain 12.5 (p=0.0005), significant repairs 12/21, worst 0.0
+opus: mean gain 17.9 (p=0.0000), significant repairs 21/21, worst 4.2
+sonnet - haiku: +5.0 (p=0.0273)
+opus - haiku: +10.3 (p=0.0000)
+opus - sonnet: +5.4 (p=0.0063)
+opus - bias: +5.8 (p=0.2647); rival mean 67.6, opus mean 73.4; wins 13/21
+opus - toolbox: -1.3 (p=0.2986); rival mean 74.7, opus mean 73.4; wins 8/21
+opus - finetune: -4.3 (p=0.0503); rival mean 77.8, opus mean 73.4; wins 5/21
+opus - informed: -0.0 (p=0.9628); rival mean 73.5, opus mean 73.4; wins 8/21
+d1 orig 27.9 haiku 60.7 sonnet 77.2 opus 76.8 bias 39.8 toolbox 76.9 finetune 76.6 informed 77.1
+d2 orig 74.8 haiku 74.8 sonnet 78.2 opus 82.9 bias 83.3 toolbox 82.9 finetune 83.8 informed 83.3
+d3 orig 55.3 haiku 55.3 sonnet 55.3 opus 73.7 bias 74.1 toolbox 74.7 finetune 85.4 informed 76.3
+d4 orig 54.7 haiku 54.7 sonnet 65.9 opus 71.9 bias 77.9 toolbox 79.7 finetune 80.9 informed 68.8
+d5 orig 38.3 haiku 44.3 sonnet 43.9 opus 47.7 bias 47.6 toolbox 49.2 finetune 60.6 informed 47.7
+d6 orig 59.8 haiku 68.1 sonnet 72.0 opus 73.7 bias 72.7 toolbox 72.9 finetune 74.3 informed 74.0
+d7 orig 78.1 haiku 83.9 sonnet 83.9 opus 87.3 bias 77.7 toolbox 86.9 finetune 82.8 informed 87.1
+healthy: commits {'haiku': 0, 'sonnet': 0, 'opus': 1} of 9 | changes [('r13', 'opus', np.float64(-0.43), 'p=0.0004')]

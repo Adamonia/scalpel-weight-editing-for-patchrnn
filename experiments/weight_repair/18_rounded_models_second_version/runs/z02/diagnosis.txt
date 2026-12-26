@@ -1,0 +1,5 @@
+Defect: BatchNorm running statistics do not match the activations of the 5-bit weights.
+Evidence: diag accuracy 24.7%, 126 of 300 predictions in classes 8 and 41. From blocks.0.0 to the final bn2, channel means are shifted by about 0.3-0.6 std (rms) and variance ratios spread widely. No single layer explains it: re-estimating one BN gives at most 36%, all give 70%.
+Layers: all 52 BN layers; weights show no isolated outlier.
+Likely origin (inferred): per-tensor 5-bit weight quantization without BN recalibration.
+Change: running_mean and running_var of all BN layers set from label-free forward passes on the diag images; pruned channels kept. Weights untouched. Split-half validation: 75%/65%. Guard 27% to 76%.

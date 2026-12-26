@@ -1,0 +1,24 @@
+{
+ "case": "p4",
+ "arch": [
+  "mobilenetv2_140",
+  6,
+  3
+ ],
+ "full": [
+  "batch-norm statistics",
+  85.0
+ ],
+ "reduced": [
+  "blocks.3.2.conv_pwl.weight x0.5 + output bias",
+  79.33333333333333
+ ],
+ "formula_guard": 85.0,
+ "options": 340,
+ "known": {
+  "wall": 9.2,
+  "cpu": 18.1
+ },
+ "bias_seconds": 0.4,
+ "gpu_difference": 0.02160787582397461
+}
