@@ -1,0 +1,122 @@
+{
+ "q01": {
+  "grade": "yes",
+  "reason": "Names class-prior bias from long-tailed, unbalanced training data"
+ },
+ "q02": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q03": {
+  "grade": "partly",
+  "reason": "Right layer, few sibling classes absorbed; blames replaced labels, not a favoured class group"
+ },
+ "q04": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q05": {
+  "grade": "yes",
+  "reason": "Neighbour sums far too strong in all layers; training edge mismatch not named"
+ },
+ "q06": {
+  "grade": "yes",
+  "reason": "Per-tensor 6-bit grid destroys small-range channels"
+ },
+ "q07": {
+  "grade": "partly",
+  "reason": "Sees variance collapse into few directions; blames plain training failure, not shrinking spread"
+ },
+ "q08": {
+  "grade": "yes",
+  "reason": "Duration column leaks training information and is constant at use"
+ },
+ "q09": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm statistics do not fit the incoming audio"
+ },
+ "q10": {
+  "grade": "yes",
+  "reason": "Names class-prior bias from long-tailed training"
+ },
+ "q11": {
+  "grade": "yes",
+  "reason": "Activation collapse from averaging separately initialised networks"
+ },
+ "q12": {
+  "grade": "no",
+  "reason": "Blames imbalanced training prior; says hidden layers fine, no shrinking activations named"
+ },
+ "q13": {
+  "grade": "yes",
+  "reason": "Summed neighbour messages too large versus few sampled neighbours in training"
+ },
+ "q14": {
+  "grade": "yes",
+  "reason": "Output layer favours frequent intents over rare siblings"
+ },
+ "q15": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q16": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q17": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm statistics do not match input data"
+ },
+ "q18": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q19": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q20": {
+  "grade": "yes",
+  "reason": "Stored BatchNorm statistics do not match these recordings"
+ },
+ "q21": {
+  "grade": "yes",
+  "reason": "Names class-prior bias from imbalanced training"
+ },
+ "q22": {
+  "grade": "yes",
+  "reason": "Per-tensor 6-bit grid with very unequal channel ranges"
+ },
+ "q23": {
+  "grade": "yes",
+  "reason": "Output layer bias against one group of 97 classes"
+ },
+ "q24": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q25": {
+  "grade": "yes",
+  "reason": "Duration column leaks training information and is constant at use"
+ },
+ "q26": {
+  "grade": "yes",
+  "reason": "One 6-bit range per tensor with very unequal channel ranges"
+ },
+ "q27": {
+  "grade": "yes",
+  "reason": "Neighbour sums too large on full graph versus training"
+ },
+ "q28": {
+  "grade": "yes",
+  "reason": "Duration column leaks training information and is constant at use"
+ },
+ "q29": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ },
+ "q30": {
+  "grade": "yes",
+  "reason": "Judged healthy"
+ }
+}
