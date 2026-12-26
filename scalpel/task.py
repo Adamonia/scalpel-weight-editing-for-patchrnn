@@ -8,16 +8,19 @@ A task file is a Python file with two required functions and some optional ones:
     def load_data():
         '''Return a dict:
              'inputs': array or tensor of shape (N, ...), or a dict of such arrays (all with N rows)
-             'y':      int labels, shape (N,)
+             'y':      class numbers (N,), a 0/1 table (N, labels) for several labels, or numbers for regression
            optional:
              'part':   ints 0 (diag), 1 (guard), 2 (holdout), shape (N,); else a split stratified by class is made
              'counts': {parameter name: array of training counts, one value for each row}
              'class_names': list of str
+             'kind': 'class', 'labels' or 'number', if it cannot be seen from y (see scalpel/goals.py)
         '''
 
     # optional
     def forward(model, batch):      # default: model(**batch) for a dict, else model(batch)
-        return logits               # shape (B, n_classes)
+        return logits               # shape (B, n_classes); for two classes also (B,)
+    def score(y, output):           # any other task: one number for each sample, higher is better
+        return ...
     def describe(i):                # text shown by show_sample for row i
         return '...'
     def extra_metrics(y, logits):   # more metrics: {name: float}; usable as --guard-metric
@@ -36,6 +39,7 @@ import numpy as np
 import torch
 
 from .errors import ScalpelError
+from .int8 import make_editable
 
 
 class TaskError(ScalpelError):
@@ -100,7 +104,11 @@ class Task:
         m = self._in_dir(self.mod.load_model)
         if not isinstance(m, torch.nn.Module):
             raise TaskError('load_model() must return a torch.nn.Module.')
-        return m.eval()
+        for name, p in m.named_parameters():
+            if type(p) is not torch.nn.Parameter:                 # for example bitsandbytes or torchao
+                raise TaskError('The parameter %r is compressed or split by another library (%s). Load the model '
+                                'without it.' % (name, type(p).__name__))
+        return make_editable(m.eval())
 
     @property
     def data(self):
@@ -108,7 +116,6 @@ class Task:
             d = self._in_dir(self.mod.load_data)
             if 'inputs' not in d or 'y' not in d:
                 raise TaskError("load_data() must return a dict with 'inputs' and 'y'.")
-            d['y'] = np.asarray(d['y']).astype(np.int64)
             if _n_rows(d['inputs']) != len(d['y']):
                 raise TaskError("'inputs' and 'y' have a different number of rows.")
             d.setdefault('counts', {})
@@ -130,9 +137,15 @@ class Task:
             out = out.logits
         if isinstance(out, (tuple, list)):
             out = out[0]
-        if out.dim() != 2:
-            raise TaskError('The model must give logits of shape (batch, classes); got %s.' % (tuple(out.shape),))
         return out
+
+    @property
+    def has_score(self):
+        return hasattr(self.mod, 'score')
+
+    def score(self, y, out):
+        """The task function score(y, output): one number for each sample."""
+        return torch.as_tensor(self._in_dir(self.mod.score, y, out))
 
     def extra_metrics(self, y, logits):
         """Metrics from the optional task function extra_metrics(y, logits) -> {name: float}."""

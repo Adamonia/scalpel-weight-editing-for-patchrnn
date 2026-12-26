@@ -13,14 +13,15 @@ import sys
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog='scalpel', description='Weight-Space Programming of trained classifiers: '
+    ap = argparse.ArgumentParser(prog='scalpel', description='Weight-Space Programming of trained PyTorch models: '
                                  'an LLM agent or a person edits the weights directly, with a guard and a sealed holdout.')
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('init', help='Create a session for one model and one dataset.')
     p.add_argument('--run', required=True, help='New folder for the session.')
     p.add_argument('--task', required=True, help='Task file (see scalpel/task.py and examples/).')
     p.add_argument('--guard-metric', default=None,
-                   help='mcc (default), f1, acc, macro_f1, or a name from extra_metrics() of the task.')
+                   help='Classes and labels: mcc (default), acc, macro_f1; classes also f1; labels also micro_f1. '
+                        'Numbers: r2 (default), mae, rmse. Or a name from extra_metrics() of the task.')
     p.add_argument('--split', type=float, nargs=2, default=None, metavar=('DIAG', 'GUARD'),
                    help='Shares of diag and guard (default 0.3 0.2); the rest is the holdout. '
                         'Ignored if the task gives "part".')
@@ -59,7 +60,7 @@ def main(argv=None):
             s = Session.create(a.run, a.task, guard_metric=a.guard_metric, split=a.split, seed=a.seed,
                                device=a.device, batch_size=a.batch_size, max_commits=a.max_commits,
                                offline=not a.online)
-            print(json.dumps({'run': a.run, 'offline': s.cfg['offline'], 'n': s.n, 'classes': s.k,
+            print(json.dumps({'run': a.run, 'offline': s.cfg['offline'], 'kind': s.goal.kind, 'n': s.n, 'classes': s.k,
                               'guard_rule': s.cfg['guard_rule'], 'parts': s.part_sizes(), 'diag': s.metrics_of('original', 'diag'),
                               'guard': s.metrics_of('original', 'guard')}))
             return 0

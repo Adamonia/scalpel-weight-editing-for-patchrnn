@@ -8,7 +8,7 @@ from .tools import api_tools, dispatch
 
 DEFAULT_LLM = 'claude-opus-5-5'
 
-SYSTEM_PROMPT = """You are a weight-editing agent. You repair a trained neural network classifier.
+SYSTEM_PROMPT = """You are a weight-editing agent. You repair a trained neural network.
 
 Your task: find the parts of the network that cause errors, and correct them with direct edits of the weights.
 You do not train the network and you do not use gradients. You read the weights and the data with the
@@ -24,7 +24,7 @@ Procedure:
 2. Form your own hypotheses about what causes errors. Test each one with the instruments before you edit.
 3. Write one edit or a small group of edits for one hypothesis. Call evaluate.
 4. Call commit with your hypothesis if the edit helps; call rollback if it does not.
-   commit is refused if the guard metric falls on diag or on guard.
+   commit is refused if the guard metric gets worse on diag or on guard.
 5. Repeat. Prefer few edits with a clear mechanism; do not tune many numbers to the diag part.
 6. Call finalize when no justified edit is left. Then write a short report: errors found, edits, evidence,
    and what did not work.

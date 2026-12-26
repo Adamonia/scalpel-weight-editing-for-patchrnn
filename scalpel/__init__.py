@@ -1,4 +1,4 @@
-"""Scalpel: Weight-Space Programming of trained classifiers."""
+"""Scalpel: Weight-Space Programming of trained PyTorch models."""
 __version__ = '2.0.0'
 
 from .errors import ScalpelError  # noqa: E402,F401

@@ -1,16 +1,17 @@
 # Scalpel
 
-Scalpel is a tool for Weight-Space Programming (WSP) of trained classifiers. An LLM agent, or a person,
-reads diagnostics of a trained PyTorch model and writes new values directly into its weights. No gradient
-training is used. Scalpel works with any PyTorch classifier and any dataset: a short task file connects
-them to the tool.
+Scalpel is a tool for Weight-Space Programming (WSP) of trained models. An LLM agent, or a person, reads
+diagnostics of a trained PyTorch model and writes new values directly into its weights. No gradient training is
+used. A short task file connects your model and your data to the tool. Classification, several labels for each
+sample, regression and int8 models work directly; for other tasks, such as text generation or segmentation, you
+give a score function (see [Kinds of tasks](#kinds-of-tasks) and [Limits](#limits)).
 
 The safeguards are enforced by the tool, not left to the agent:
 
 - the test data are split into a **diag** part (the agent reads samples), a **guard** part (aggregate
   metrics only) and a sealed **holdout** part;
 - an edit is kept (`commit`) only if the guard rule holds on diag and on guard: by default the guard metric
-  (MCC, F1, accuracy, macro F1 or your own metric) must not fall; your task file can give its own rule;
+  (for example MCC, F1, accuracy, R², or your own metric) must not get worse; your task file can give its own rule;
 - the holdout part is read once, by `finalize`, and the session is then locked;
 - a session is **offline** by default: the tools refuse an agent that has internet access;
 - every tool call, edit, commit and rollback is written to a journal.
@@ -74,11 +75,12 @@ def load_data():                        # the test data only
     return {
         'inputs': d['x'],               # array (N, ...), or a dict of arrays, for example
                                         # {'input_ids': ..., 'attention_mask': ...}
-        'y': d['y'],                    # int labels (N,)
+        'y': d['y'],                    # class numbers (N,); see Kinds of tasks for other targets
         # optional:
         # 'part': ...                   # 0 diag, 1 guard, 2 holdout; else a split stratified by class is made
         # 'counts': {'embed.weight': c} # training count of each row of an embedding table
         # 'class_names': [...]
+        # 'kind': 'class'               # or 'labels' or 'number', if it cannot be seen from y
     }
 
 # optional
@@ -90,6 +92,8 @@ def extra_metrics(y, logits):           # your own metrics, reported everywhere;
     return {'recall_rare': ...}
 def guard(part, before, after):         # your own commit rule (see Guard rule)
     return True                         # or (False, 'reason')
+def score(y, output):                   # only for other tasks: one number for each sample, higher is better
+    return ...
 ```
 
 `inputs` can also be a list of strings (or other objects): then write a `forward` that tokenizes them.
@@ -104,13 +108,42 @@ Then:
 scalpel init --run runs/my --task my_task.py --guard-metric f1
 ```
 
+## Kinds of tasks
+
+Scalpel sees the kind from `y`, or from `'kind'` in `load_data()`.
+
+| Kind | `y` | Model output | Metrics (first: default guard metric) |
+|---|---|---|---|
+| `class` | Whole numbers from 0, shape (N,) | Logits (B, classes); for two classes also one logit (B,) or (B, 1) | `mcc`, `acc`, `f1`, `macro_f1` |
+| `labels` | Table of 0 and 1, shape (N, labels) | One logit for each label; above 0 means yes | `mcc`, `acc` (all labels right), `label_acc`, `macro_f1`, `micro_f1` |
+| `number` | Numbers, shape (N,) or (N, outputs) | The same shape | `r2`, `mae`, `rmse` (`mae` and `rmse` must not rise) |
+| `score` | Anything with N rows | Anything; `score(y, output)` gives one number for each sample | `score` (mean), higher is better |
+
+- If all regression targets are whole numbers, add `'kind': 'number'`; else they are read as classes.
+- A model with a sigmoid at the end is refused: return the values before the sigmoid in `forward`.
+- `per_class` needs classes or labels. `logit_shift_scan` works for all kinds except `score`.
+- `FINAL.json` has the McNemar test for classes and labels, and a paired bootstrap for all kinds.
+
+Example for text generation, with the token ids as `inputs` and as `y`:
+
+```python
+def score(y, logits):                   # mean log-likelihood of the next token
+    target = torch.as_tensor(y[:, 1:], device=logits.device)
+    return logits[:, :-1].log_softmax(-1).gather(-1, target[..., None]).mean((1, 2))
+```
+
+**Int8 models** of PyTorch (`torch.ao.quantization`, dynamic or static) need no change in the task file. Their
+weights appear as `weight` and `bias`. After an edit, the weight is rounded to the int8 steps of the layer, and values
+outside its range are cut. These models run on the CPU. `edited_model.pt` fits the original int8 model; load it with
+`torch.load(..., weights_only=False)`.
+
 Options of `init`: `--guard-metric` (default `mcc`), `--split DIAG GUARD` (default `0.3 0.2`; the rest is the
 holdout), `--seed` (default 0), `--device` (default `cuda` if available), `--batch-size` (default 64) and
 `--max-commits` (default: no limit) and `--online` (default: offline, see below). `init` checks the task file, the model and the data before it writes anything.
 
 ## Guard rule
 
-By default, `commit` is refused if the guard metric falls on diag or on guard. For two classes `f1` is the F1
+By default, `commit` is refused if the guard metric gets worse on diag or on guard. For two classes `f1` is the F1
 of class 1; for more classes `f1` and `macro_f1` are the same. A name from `extra_metrics()` can also be the
 guard metric.
 
@@ -186,12 +219,12 @@ or missing argument returns an error that lists the allowed arguments.
 | Kind | Tool | What it does |
 |---|---|---|
 | Read | `overview` | Parameter names and shapes (filter with `name_filter`), modules, classes, split sizes per class, guard rule, metrics. |
-| | `metrics`, `per_class` | Metrics of diag or guard; recall and confusion row of each class. |
-| | `list_errors`, `show_sample` | Misclassified diag samples; one diag sample with logits and description. |
+| | `metrics`, `per_class` | Metrics of diag or guard; recall and confusion row of each class, or recall and precision of each label. |
+| | `list_errors`, `show_sample` | Wrong diag samples (regression and score: the worst ones first); one diag sample with output and description. |
 | | `weight_read`, `weight_stats` | One parameter (statistics and a slice); short statistics of all parameters. |
 | | `row_stats` | Row norms of a 2-D parameter, grouped by training count. |
 | | `activation_stats` | Output statistics of one module on diag samples, with dead units. |
-| | `logit_shift_scan` | Diag metrics if a constant were added to one class logit. |
+| | `logit_shift_scan` | Diag metrics if a constant were added to one output. |
 | Edit | `edit_tensor` | Set, add or scale a slice of any parameter. The value is one number or a list with the shape of the slice. |
 | | `edit_rows` | Zero, scale, replace by the mean, or shrink by c/(c+k) rows of a 2-D parameter. |
 | | `edit_lowrank` | Replace a 2-D parameter by its best rank-r copy (SVD). |
@@ -208,7 +241,7 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 | `config.json` | Task file, split, guard metric, limits and the offline setting. |
 | `state.json` | Committed and pending edits, counters, lock. |
 | `journal.jsonl` | Each tool call with its arguments and result. |
-| `FINAL.json` | Holdout result: metrics before and after, McNemar test, paired bootstrap intervals and p-values, weight changes. |
+| `FINAL.json` | Holdout result: metrics before and after, tests with p-values (see Kinds of tasks), weight changes. |
 | `final_predictions.npz` | Holdout ids, labels, and logits of the original and the edited weights. |
 | `edited_model.pt` | State dict of the edited model, with the same keys as the original. |
 | `cache/` | Logits of diag and guard for each edit list. Scalpel makes them again if you delete the folder. |
@@ -227,6 +260,14 @@ Every edit is stored as JSON and replayed on the original weights, so a session 
 - `load_model()` must give the same weights every time. Scalpel stores a fingerprint of the weights at `init`
   and refuses to open the session if they change.
 
+## Limits
+
+- The model must be a `torch.nn.Module`. Models of scikit-learn, XGBoost, ONNX or TensorFlow do not work.
+- The model must fit into the memory of one device.
+- Compressed weights of other libraries (bitsandbytes, torchao, GPTQ files) and int8 LSTM layers cannot be edited.
+  Load such a model without the compression.
+- An edit can only repair what the weights can express. Not every defect has such a repair.
+
 ## Python use
 
 ```python
@@ -239,6 +280,7 @@ print(dispatch(s, 'overview'))
 
 ```
 python tests/test_session.py        # session rules, edits, undo, errors, guard rule (about 30 s; add --device cuda for a GPU)
+python tests/test_kinds.py          # all kinds of tasks and int8 models, with planted defects
 python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
 python tests/test_offline.py        # offline sessions; the network block is tested on Linux only
 ```

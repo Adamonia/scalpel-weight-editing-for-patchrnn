@@ -16,6 +16,7 @@ import numpy as np
 import torch
 
 from .errors import ScalpelError
+from .int8 import int8_layers
 
 
 class EditError(ScalpelError):
@@ -98,12 +99,17 @@ def apply(model, edit, counts_of):
         _apply(model, edit, counts_of)
     except (IndexError, RuntimeError, ValueError, KeyError) as exc:
         raise EditError('The edit cannot be applied: %s: %s' % (type(exc).__name__, exc))
+    for m in int8_layers(model):
+        m.sync()                                                 # rounds the edited weight to int8 steps
 
 
 @torch.no_grad()
 def _apply(model, edit, counts_of):
     op = edit.get('op')
     p = param(model, edit.get('name'))
+    if isinstance(p, torch.nn.Parameter) and not p.is_floating_point():
+        raise EditError('%r is stored as %s and cannot be edited. Load the model without this compression.'
+                        % (edit['name'], str(p.dtype).replace('torch.', '')))
     if op == 'tensor':
         idx = parse_index(edit.get('index'), p.shape)
         idx = tuple(i.to(p.device) if isinstance(i, torch.Tensor) else i for i in idx)

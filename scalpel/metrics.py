@@ -1,4 +1,4 @@
-"""Metrics and tests. Binary and multi-class classification."""
+"""Metrics and tests. The other kinds of tasks are in goals.py."""
 import math
 
 import numpy as np
@@ -83,6 +83,19 @@ def bootstrap_delta(y, pred_a, pred_b, k, metric, n_boot=10000, seed=12345):
     p = min(1.0, 2 * min((d <= 0).mean(), (d >= 0).mean()))
     return {'delta': round(base, 4), 'ci95': [round(float(np.percentile(d, 2.5)), 4),
                                               round(float(np.percentile(d, 97.5)), 4)],
+            'p_two_sided': round(max(p, 1.0 / n_boot), 5)}
+
+
+def bootstrap_mean(d, n_boot=10000, seed=12345):
+    """Paired bootstrap of the mean of d (one difference for each sample): 95 % interval and two-sided p."""
+    rng = np.random.default_rng(seed)
+    d = np.asarray(d, dtype=np.float64)
+    step = max(1, 20_000_000 // max(len(d), 1))
+    m = np.concatenate([d[rng.integers(0, len(d), (min(step, n_boot - a), len(d)))].mean(1)
+                        for a in range(0, n_boot, step)])
+    p = min(1.0, 2 * min((m <= 0).mean(), (m >= 0).mean()))
+    return {'delta': round(float(d.mean()), 5), 'ci95': [round(float(np.percentile(m, 2.5)), 5),
+                                                         round(float(np.percentile(m, 97.5)), 5)],
             'p_two_sided': round(max(p, 1.0 / n_boot), 5)}
 
 

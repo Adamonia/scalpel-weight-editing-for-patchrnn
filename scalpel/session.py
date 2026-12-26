@@ -19,12 +19,13 @@ import torch
 
 from . import edits as E
 from .errors import ScalpelError
-from .metrics import METRICS, bootstrap_delta, mcnemar, metrics
+from .goals import LOWER_IS_BETTER, make_goal
+from .int8 import int8_layers
 from .task import load_task
 
 DIAG, GUARD, HOLDOUT = 0, 1, 2
 PART_NAMES = {'diag': DIAG, 'guard': GUARD}
-DEFAULTS = {'guard_metric': 'mcc', 'split': (0.3, 0.2), 'seed': 0, 'batch_size': 64, 'max_commits': None}
+DEFAULTS = {'split': (0.3, 0.2), 'seed': 0, 'batch_size': 64, 'max_commits': None}
 
 __all__ = ['Session', 'ScalpelError', 'DIAG', 'GUARD', 'HOLDOUT', 'DEFAULTS']
 
@@ -50,7 +51,11 @@ def edits_key(edit_list):
 def fingerprint(model):
     """Cheap hash of all weights (shape, sum and sum of squares of each tensor), to see if load_model() changed."""
     h = hashlib.sha1()
-    for name, t in model.state_dict().items():
+    items = []
+    for name, t in model.state_dict().items():                   # int8 layers: a tuple of packed tensors
+        items += [(name, x) for x in (t if isinstance(t, tuple) else [t]) if isinstance(x, torch.Tensor)]
+    for name, t in items:
+        t = t.dequantize() if t.is_quantized else t
         s1 = s2 = 0.0
         for chunk in t.detach().reshape(-1).split(1 << 20):      # chunks: no full copy of a large tensor
             c = chunk.double()
@@ -68,7 +73,7 @@ class Session:
         if os.path.exists(os.path.join(run_dir, 'config.json')):
             raise ScalpelError('A session exists in %s. Use a new folder.' % run_dir)
         cfg = {'task': os.path.abspath(task_path),
-               'guard_metric': guard_metric or DEFAULTS['guard_metric'],
+               'guard_metric': guard_metric,
                'split': list(split or DEFAULTS['split']),
                'seed': DEFAULTS['seed'] if seed is None else seed,
                'device': device or ('cuda' if torch.cuda.is_available() else 'cpu'),
@@ -78,16 +83,22 @@ class Session:
             raise ScalpelError('split gives the shares of diag and guard; both > 0 and their sum < 1.')
         s = Session(run_dir, cfg=cfg)                 # loads the task, model and data; nothing written yet
         cfg['fingerprint'] = fingerprint(s.model)
+        cfg['device'] = str(s.device)
         probe = s.rows('diag')[:256]
-        names = set(s.score(s.y[probe], s.logits(s.model, probe)))
-        if cfg['guard_metric'] not in names:
-            raise ScalpelError('guard_metric must be one of %s.' % sorted(names))
-        cfg['guard_rule'] = 'task guard()' if s.task.custom_guard else 'metric %s must not fall' % cfg['guard_metric']
+        out = s.logits(s.model, probe, first=True)
+        if s.goal.kind == 'class':                                # the test data may not hold every class
+            cfg['classes'] = s.k = s.goal.k = out.shape[1]
+        cfg['guard_metric'] = g = guard_metric or s.goal.guard_metric
+        names = set(s.score(s.y[probe], out))
+        if g not in names:
+            raise ScalpelError('guard_metric must be one of %s.' % sorted(names - {'n'}))
+        cfg['guard_rule'] = 'task guard()' if s.task.custom_guard else \
+            'metric %s must not %s' % (g, 'rise' if g in LOWER_IS_BETTER else 'fall')
         made = not os.path.exists(run_dir)
         try:
             os.makedirs(run_dir, exist_ok=True)
             s._write_state()
-            s.log('session_created', {'task': cfg['task'], 'n': s.n, 'classes': s.k, 'parts': s.part_sizes(),
+            s.log('session_created', {'task': cfg['task'], 'kind': s.goal.kind, 'n': s.n, 'classes': s.k, 'parts': s.part_sizes(),
                                       'guard_rule': cfg['guard_rule'], 'offline': cfg['offline']})
             with open(s._p('config.json'), 'w', encoding='utf-8') as fp:       # written last: its presence marks a valid session
                 json.dump(cfg, fp, indent=1)
@@ -107,17 +118,20 @@ class Session:
         self.cfg = cfg
         self.task = load_task(cfg['task'])
         d = self.task.data
-        self.y = d['y']
+        self.goal = make_goal(d, self.task.has_score, cfg.get('classes'))
+        self.y, self.k = self.goal.y, self.goal.k                 # k: number of classes, else None
         self.n = len(self.y)
-        self.k = int(len(d.get('class_names', [])) or self.y.max() + 1)
         self.part = np.asarray(d['part'], dtype=np.int8) if 'part' in d else \
-            stratified_split(self.y, cfg['split'], cfg['seed'])
+            stratified_split(self.y if self.k else np.zeros(self.n), cfg['split'], cfg['seed'])
         if len(self.part) != self.n:
             raise ScalpelError("'part' and 'y' have a different number of rows.")
         self.device = torch.device(cfg['device'])
         # One model in memory. Edits change it in place; each applied edit keeps a CPU copy of the
         # parameter it changed, so it can be undone. No full copy of the model is made.
-        self.model = self.task.model().to(self.device).eval()
+        self.model = self.task.model()
+        if int8_layers(self.model):
+            self.device = torch.device('cpu')                     # PyTorch int8 layers run on the CPU only
+        self.model = self.model.to(self.device).eval()
         if 'fingerprint' in cfg and fingerprint(self.model) != cfg['fingerprint']:
             raise ScalpelError('load_model() gives other weights than when the session was made. '
                                'The task must load the same trained model every time.')
@@ -151,7 +165,7 @@ class Session:
 
     def part_sizes(self):
         return {name: {'n': int((self.part == v).sum()),
-                       'per_class': np.bincount(self.y[self.part == v], minlength=self.k).tolist()}
+                       **({'per_class': np.bincount(self.y[self.part == v], minlength=self.k).tolist()} if self.k else {})}
                 for name, v in (('diag', DIAG), ('guard', GUARD), ('holdout', HOLDOUT))}
 
     def counts_of(self, name):
@@ -159,7 +173,7 @@ class Session:
 
     def score(self, y, logits):
         """All metrics of one set of logits, with the extra metrics of the task."""
-        return {**metrics(y, logits.argmax(1), self.k), **self.task.extra_metrics(y, logits)}
+        return {**self.goal.metrics(y, logits), **self.task.extra_metrics(y, logits)}
 
     # ---------- models
     def edits(self, which):
@@ -221,13 +235,17 @@ class Session:
         return self.model_with(self.edits('committed'))
 
     @torch.no_grad()
-    def logits(self, model, idx):
+    def logits(self, model, idx, first=False):
+        """Output of the model for some rows: logits, numbers, or the scores of the task."""
         out = []
         bs = self.cfg['batch_size']
         for a in range(0, len(idx), bs):
             batch = _to(self.task.batch(idx[a:a + bs]), self.device)
-            out.append(self.task.forward(model, batch).float().cpu().numpy())
-        return np.concatenate(out) if out else np.zeros((0, self.k))
+            o = self.task.forward(model, batch)
+            if self.goal.kind == 'score':
+                o = self.task.score(self.y[idx[a:a + bs]], o)
+            out.append(o.detach().float().cpu())
+        return self.goal.output(torch.cat(out), first).numpy()
 
     def cached_logits(self, which, part):
         """Logits of 'original', 'committed' or 'working' weights on diag or guard, cached on disk.
@@ -266,15 +284,13 @@ class Session:
         for part in ('diag', 'guard'):
             y = self.y[self.rows(part)]
             la, lb = self.cached_logits('committed', part), self.cached_logits('working', part)
-            a, b = la.argmax(1), lb.argmax(1)
-            out[part] = {'before': self.score(y, la), 'after': self.score(y, lb),
-                         'n_fixed': int(((a != y) & (b == y)).sum()), 'n_broken': int(((a == y) & (b != y)).sum())}
+            out[part] = {'before': self.score(y, la), 'after': self.score(y, lb), **self.goal.compare(y, la, lb)}
         self.state['n_evaluations'] += 1
         self._write_state()
         return out
 
     def guard_check(self, ev):
-        """Default rule: the guard metric must not fall on diag or guard. A task guard() replaces it."""
+        """Default rule: the guard metric must not get worse on diag or guard. A task guard() replaces it."""
         custom = self.task.custom_guard
         for part in ('diag', 'guard'):
             before, after = ev[part]['before'], ev[part]['after']
@@ -285,9 +301,10 @@ class Session:
                     return 'Commit refused by the task guard on %s%s.' % (part, ': ' + why if why else '')
             else:
                 g = self.cfg['guard_metric']
-                if after[g] < before[g]:
-                    return 'Commit refused: %s on %s falls from %s to %s. Roll back or change the edit.' \
-                        % (g, part, before[g], after[g])
+                low = g in LOWER_IS_BETTER
+                if not (after[g] <= before[g] if low else after[g] >= before[g]):       # also refuses nan
+                    return 'Commit refused: %s on %s %s from %s to %s. Roll back or change the edit.' \
+                        % (g, part, 'rises' if low else 'falls', before[g], after[g])
         return None
 
     def commit(self, rationale, error_type=''):
@@ -322,19 +339,19 @@ class Session:
         y = self.y[idx]
         b_lg = self.logits(self.committed(), idx)
         a_lg = self.logits(self.model_with([]), idx)
-        a, b = a_lg.argmax(1), b_lg.argmax(1)
-        tested = [m for m in dict.fromkeys([self.cfg['guard_metric'], 'acc', 'f1']) if m in METRICS]
         res = {'note': note, 'n_commits': self.state['n_commits'], 'edits': self.state['committed'],
                'guard_rule': self.cfg.get('guard_rule'), 'offline': self.cfg.get('offline', False),
                'holdout': {'before': self.score(y, a_lg), 'after': self.score(y, b_lg),
-                           'mcnemar': mcnemar(y, a, b),
-                           'bootstrap': {m: bootstrap_delta(y, a, b, self.k, m, n_boot=n_boot) for m in tested}},
+                           **self.goal.final_test(y, a_lg, b_lg, self.cfg['guard_metric'], n_boot)},
                'weight_diff': self.weight_diff()}
         with open(self._p('FINAL.json'), 'w', encoding='utf-8') as fp:
             json.dump(res, fp, indent=1)
-        np.savez_compressed(self._p('final_predictions.npz'), ids=idx, y=y, logits_original=a_lg, logits_edited=b_lg)
-        torch.save({k: v.detach().cpu() for k, v in self.committed().state_dict().items()},
-                   self._p('edited_model.pt'))
+        np.savez_compressed(self._p('final_predictions.npz'), ids=idx, y=y if y.dtype != object else [], logits_original=a_lg, logits_edited=b_lg)
+        weights = self.committed().state_dict()                  # keeps the version numbers that int8 layers need
+        for k, v in weights.items():
+            if isinstance(v, torch.Tensor):
+                weights[k] = v.detach().cpu()
+        torch.save(weights, self._p('edited_model.pt'))
         self.state['locked'] = True
         self._write_state()
         return res

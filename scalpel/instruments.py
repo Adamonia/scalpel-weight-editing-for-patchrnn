@@ -4,7 +4,6 @@ import torch
 
 from . import edits as E
 from .errors import ScalpelError
-from .metrics import margin, metrics
 
 
 def _r(x, d=4):
@@ -21,7 +20,7 @@ def overview(s, name_filter=None, max_parameters=300):
     mods = [{'name': n, 'type': type(m).__name__} for n, m in s.model.named_modules() if n and not list(m.children())]
     return {'model': type(s.model).__name__, 'n_parameters': int(sum(p.numel() for p in s.model.parameters())),
             'parameters': params[:max_parameters], 'n_parameter_tensors_listed': len(params),
-            'leaf_modules': mods[:200], 'n_leaf_modules': len(mods), 'classes': s.k,
+            'leaf_modules': mods[:200], 'n_leaf_modules': len(mods), 'kind': s.goal.kind, 'classes': s.k,
             'class_names': s.task.data.get('class_names'),
             'parts': s.part_sizes(), 'guard_rule': s.cfg.get('guard_rule'), 'guard_metric': s.cfg['guard_metric'],
             'metrics': {p: {'original': s.metrics_of('original', p), 'committed': s.metrics_of('committed', p),
@@ -35,8 +34,18 @@ def get_metrics(s, part='diag'):
 
 def per_class(s, part='diag'):
     idx = s.rows(part)
-    y, pred = s.y[idx], s.cached_logits('working', part).argmax(1)
+    y, lg = s.y[idx], s.cached_logits('working', part)
     out = []
+    if s.goal.kind == 'labels':
+        for c in range(y.shape[1]):
+            t, p = y[:, c] == 1, lg[:, c] > 0
+            out.append({'label': c, 'n_yes': int(t.sum()), 'n_predicted_yes': int(p.sum()),
+                        'recall': _r(100 * p[t].mean() if t.any() else 0, 2),
+                        'precision': _r(100 * t[p].mean() if p.any() else 0, 2)})
+        return {'part': part, 'labels': out}
+    if s.goal.kind != 'class':
+        raise ScalpelError('per_class needs a task with classes or labels.')
+    pred = lg.argmax(1)
     for c in range(s.k):
         m = y == c
         out.append({'class': c, 'n': int(m.sum()), 'recall': _r(100 * (pred[m] == c).mean() if m.any() else 0, 2),
@@ -47,21 +56,23 @@ def per_class(s, part='diag'):
 def list_errors(s, true_class=None, pred_class=None, sort='confident', limit=20, offset=0):
     idx = s.rows('diag')
     lg = s.cached_logits('working', 'diag')
-    y, pred = s.y[idx], lg.argmax(1)
-    mg = margin(lg, y)
-    sel = np.where(pred != y)[0]
-    if true_class is not None:
-        sel = sel[y[sel] == true_class]
-    if pred_class is not None:
-        sel = sel[pred[sel] == pred_class]
-    order = np.argsort(mg[sel]) if sort == 'confident' else np.argsort(-mg[sel])
+    y = s.y[idx]
+    wrong, size = s.goal.order(y, lg)
+    sel = np.where(wrong)[0]
+    if true_class is not None or pred_class is not None:
+        if s.goal.kind != 'class':
+            raise ScalpelError('true_class and pred_class need a task with classes.')
+        pred = lg.argmax(1)
+        sel = sel[((y[sel] == true_class) | (true_class is None)) & ((pred[sel] == pred_class) | (pred_class is None))]
+    order = np.argsort(-size[sel]) if sort == 'confident' else np.argsort(size[sel])
     sel = sel[order][offset:offset + limit]
     rows = []
     for j in sel:
         d = s.task.describe(idx[j])
-        rows.append({'id': int(idx[j]), 'label': int(y[j]), 'pred': int(pred[j]), 'margin': _r(mg[j]),
-                     'preview': d[:160] if d else None})
-    return {'n_errors': int((pred != y).sum()), 'rows': rows}
+        size_name = {'class': 'margin', 'labels': 'margin', 'number': 'error'}.get(s.goal.kind)
+        size_info = {size_name: _r(size[j] if size_name == 'error' else -size[j])} if size_name else {}
+        rows.append({'id': int(idx[j]), **s.goal.show(y[j], lg[j]), **size_info, 'preview': d[:160] if d else None})
+    return {('n_errors' if s.goal.kind in ('class', 'labels') else 'n_samples'): int(wrong.sum()), 'rows': rows}
 
 
 def show_sample(s, id):
@@ -69,8 +80,8 @@ def show_sample(s, id):
         raise ScalpelError('Only diag samples can be shown.')
     lg = s.logits(s.working(), np.array([id]))[0]
     lg0 = s.logits(s.model_with([]), np.array([id]))[0]
-    return {'id': id, 'label': int(s.y[id]), 'logits': [_r(v) for v in lg], 'logits_original': [_r(v) for v in lg0],
-            'pred': int(lg.argmax()), 'description': s.task.describe(id)}
+    return {'id': id, **s.goal.show(s.y[id], lg), 'logits': [_r(v) for v in np.atleast_1d(lg)],
+            'logits_original': [_r(v) for v in np.atleast_1d(lg0)], 'description': s.task.describe(id)}
 
 
 def weight_read(s, name, index=None, max_values=50):
@@ -137,7 +148,7 @@ def activation_stats(s, module, max_samples=512):
         if isinstance(out, dict):
             out = next(iter(out.values()))           # Hugging Face outputs: first field
         o = out[0] if isinstance(out, (tuple, list)) else out
-        o = o.detach().double().reshape(-1, o.shape[-1])
+        o = (o.dequantize() if o.is_quantized else o).detach().double().reshape(-1, o.shape[-1])
         for k, v in (('n', torch.tensor(float(o.shape[0]))), ('s', o.sum(0)), ('ss', (o * o).sum(0)),
                      ('zero', (o == 0).sum(0).double()), ('mn', o.min(0).values), ('mx', o.max(0).values)):
             v = v.cpu()
@@ -168,13 +179,18 @@ def activation_stats(s, module, max_samples=512):
 
 
 def logit_shift_scan(s, class_index=1, shifts=(-2, -1, -0.5, -0.25, 0, 0.25, 0.5, 1, 2)):
-    """Diag metrics if a constant were added to the logit of one class (a decision-threshold scan). No weight change."""
+    """Diag metrics if a constant were added to one output (a decision-threshold scan). No weight change."""
+    if s.goal.kind == 'score':
+        raise ScalpelError('logit_shift_scan does not work with score(y, output).')
     lg = s.cached_logits('working', 'diag')
     y = s.y[s.rows('diag')]
     out = []
     for d in shifts:
         l2 = lg.copy()
-        l2[:, class_index] += d
-        m = metrics(y, l2.argmax(1), s.k)
-        out.append({'shift': d, **{k: m[k] for k in ('acc', 'f1', 'mcc')}})
+        if l2.ndim == 1:
+            l2 += d
+        else:
+            l2[:, class_index] += d
+        m = s.goal.metrics(y, l2)
+        out.append({'shift': d, **{k: m[k] for k in ('acc', 'f1', 'micro_f1', 'mcc', 'mae', 'rmse', 'r2') if k in m}})
     return {'class_index': class_index, 'scan': out}
