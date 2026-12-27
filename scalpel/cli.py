@@ -1,7 +1,7 @@
 """Command line.
 
   scalpel init  --run RUN --task TASK.py [--guard-metric NAME] [--split 0.3 0.2] [--seed 0] [--device cpu]
-                [--batch-size 64] [--max-commits N] [--online]
+                [--batch-size 64] [--max-commits N] [--online] [--allow-training]
   scalpel tools
   scalpel call  --run RUN TOOL ['{"json": "arguments"}']
   scalpel agent --run RUN [--llm MODEL_ID] [--max-turns N]
@@ -32,6 +32,8 @@ def main(argv=None):
     p.add_argument('--online', action='store_true',
                    help='Allow internet access. Default: offline, so only a program without internet can call '
                         "the tools (see 'scalpel run').")
+    p.add_argument('--allow-training', action='store_true',
+                   help='Allow gradient training with the tool finetune. Default: not allowed, only direct edits.')
     sub.add_parser('tools', help='List the tools.')
     p = sub.add_parser('call', help='Call one tool.')
     p.add_argument('--run', required=True)
@@ -59,8 +61,9 @@ def main(argv=None):
         if a.cmd == 'init':
             s = Session.create(a.run, a.task, guard_metric=a.guard_metric, split=a.split, seed=a.seed,
                                device=a.device, batch_size=a.batch_size, max_commits=a.max_commits,
-                               offline=not a.online)
-            print(json.dumps({'run': a.run, 'offline': s.cfg['offline'], 'kind': s.goal.kind, 'n': s.n, 'classes': s.k,
+                               offline=not a.online, training=a.allow_training)
+            print(json.dumps({'run': a.run, 'offline': s.cfg['offline'],
+                              'training_allowed': s.cfg['training'], 'kind': s.goal.kind, 'n': s.n, 'classes': s.k,
                               'guard_rule': s.cfg['guard_rule'], 'parts': s.part_sizes(), 'diag': s.metrics_of('original', 'diag'),
                               'guard': s.metrics_of('original', 'guard')}))
             return 0

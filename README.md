@@ -2,7 +2,8 @@
 
 Scalpel is a tool for Weight-Space Programming (WSP) of trained models. An LLM agent, or a person, reads
 diagnostics of a trained PyTorch model and writes new values directly into its weights. No gradient training is
-used. A short task file connects your model and your data to the tool. Classification, several labels for each
+used, unless you allow it (see [Training](#training-off-by-default)). A short task file connects your model and
+your data to the tool. Classification, several labels for each
 sample, regression and int8 models work directly; for other tasks, such as text generation or segmentation, you
 give a score function (see [Kinds of tasks](#kinds-of-tasks) and [Limits](#limits)).
 
@@ -14,6 +15,8 @@ The safeguards are enforced by the tool, not left to the agent:
   (for example MCC, F1, accuracy, R², or your own metric) must not get worse; your task file can give its own rule;
 - the holdout part is read once, by `finalize`, and the session is then locked;
 - a session is **offline** by default: the tools refuse an agent that has internet access;
+- **training** is off by default: no tool of Scalpel then trains the weights (see the limits in
+  [Training](#training-off-by-default));
 - every tool call, edit, commit and rollback is written to a journal.
 
 This branch (`tool`) holds the tool. The study that used it on security-patch classifiers, with all scripts
@@ -139,7 +142,8 @@ outside its range are cut. These models run on the CPU. `edited_model.pt` fits t
 
 Options of `init`: `--guard-metric` (default `mcc`), `--split DIAG GUARD` (default `0.3 0.2`; the rest is the
 holdout), `--seed` (default 0), `--device` (default `cuda` if available), `--batch-size` (default 64) and
-`--max-commits` (default: no limit) and `--online` (default: offline, see below). `init` checks the task file, the model and the data before it writes anything.
+`--max-commits` (default: no limit), `--online` (default: offline) and `--allow-training` (default: not allowed);
+the last two are described below. `init` checks the task file, the model and the data before it writes anything.
 
 ## Guard rule
 
@@ -211,6 +215,40 @@ Limits:
   Write, Edit, Glob, Grep) and no MCP servers. For another agent, switch off its hosted tools yourself.
 - The block stops an agent that leaves the task. It is not a sandbox against an attacker.
 
+## Training: off by default
+
+Scalpel is made for direct edits of the weights. In a new session the tool `finetune` is thus refused, and the
+built-in loop does not show it to the agent. You can allow it, for example to compare edits with training, or to let
+the agent choose the better way:
+
+```
+scalpel init --run runs/my --task my_task.py --allow-training
+scalpel call --run runs/my finetune
+scalpel call --run runs/my finetune '{"lrs": [1e-4, 3e-4], "epochs": 10, "name_filter": "classifier"}'
+```
+
+- `finetune` starts from the working model, with all committed and pending edits. It trains on the diag part only, once
+  for each learning rate (Adam, 5 epochs by default, batches of 32 samples, or of `--batch-size` if it is smaller).
+  Dropout is off, and the running statistics of batch normalization stay fixed.
+- The guard metric on the guard part selects the best result. If this result is better than before, it becomes pending
+  edits. If not, nothing is changed.
+- The result has no special rights: `evaluate`, `commit` with the guard rule, and `rollback` treat it as any other
+  edit. The holdout part stays sealed.
+- The loss follows the kind of the task: cross-entropy (`class`), binary cross-entropy (`labels`), squared error
+  (`number`) or the negative mean score (`score`; PyTorch must be able to differentiate your `score`).
+- `name_filter` trains only the parameters whose name contains the text.
+- `config.json`, `FINAL.json`, `overview` and the journal record if training was allowed; `FINAL.json` also has the
+  number of `finetune` calls. In Python: `Session.create(..., training=True)`.
+
+Limits:
+
+- Int8 models and float16 weights cannot be trained.
+- Each learning rate is one more look at the guard part. After many learning rates and calls the guard metric can be
+  too optimistic; the holdout result is not affected.
+- The setting controls the tools of Scalpel. An agent with its own shell could train a copy of the model outside
+  Scalpel and write the result with `edit_tensor`. If this must not happen, say so in the task of the agent and read
+  its log, or use `scalpel agent`: its model has only the tools below.
+
 ## Tools
 
 `scalpel tools` prints each tool with its arguments (`*` = required) and a description. A call with an unknown
@@ -230,20 +268,23 @@ or missing argument returns an error that lists the allowed arguments.
 | | `edit_lowrank` | Replace a 2-D parameter by its best rank-r copy (SVD). |
 | | `edit_vector` | One value for each entry of one dimension, for example one factor for each channel. Works on buffers too, for example batch-norm statistics. |
 | | `edit_layers` | A list of edits over many layers in one step. If one edit is wrong, none is kept. |
+| Train | `finetune` | Gradient training on diag, only if the session allows it (see [Training](#training-off-by-default)). |
 | Control | `evaluate`, `commit`, `rollback`, `finalize` | Test pending edits; keep them (guard rule); remove them; holdout test. |
 
-Every edit is stored as JSON and replayed on the original weights, so a session can always be reloaded.
+Every edit is stored as JSON and replayed on the original weights, so a session can always be reloaded. The weights
+from `finetune` are files in the folder `trained/` of the session.
 
 ## Files of a session folder
 
 | File | Content |
 |---|---|
-| `config.json` | Task file, split, guard metric, limits and the offline setting. |
+| `config.json` | Task file, split, guard metric, limits, and the settings for internet access and training. |
 | `state.json` | Committed and pending edits, counters, lock. |
 | `journal.jsonl` | Each tool call with its arguments and result. |
 | `FINAL.json` | Holdout result: metrics before and after, tests with p-values (see Kinds of tasks), weight changes. |
 | `final_predictions.npz` | Holdout ids, labels, and logits of the original and the edited weights. |
 | `edited_model.pt` | State dict of the edited model, with the same keys as the original. |
+| `trained/` | Weights from `finetune`, one file for each changed parameter of each call. Do not delete it: committed edits need it. |
 | `cache/` | Logits of diag and guard for each edit list. Scalpel makes them again if you delete the folder. |
 | `transcript.jsonl` | Messages of the built-in agent loop. |
 
@@ -282,6 +323,7 @@ print(dispatch(s, 'overview'))
 python tests/test_session.py        # session rules, edits, undo, errors, guard rule (about 30 s; add --device cuda for a GPU)
 python tests/test_kinds.py          # all kinds of tasks and int8 models, with planted defects
 python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
+python tests/test_training.py       # training off by default; pending, exact undo, reload if allowed (add --device cuda for a GPU)
 python tests/test_offline.py        # offline sessions; the network block is tested on Linux only
 ```
 

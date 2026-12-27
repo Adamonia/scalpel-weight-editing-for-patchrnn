@@ -4,6 +4,7 @@ Run folder:
   config.json       task file, split, guard rule, limits
   state.json        committed edits, pending edits, counters, locked flag
   journal.jsonl     every tool call with its arguments and result
+  trained/          weights from finetune (only if training is allowed)
   cache/            logits of diag and guard for each edit list (can be deleted at any time)
   FINAL.json        holdout result (written by finalize; the session is then locked)
   final_predictions.npz, edited_model.pt
@@ -68,7 +69,7 @@ def fingerprint(model):
 class Session:
     @staticmethod
     def create(run_dir, task_path, guard_metric=None, split=None, seed=None, device=None,
-               batch_size=None, max_commits=None, offline=True):
+               batch_size=None, max_commits=None, offline=True, training=False):
         """Load and check everything first; write the run folder only if all checks pass."""
         if os.path.exists(os.path.join(run_dir, 'config.json')):
             raise ScalpelError('A session exists in %s. Use a new folder.' % run_dir)
@@ -78,7 +79,8 @@ class Session:
                'seed': DEFAULTS['seed'] if seed is None else seed,
                'device': device or ('cuda' if torch.cuda.is_available() else 'cpu'),
                'batch_size': batch_size or DEFAULTS['batch_size'],
-               'max_commits': max_commits, 'offline': bool(offline), 'created': time.time()}
+               'max_commits': max_commits, 'offline': bool(offline), 'training': bool(training),
+               'created': time.time()}
         if sum(cfg['split']) >= 1 or min(cfg['split']) <= 0:
             raise ScalpelError('split gives the shares of diag and guard; both > 0 and their sum < 1.')
         s = Session(run_dir, cfg=cfg)                 # loads the task, model and data; nothing written yet
@@ -99,7 +101,7 @@ class Session:
             os.makedirs(run_dir, exist_ok=True)
             s._write_state()
             s.log('session_created', {'task': cfg['task'], 'kind': s.goal.kind, 'n': s.n, 'classes': s.k, 'parts': s.part_sizes(),
-                                      'guard_rule': cfg['guard_rule'], 'offline': cfg['offline']})
+                                      'guard_rule': cfg['guard_rule'], 'offline': cfg['offline'], 'training': cfg['training']})
             with open(s._p('config.json'), 'w', encoding='utf-8') as fp:       # written last: its presence marks a valid session
                 json.dump(cfg, fp, indent=1)
         except Exception:
@@ -185,8 +187,9 @@ class Session:
         p = E.param(self.model, edit.get('name'))
         idx = E.region(self.model, edit, self.counts_of)      # only the part that the edit can change
         before = p.detach()[idx].cpu().clone()
+        on_disk = {**edit, 'file': self._p(edit['file'])} if edit.get('op') == 'trained' else edit
         try:
-            E.apply(self.model, edit, self.counts_of)
+            E.apply(self.model, on_disk, self.counts_of)
         except Exception:
             with torch.no_grad():
                 p[idx] = before.to(p.device)
@@ -234,14 +237,16 @@ class Session:
     def committed(self):
         return self.model_with(self.edits('committed'))
 
+    def batch(self, idx):
+        return _to(self.task.batch(idx), self.device)
+
     @torch.no_grad()
     def logits(self, model, idx, first=False):
         """Output of the model for some rows: logits, numbers, or the scores of the task."""
         out = []
         bs = self.cfg['batch_size']
         for a in range(0, len(idx), bs):
-            batch = _to(self.task.batch(idx[a:a + bs]), self.device)
-            o = self.task.forward(model, batch)
+            o = self.task.forward(model, self.batch(idx[a:a + bs]))
             if self.goal.kind == 'score':
                 o = self.task.score(self.y[idx[a:a + bs]], o)
             out.append(o.detach().float().cpu())
@@ -326,10 +331,12 @@ class Session:
 
     def rollback(self):
         self.check_open()
-        n = len(self.state['pending'])
-        self.state['pending'] = []
+        removed, self.state['pending'] = self.state['pending'], []
         self._write_state()
-        return {'pending_edits_removed': n}
+        for e in removed:
+            if e['op'] == 'trained' and os.path.exists(self._p(e['file'])):
+                os.remove(self._p(e['file']))
+        return {'pending_edits_removed': len(removed)}
 
     def finalize(self, note='', n_boot=10000):
         self.check_open()
@@ -341,6 +348,7 @@ class Session:
         a_lg = self.logits(self.model_with([]), idx)
         res = {'note': note, 'n_commits': self.state['n_commits'], 'edits': self.state['committed'],
                'guard_rule': self.cfg.get('guard_rule'), 'offline': self.cfg.get('offline', False),
+               'training_allowed': self.cfg.get('training', False), 'n_trainings': self.state.get('n_trainings', 0),
                'holdout': {'before': self.score(y, a_lg), 'after': self.score(y, b_lg),
                            **self.goal.final_test(y, a_lg, b_lg, self.cfg['guard_metric'], n_boot)},
                'weight_diff': self.weight_diff()}
@@ -358,9 +366,11 @@ class Session:
 
     def weight_diff(self):
         out = []
+        names = sorted({e['name'] for e in self.state['committed']})
+        m = self.model_with([])                                  # one undo for all parameters, not one for each
+        original = {name: E.param(m, name).detach().cpu().clone() for name in names}
         m = self.committed()
-        for name in sorted({e['name'] for e in self.state['committed']}):
-            w0 = self.original_param(name)
+        for name, w0 in original.items():
             d = E.param(m, name).detach().float().cpu() - w0.float()
             n = int((d != 0).sum())
             if n:

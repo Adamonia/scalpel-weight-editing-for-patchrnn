@@ -8,6 +8,10 @@ from .tools import api_tools, dispatch
 
 DEFAULT_LLM = 'claude-opus-5-5'
 
+NO_TRAINING = 'You do not train the network and you do not use gradients.'
+TRAINING = ('Training is allowed too: finetune trains the network with gradients on the diag part. Its result is a '
+            'pending edit. Test it in the same way as your own edits, and keep what works better on guard.')
+
 SYSTEM_PROMPT = """You are a weight-editing agent. You repair a trained neural network.
 
 Your task: find the parts of the network that cause errors, and correct them with direct edits of the weights.
@@ -46,8 +50,9 @@ def run_agent(run_dir, llm=None, max_turns=60, client=None, max_tokens=8000, sys
     if client is None:
         import anthropic
         client = anthropic.Anthropic()
-    system = system_prompt or SYSTEM_PROMPT
     s = Session(run_dir)
+    training = s.cfg.get('training', False)
+    system = system_prompt or (SYSTEM_PROMPT.replace(NO_TRAINING, TRAINING) if training else SYSTEM_PROMPT)
     s.log('agent_start', {'llm': llm, 'max_turns': max_turns})
     transcript = os.path.join(run_dir, 'transcript.jsonl')
     messages = [{'role': 'user', 'content': KICKOFF}]
@@ -61,7 +66,7 @@ def run_agent(run_dir, llm=None, max_turns=60, client=None, max_tokens=8000, sys
     nudges, turn = 0, -1
     for turn in range(max_turns):
         resp = client.messages.create(model=llm, max_tokens=max_tokens, system=system,
-                                      tools=api_tools(), messages=messages)
+                                      tools=api_tools(training), messages=messages)
         messages.append({'role': 'assistant', 'content': resp.content})
         record('assistant', [_dump(b) for b in resp.content])
         if verbose:

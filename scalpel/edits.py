@@ -4,6 +4,7 @@
     {"op": "rows",   "name": P, "select": {...}, "mode": "zero"|"scale"|"mean"|"shrink", "value": v}
     {"op": "lowrank", "name": P, "rank": r}            (or "rho": fraction of the full rank)
     {"op": "vector", "name": P, "axis": d, "mode": "set"|"add"|"scale", "values": [...]}
+    {"op": "trained", "name": P, "file": F}             (made only by finetune; see scalpel/training.py)
 
 vector: one value for each entry of dimension d, for example one factor for each channel or each neuron. It also
 works on buffers, for example the running mean and variance of a batch normalization layer.
@@ -12,6 +13,8 @@ value (tensor): a number, or a nested list with the shape of the indexed region.
 index: one entry for each dimension: an int, a list of ints, {"range": [a, b]} or null (all).
 select (rows): {"ids": [...]}, {"count_max": k}, {"count_min": k}, or {} (all rows). Counts come from the task.
 """
+import os
+
 import numpy as np
 import torch
 
@@ -84,7 +87,7 @@ def region(model, edit, counts_of):
     if op == 'rows' and p.dim() == 2 and (edit.get('select') or {}):
         ids = select_rows(edit, p.shape[0], counts_of(edit['name']))
         return (torch.as_tensor(ids, device=p.device),)
-    return (slice(None),)
+    return (Ellipsis,)                                           # also for a parameter that is one number
 
 
 def _need_value(edit):
@@ -182,5 +185,9 @@ def _apply(model, edit, counts_of):
             p.copy_(v.expand_as(p))
         else:
             raise EditError('mode must be set, add or scale.')
+    elif op == 'trained':
+        if not os.path.exists(edit['file']):
+            raise EditError('The file with the trained weights is missing: %s' % edit['file'])
+        p.copy_(torch.load(edit['file'], map_location=p.device, weights_only=True))
     else:
         raise EditError('op must be tensor, rows, lowrank or vector.')

@@ -2,6 +2,7 @@
 from . import instruments as I
 from .errors import ScalpelError
 from .offline import OFFLINE_ERROR, is_offline
+from .training import finetune
 
 _PART = {'type': 'string', 'enum': ['diag', 'guard'], 'description': 'Data part. Default diag.'}
 _INDEX = {'type': 'array', 'description': 'One entry for each dimension: int, list of ints, {"range":[a,b]} or null (all).',
@@ -48,6 +49,17 @@ def _edit_vector(s, name, values, axis=0, mode='scale'):
 
 
 def _edit_layers(s, edits):
+    if any(e.get('op') == 'trained' for e in edits):
+        raise ScalpelError('Only finetune can make an edit with trained weights.')
+    return _add_all(s, edits)
+
+
+def _finetune(s, lrs=None, epochs=None, name_filter=None):
+    edits, info = finetune(s, lrs, epochs, name_filter)
+    return {**info, **(_add_all(s, edits) if edits else {})}
+
+
+def _add_all(s, edits):
     """All edits or none: a wrong edit removes the earlier ones of the same call."""
     start = len(s.state['pending'])
     n = 0
@@ -105,6 +117,12 @@ TOOLS = [
           'EDIT. One coordinated edit over many layers: a list of edit objects (tensor, rows, lowrank, vector), '
           'applied in order. If one is wrong, none is kept.',
           {'edits': {'type': 'array', 'items': {'type': 'object'}}}, ['edits']),
+    _spec('finetune', _finetune,
+          'TRAINING, only in a session that allows it. Train the working model with gradients on diag, once for each '
+          'learning rate. The best result on guard becomes pending edits, if it is better than before.',
+          {'lrs': {**_NUMBERS, 'description': 'Learning rates to try. Default 1e-5, 1e-4, 1e-3.'},
+           'epochs': {'type': 'integer', 'description': 'Default 5.'},
+           'name_filter': {'type': 'string', 'description': 'Train only parameters whose name contains this text.'}}),
     _spec('evaluate', lambda s: s.evaluate(), 'Effect of the pending edits on diag and guard.'),
     _spec('commit', lambda s, rationale, error_type='': s.commit(rationale, error_type),
           'Accept the pending edits. Refused if the guard metric gets worse on diag or guard. Give your hypothesis.',
@@ -149,5 +167,7 @@ def usage(t):
     return ', '.join(('%s*' % k) if k in req else k for k in props) or '-'
 
 
-def api_tools():
-    return [{'name': t['name'], 'description': t['description'], 'input_schema': t['input_schema']} for t in TOOLS]
+def api_tools(training=False):
+    """Tools for the agent loop. finetune is offered only if the session allows training."""
+    return [{'name': t['name'], 'description': t['description'], 'input_schema': t['input_schema']} for t in TOOLS
+            if training or t['name'] != 'finetune']
