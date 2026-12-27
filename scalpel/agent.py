@@ -51,8 +51,8 @@ def run_agent(run_dir, llm=None, max_turns=60, client=None, max_tokens=8000, sys
         import anthropic
         client = anthropic.Anthropic()
     s = Session(run_dir)
-    training = s.cfg.get('training', False)
-    system = system_prompt or (SYSTEM_PROMPT.replace(NO_TRAINING, TRAINING) if training else SYSTEM_PROMPT)
+    allowed = s.cfg.get('allow_finetune', False)
+    system = system_prompt or (SYSTEM_PROMPT.replace(NO_TRAINING, TRAINING) if allowed else SYSTEM_PROMPT)
     s.log('agent_start', {'llm': llm, 'max_turns': max_turns})
     transcript = os.path.join(run_dir, 'transcript.jsonl')
     messages = [{'role': 'user', 'content': KICKOFF}]
@@ -66,7 +66,7 @@ def run_agent(run_dir, llm=None, max_turns=60, client=None, max_tokens=8000, sys
     nudges, turn = 0, -1
     for turn in range(max_turns):
         resp = client.messages.create(model=llm, max_tokens=max_tokens, system=system,
-                                      tools=api_tools(training), messages=messages)
+                                      tools=api_tools(allowed), messages=messages)
         messages.append({'role': 'assistant', 'content': resp.content})
         record('assistant', [_dump(b) for b in resp.content])
         if verbose:

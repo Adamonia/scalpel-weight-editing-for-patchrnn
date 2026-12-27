@@ -23,7 +23,7 @@ def overview(s, name_filter=None, max_parameters=300):
             'leaf_modules': mods[:200], 'n_leaf_modules': len(mods), 'kind': s.goal.kind, 'classes': s.k,
             'class_names': s.task.data.get('class_names'),
             'parts': s.part_sizes(), 'guard_rule': s.cfg.get('guard_rule'), 'guard_metric': s.cfg['guard_metric'],
-            'training_allowed': s.cfg.get('training', False),
+            'allow_finetune': s.cfg.get('allow_finetune', False),
             'metrics': {p: {'original': s.metrics_of('original', p), 'committed': s.metrics_of('committed', p),
                             'working': s.metrics_of('working', p)} for p in ('diag', 'guard')},
             'committed_edits': len(s.state['committed']), 'pending_edits': len(s.state['pending'])}

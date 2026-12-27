@@ -1,5 +1,5 @@
-"""Tests of the training setting: forbidden by default, allowed with --allow-training.
-Run: python tests/test_training.py [--device cuda]   (about 40 seconds on a CPU)
+"""Tests of the fine-tuning setting: forbidden by default, allowed with --allow-finetune.
+Run: python tests/test_finetune.py [--device cuda]   (about 40 seconds on a CPU)
 """
 import json
 import os
@@ -58,9 +58,9 @@ KINDS = {
 }
 
 
-def session(name, task=TASK, training=True, **kw):
+def session(name, task=TASK, allow_finetune=True, **kw):
     return Session.create(os.path.join(TMP, name.replace(' ', '_')), task, device=DEVICE, offline=False,
-                          training=training, **kw)
+                          allow_finetune=allow_finetune, **kw)
 
 
 def kind(name, code):
@@ -86,7 +86,7 @@ def cli(*args):
 def not_allowed():
     """1. Default: no training, not by the tool, not by an edit that names a file, not in the agent loop."""
     run = os.path.join(TMP, 'default')
-    assert cli('init', '--run', run, '--task', TASK, '--device', DEVICE, '--online')['training_allowed'] is False
+    assert cli('init', '--run', run, '--task', TASK, '--device', DEVICE, '--online')['allow_finetune'] is False
     assert 'not allowed' in cli('call', '--run', run, 'finetune')['error']
     s = Session(run)
     w = weights(s)
@@ -99,17 +99,17 @@ def not_allowed():
     assert os.path.exists(s._p('config.json')) and os.path.exists(s._p('mine.pt'))
     s.working()
     assert same(w, weights(s)) and s.state['pending'] == [] and not os.path.exists(s._p('trained'))
-    assert dispatch(s, 'overview')['training_allowed'] is False
+    assert dispatch(s, 'overview')['allow_finetune'] is False
     assert 'finetune' not in {t['name'] for t in api_tools()}
     f = dispatch(s, 'finalize')
-    assert f['training_allowed'] is False and f['n_trainings'] == 0
+    assert f['allow_finetune'] is False and f['n_finetunes'] == 0
     print('ok 1: training is not allowed by default')
 
 
 def allowed():
     """2. Allowed: the result is pending, can be rolled back exactly, replays after a reload, and is recorded."""
     run = os.path.join(TMP, 'allowed')
-    assert cli('init', '--run', run, '--task', TASK, '--device', DEVICE, '--online', '--allow-training')['training_allowed'] is True
+    assert cli('init', '--run', run, '--task', TASK, '--device', DEVICE, '--online', '--allow-finetune')['allow_finetune'] is True
     s = Session(run)
     w, flags = weights(s), [p.requires_grad for p in s.model.parameters()]
     dispatch(s, 'edit_tensor', {'name': 'head.bias', 'value': 0.1, 'mode': 'add', 'index': [1]})
@@ -130,7 +130,7 @@ def allowed():
     s2 = Session(moved)
     assert s2.logits(s2.committed(), s2.rows('guard')).tolist() == s.logits(s.committed(), s.rows('guard')).tolist()
     f = dispatch(s2, 'finalize')
-    assert f['training_allowed'] is True and f['n_trainings'] == 2 and len(f['weight_diff']) == len(w)
+    assert f['allow_finetune'] is True and f['n_finetunes'] == 2 and len(f['weight_diff']) == len(w)
     assert f['holdout']['after']['mcc'] > f['holdout']['before']['mcc']
     saved = torch.load(os.path.join(moved, 'edited_model.pt'), weights_only=True)
     s.committed()
@@ -147,7 +147,7 @@ def no_gain():
     assert 'Nothing was changed' in r['result'] and s.state['pending'] == [], r
     for args in [{'lrs': [-1]}, {'epochs': 0}, {'name_filter': 'no such name'}]:
         assert 'error' in dispatch(s, 'finetune', args), args
-    assert same(w, weights(s)) and s.state['n_trainings'] == 1
+    assert same(w, weights(s)) and s.state['n_finetunes'] == 1
     print('ok 3: no gain on guard: nothing is changed')
 
 
@@ -207,16 +207,16 @@ def load_data(): return {'inputs': X, 'y': (X[:, -1] > 0).astype(int)}
 def agent_loop():
     """6. The prompt and the tools of the built-in loop follow the setting."""
     assert SYSTEM_PROMPT.count(NO_TRAINING) == 1
-    for training in (False, True):
+    for allowed in (False, True):
         seen = {}
 
         def create(**kw):
             seen.update(kw)
             return NS(stop_reason='refusal', content=[])
-        s = session('loop_%s' % training, training=training)
+        s = session('loop_%s' % allowed, allow_finetune=allowed)
         run_agent(s.dir, llm='scripted', client=NS(messages=NS(create=create)), verbose=False)
-        assert ('finetune' in {t['name'] for t in seen['tools']}) is training
-        assert (TRAINING in seen['system'], NO_TRAINING in seen['system']) == (training, not training)
+        assert ('finetune' in {t['name'] for t in seen['tools']}) is allowed
+        assert (TRAINING in seen['system'], NO_TRAINING in seen['system']) == (allowed, not allowed)
     print('ok 6: the agent loop offers training only if it is allowed')
 
 

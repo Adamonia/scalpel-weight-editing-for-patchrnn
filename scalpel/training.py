@@ -1,4 +1,4 @@
-"""Gradient training inside a session. It is forbidden by default; 'scalpel init --allow-training' allows it.
+"""Gradient training inside a session. It is forbidden by default; 'scalpel init --allow-finetune' allows it.
 
 The model is trained on the diag part only. Each learning rate gives one candidate, and the guard metric on the guard
 part selects one of them. The result is a list of pending edits, so evaluate, commit and rollback treat it in the same
@@ -15,7 +15,7 @@ from .goals import LOWER_IS_BETTER
 from .int8 import int8_layers
 
 NOT_ALLOWED = ("Training is not allowed in this session (default): change the weights with the edit tools. "
-               "The person who makes the session can allow it with 'scalpel init --allow-training'.")
+               "The person who makes the session can allow it with 'scalpel init --allow-finetune'.")
 LRS, EPOCHS, BATCH = (1e-5, 1e-4, 1e-3), 5, 32
 FOLDER = 'trained'
 
@@ -56,7 +56,7 @@ def _train(s, params, lr, epochs):
 def finetune(s, lrs=None, epochs=None, name_filter=None):
     """Returns (edits, info). The weights of the session are the same before and after this call."""
     s.check_open()
-    if not s.cfg.get('training'):
+    if not s.cfg.get('allow_finetune'):
         raise ScalpelError(NOT_ALLOWED)
     lrs, epochs = [float(x) for x in (lrs or LRS)], EPOCHS if epochs is None else int(epochs)
     if min(lrs) <= 0 or epochs < 1:
@@ -94,7 +94,7 @@ def finetune(s, lrs=None, epochs=None, name_filter=None):
         for p, flag in flags:
             p.requires_grad_(flag)
             p.grad = None
-    s.state['n_trainings'] = k = s.state.get('n_trainings', 0) + 1
+    s.state['n_finetunes'] = k = s.state.get('n_finetunes', 0) + 1
     s._write_state()
     info = {'metric': metric, 'epochs': epochs, 'guard_before': before, 'tried': tried}
     if kept is None:

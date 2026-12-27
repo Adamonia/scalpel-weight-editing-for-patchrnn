@@ -167,7 +167,7 @@ def usage(t):
     return ', '.join(('%s*' % k) if k in req else k for k in props) or '-'
 
 
-def api_tools(training=False):
-    """Tools for the agent loop. finetune is offered only if the session allows training."""
+def api_tools(allow_finetune=False):
+    """Tools for the agent loop. finetune is offered only if the session allows it."""
     return [{'name': t['name'], 'description': t['description'], 'input_schema': t['input_schema']} for t in TOOLS
-            if training or t['name'] != 'finetune']
+            if allow_finetune or t['name'] != 'finetune']

@@ -2,7 +2,7 @@
 
 Scalpel is a tool for Weight-Space Programming (WSP) of trained models. An LLM agent, or a person, reads
 diagnostics of a trained PyTorch model and writes new values directly into its weights. No gradient training is
-used, unless you allow it (see [Training](#training-off-by-default)). A short task file connects your model and
+used, unless you allow it (see [Fine-tuning](#fine-tuning-off-by-default)). A short task file connects your model and
 your data to the tool. Classification, several labels for each
 sample, regression and int8 models work directly; for other tasks, such as text generation or segmentation, you
 give a score function (see [Kinds of tasks](#kinds-of-tasks) and [Limits](#limits)).
@@ -15,8 +15,8 @@ The safeguards are enforced by the tool, not left to the agent:
   (for example MCC, F1, accuracy, R², or your own metric) must not get worse; your task file can give its own rule;
 - the holdout part is read once, by `finalize`, and the session is then locked;
 - a session is **offline** by default: the tools refuse an agent that has internet access;
-- **training** is off by default: no tool of Scalpel then trains the weights (see the limits in
-  [Training](#training-off-by-default));
+- **fine-tuning** is off by default: no tool of Scalpel then trains the weights (see the limits in
+  [Fine-tuning](#fine-tuning-off-by-default));
 - every tool call, edit, commit and rollback is written to a journal.
 
 This branch (`tool`) holds the tool. The study that used it on security-patch classifiers, with all scripts
@@ -142,7 +142,7 @@ outside its range are cut. These models run on the CPU. `edited_model.pt` fits t
 
 Options of `init`: `--guard-metric` (default `mcc`), `--split DIAG GUARD` (default `0.3 0.2`; the rest is the
 holdout), `--seed` (default 0), `--device` (default `cuda` if available), `--batch-size` (default 64) and
-`--max-commits` (default: no limit), `--online` (default: offline) and `--allow-training` (default: not allowed);
+`--max-commits` (default: no limit), `--online` (default: offline) and `--allow-finetune` (default: not allowed);
 the last two are described below. `init` checks the task file, the model and the data before it writes anything.
 
 ## Guard rule
@@ -215,14 +215,14 @@ Limits:
   Write, Edit, Glob, Grep) and no MCP servers. For another agent, switch off its hosted tools yourself.
 - The block stops an agent that leaves the task. It is not a sandbox against an attacker.
 
-## Training: off by default
+## Fine-tuning: off by default
 
 Scalpel is made for direct edits of the weights. In a new session the tool `finetune` is thus refused, and the
 built-in loop does not show it to the agent. You can allow it, for example to compare edits with training, or to let
 the agent choose the better way:
 
 ```
-scalpel init --run runs/my --task my_task.py --allow-training
+scalpel init --run runs/my --task my_task.py --allow-finetune
 scalpel call --run runs/my finetune
 scalpel call --run runs/my finetune '{"lrs": [1e-4, 3e-4], "epochs": 10, "name_filter": "classifier"}'
 ```
@@ -237,8 +237,8 @@ scalpel call --run runs/my finetune '{"lrs": [1e-4, 3e-4], "epochs": 10, "name_f
 - The loss follows the kind of the task: cross-entropy (`class`), binary cross-entropy (`labels`), squared error
   (`number`) or the negative mean score (`score`; PyTorch must be able to differentiate your `score`).
 - `name_filter` trains only the parameters whose name contains the text.
-- `config.json`, `FINAL.json`, `overview` and the journal record if training was allowed; `FINAL.json` also has the
-  number of `finetune` calls. In Python: `Session.create(..., training=True)`.
+- `config.json`, `FINAL.json`, `overview` and the journal record the setting as `allow_finetune`; `FINAL.json` also has the
+  number of `finetune` calls. In Python: `Session.create(..., allow_finetune=True)`.
 
 Limits:
 
@@ -268,7 +268,7 @@ or missing argument returns an error that lists the allowed arguments.
 | | `edit_lowrank` | Replace a 2-D parameter by its best rank-r copy (SVD). |
 | | `edit_vector` | One value for each entry of one dimension, for example one factor for each channel. Works on buffers too, for example batch-norm statistics. |
 | | `edit_layers` | A list of edits over many layers in one step. If one edit is wrong, none is kept. |
-| Train | `finetune` | Gradient training on diag, only if the session allows it (see [Training](#training-off-by-default)). |
+| Train | `finetune` | Gradient training on diag, only if the session allows it (see [Fine-tuning](#fine-tuning-off-by-default)). |
 | Control | `evaluate`, `commit`, `rollback`, `finalize` | Test pending edits; keep them (guard rule); remove them; holdout test. |
 
 Every edit is stored as JSON and replayed on the original weights, so a session can always be reloaded. The weights
@@ -278,7 +278,7 @@ from `finetune` are files in the folder `trained/` of the session.
 
 | File | Content |
 |---|---|
-| `config.json` | Task file, split, guard metric, limits, and the settings for internet access and training. |
+| `config.json` | Task file, split, guard metric, limits, and the settings for internet access and fine-tuning. |
 | `state.json` | Committed and pending edits, counters, lock. |
 | `journal.jsonl` | Each tool call with its arguments and result. |
 | `FINAL.json` | Holdout result: metrics before and after, tests with p-values (see Kinds of tasks), weight changes. |
@@ -323,7 +323,7 @@ print(dispatch(s, 'overview'))
 python tests/test_session.py        # session rules, edits, undo, errors, guard rule (about 30 s; add --device cuda for a GPU)
 python tests/test_kinds.py          # all kinds of tasks and int8 models, with planted defects
 python tests/test_agent_loop.py     # agent loop with a scripted client, no network and no API key
-python tests/test_training.py       # training off by default; pending, exact undo, reload if allowed (add --device cuda for a GPU)
+python tests/test_finetune.py       # fine-tuning off by default; pending, exact undo, reload if allowed (add --device cuda for a GPU)
 python tests/test_offline.py        # offline sessions; the network block is tested on Linux only
 ```
 

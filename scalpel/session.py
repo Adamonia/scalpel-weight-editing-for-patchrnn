@@ -4,7 +4,7 @@ Run folder:
   config.json       task file, split, guard rule, limits
   state.json        committed edits, pending edits, counters, locked flag
   journal.jsonl     every tool call with its arguments and result
-  trained/          weights from finetune (only if training is allowed)
+  trained/          weights from finetune (only with allow_finetune)
   cache/            logits of diag and guard for each edit list (can be deleted at any time)
   FINAL.json        holdout result (written by finalize; the session is then locked)
   final_predictions.npz, edited_model.pt
@@ -69,7 +69,7 @@ def fingerprint(model):
 class Session:
     @staticmethod
     def create(run_dir, task_path, guard_metric=None, split=None, seed=None, device=None,
-               batch_size=None, max_commits=None, offline=True, training=False):
+               batch_size=None, max_commits=None, offline=True, allow_finetune=False):
         """Load and check everything first; write the run folder only if all checks pass."""
         if os.path.exists(os.path.join(run_dir, 'config.json')):
             raise ScalpelError('A session exists in %s. Use a new folder.' % run_dir)
@@ -79,7 +79,7 @@ class Session:
                'seed': DEFAULTS['seed'] if seed is None else seed,
                'device': device or ('cuda' if torch.cuda.is_available() else 'cpu'),
                'batch_size': batch_size or DEFAULTS['batch_size'],
-               'max_commits': max_commits, 'offline': bool(offline), 'training': bool(training),
+               'max_commits': max_commits, 'offline': bool(offline), 'allow_finetune': bool(allow_finetune),
                'created': time.time()}
         if sum(cfg['split']) >= 1 or min(cfg['split']) <= 0:
             raise ScalpelError('split gives the shares of diag and guard; both > 0 and their sum < 1.')
@@ -101,7 +101,7 @@ class Session:
             os.makedirs(run_dir, exist_ok=True)
             s._write_state()
             s.log('session_created', {'task': cfg['task'], 'kind': s.goal.kind, 'n': s.n, 'classes': s.k, 'parts': s.part_sizes(),
-                                      'guard_rule': cfg['guard_rule'], 'offline': cfg['offline'], 'training': cfg['training']})
+                                      'guard_rule': cfg['guard_rule'], 'offline': cfg['offline'], 'allow_finetune': cfg['allow_finetune']})
             with open(s._p('config.json'), 'w', encoding='utf-8') as fp:       # written last: its presence marks a valid session
                 json.dump(cfg, fp, indent=1)
         except Exception:
@@ -348,7 +348,7 @@ class Session:
         a_lg = self.logits(self.model_with([]), idx)
         res = {'note': note, 'n_commits': self.state['n_commits'], 'edits': self.state['committed'],
                'guard_rule': self.cfg.get('guard_rule'), 'offline': self.cfg.get('offline', False),
-               'training_allowed': self.cfg.get('training', False), 'n_trainings': self.state.get('n_trainings', 0),
+               'allow_finetune': self.cfg.get('allow_finetune', False), 'n_finetunes': self.state.get('n_finetunes', 0),
                'holdout': {'before': self.score(y, a_lg), 'after': self.score(y, b_lg),
                            **self.goal.final_test(y, a_lg, b_lg, self.cfg['guard_metric'], n_boot)},
                'weight_diff': self.weight_diff()}
