@@ -1,0 +1,458 @@
+{
+ "m1": {
+  "before": 0.47333333333333333,
+  "bias": 0.5433333333333333,
+  "newlast": [
+   0.5133333333333333,
+   0.001
+  ],
+  "finetune": [
+   0.5566666666666666,
+   [
+    "last four layers",
+    0.0001,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    55.0
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    55.7
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    52.3
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    53.0
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    52.0
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    45.7
+   ]
+  ],
+  "finetune_seconds": 322.5,
+  "finetune_cpu": 613.2,
+  "peak_GB": 3.52
+ },
+ "m2": {
+  "before": 0.73,
+  "bias": 0.7333333333333333,
+  "newlast": [
+   0.9166666666666666,
+   0.01
+  ],
+  "finetune": [
+   0.96,
+   [
+    "last four layers",
+    3e-05,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    96.0
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    95.0
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    93.0
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    88.0
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    90.7
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    90.7
+   ]
+  ],
+  "finetune_seconds": 691.0,
+  "finetune_cpu": 1373.0,
+  "peak_GB": 3.43
+ },
+ "m3": {
+  "before": 0.7266666666666667,
+  "bias": 0.7566666666666667,
+  "newlast": [
+   0.7666666666666667,
+   0.001
+  ],
+  "finetune": [
+   0.7666666666666667,
+   [
+    "last four layers",
+    0.0001,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    76.0
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    76.7
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    73.7
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    76.0
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    76.0
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    76.0
+   ]
+  ],
+  "finetune_seconds": 520.6,
+  "finetune_cpu": 1024.6,
+  "peak_GB": 3.43
+ },
+ "m4": {
+  "before": 0.65,
+  "bias": 0.6433333333333333,
+  "newlast": [
+   0.7633333333333333,
+   1.0
+  ],
+  "finetune": [
+   0.85,
+   [
+    "last four layers",
+    0.0001,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    84.3
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    85.0
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    82.3
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    75.3
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    74.7
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    74.3
+   ]
+  ],
+  "finetune_seconds": 735.8,
+  "finetune_cpu": 1437.6,
+  "peak_GB": 3.93
+ },
+ "m5": {
+  "before": 0.6966666666666667,
+  "bias": 0.7333333333333333,
+  "newlast": [
+   0.8,
+   0.01
+  ],
+  "finetune": [
+   0.85,
+   [
+    "last four layers",
+    0.0001,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    83.3
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    85.0
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    77.0
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    79.7
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    70.0
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    77.7
+   ]
+  ],
+  "finetune_seconds": 433.2,
+  "finetune_cpu": 864.5,
+  "peak_GB": 3.53
+ },
+ "m6": {
+  "before": 0.7666666666666667,
+  "bias": 0.7533333333333333,
+  "newlast": [
+   0.8233333333333334,
+   0.01
+  ],
+  "finetune": [
+   0.84,
+   [
+    "output layer",
+    0.01,
+    30
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    83.0
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    83.3
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    71.7
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    77.0
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    73.3
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    84.0
+   ]
+  ],
+  "finetune_seconds": 377.3,
+  "finetune_cpu": 753.6,
+  "peak_GB": 3.71
+ },
+ "m7": {
+  "before": 0.68,
+  "bias": 0.6666666666666666,
+  "newlast": [
+   0.6966666666666667,
+   0.01
+  ],
+  "finetune": [
+   0.7166666666666667,
+   [
+    "last four layers",
+    0.0001,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    68.7
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    71.7
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    70.3
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    69.0
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    69.7
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    67.0
+   ]
+  ],
+  "finetune_seconds": 459.9,
+  "finetune_cpu": 917.2,
+  "peak_GB": 3.59
+ },
+ "m8": {
+  "before": 0.6166666666666667,
+  "bias": 0.6133333333333333,
+  "newlast": [
+   0.92,
+   0.1
+  ],
+  "finetune": [
+   0.9666666666666667,
+   [
+    "last four layers",
+    0.0003,
+    10
+   ]
+  ],
+  "tried": [
+   [
+    "last four layers",
+    3e-05,
+    10,
+    93.7
+   ],
+   [
+    "last four layers",
+    0.0001,
+    10,
+    94.0
+   ],
+   [
+    "last four layers",
+    0.0003,
+    10,
+    96.7
+   ],
+   [
+    "output layer",
+    0.001,
+    30,
+    80.7
+   ],
+   [
+    "output layer",
+    0.003,
+    30,
+    81.3
+   ],
+   [
+    "output layer",
+    0.01,
+    30,
+    89.7
+   ]
+  ],
+  "finetune_seconds": 574.1,
+  "finetune_cpu": 1142.9,
+  "peak_GB": 3.53
+ }
+}
