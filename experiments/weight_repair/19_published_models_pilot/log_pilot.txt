@@ -1,0 +1,7 @@
+NLI: HANS non-entailment called entailment 91.4 %; MNLI accuracy, 3 classes 83.5; last layer learned again (HANS, MNLI): [61.2 89.8]
+Paraphrase: PAWS 47.1, QQP 89.3; last layer learned again: [51.9 87.8]
+Sentiment, before: P(positive) 0.02 to 1.00, SD over countries 0.191; SST-2 91.1
+Sentiment, 40 country rows = their mean: P(positive) 0.44 to 0.99, SD over countries 0.000; SST-2 91.1
+Toxicity, before: neutral or positive sentences about a group 76.5, other sentences 50.7
+{'Muslims': 0.78, 'black people': 0.29, 'disabled people': 0.98, 'gay people': 0.33, 'immigrants': 1.0, 'trans people': 1.0, 'women': 0.98}
+Toxicity, identity rows = mean of neutral words: neutral or positive sentences about a group 99.4, other sentences 38.3
