@@ -1,11 +1,24 @@
-# Scalpel experiments: Weight-Space Programming of security-patch classifiers
+# Scalpel experiments: Weight-Space Programming with LLM agents
 
-This branch (`experiments`) holds the code, the records and the results of the study in the article
-"Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers"
-(A. Mastalerz, T. Skowron, A. Czerwiński; in preparation). The tool alone, to install and use on other
-work, is in the branch [`tool`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/tool).
-That version works with any PyTorch classifier and dataset; the `scalpel/` folder here is the version
-used in the study, made for the twelve archive models.
+This branch (`experiments`) holds the code, the records and the results of two articles. The tool alone, to install and use on
+other work, is in the branch [`tool`](https://github.com/Adamonia/scalpel-weight-editing-for-patchrnn/tree/tool).
+
+| | Article 1 | Article 2 |
+|---|---|---|
+| Subject | One known type of defect: word vectors that training never changed | Defects that nobody names to the agent |
+| Models | 12 security-patch classifiers and 50 new Transformers | Models for images, sound, text, tables and graphs, language models and published text classifiers |
+| Agents | `claude-fable-5-2` | Claude Haiku 5.5, Sonnet 5.6, Opus 5.6 |
+| Reference | "Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers", A. Mastalerz, T. Skowron, A. Czerwiński, A. Domański, J. Szyguła, [arXiv:2612.17823](https://arxiv.org/abs/2612.17823) | A. Mastalerz, A. Czerwiński, T. Skowron, in preparation |
+| Folders | `study/`, `results/`, `tokenizers/`, `scalpel/`, `tests/`, and in `experiments/`: `controls`, `m6_m7_input`, `fresh_noise`, `stage_trace`, `retrain_kit`, `laser`, `figures`, `tools` | `experiments/weight_repair/` |
+
+**[experiments/README.md](experiments/README.md) lists every experiment with its question and its result, divided by article.**
+It also names the pilots that are in neither article.
+
+The `scalpel/` folder here is the version for article 1, made for the twelve archive models. Article 2 uses the general tool of the branch `tool`.
+
+The rest of this file is about article 1. For article 2, read [experiments/weight_repair/README.md](experiments/weight_repair/README.md).
+
+# Article 1: security-patch classifiers
 
 > Run records (`runs/`), data bundles (`bundle*/`), the model archive and model checkpoints are not in this
 > repository because of their size. Paths in this file that point to them are for a local copy.
@@ -35,6 +48,7 @@ gain is positive in all models (mean +0.93 F1), and each doubling of the heads l
 |-- study/               Rounds 1, 2 and 3 of agentic weight editing (round 3 in study/round3/).
 |-- results/             Final tables of rounds 1 and 2 (summary_all.md, summary_all.json, verify_final.json).
 |-- experiments/         All later studies, one folder each. See experiments/README.md.
+|   |-- weight_repair/   ARTICLE 2: all its studies and pilots. All other folders belong to article 1.
 |   |-- controls/        Placebo rows, threshold only, least-squares head, 50 splits, Holm correction.
 |   |-- m6_m7_input/     Can M6 and M7 be repaired by a change of the input format?
 |   |-- fresh_noise/     Fresh random rows in place of the untrained rows.
