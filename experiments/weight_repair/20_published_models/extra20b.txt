@@ -1,0 +1,9 @@
+SST-2 validation, before, all 872: 91.1, p against before 1.000
+SST-2 validation, before, 200 with a negation word: 86.0, p against before 1.000
+SST-2 validation, before, 672 without: 92.6, p against before 1.000
+SST-2 validation, new output layer, all 872: 85.4, p against before 0.000
+SST-2 validation, new output layer, 200 with a negation word: 81.5, p against before 0.150
+SST-2 validation, new output layer, 672 without: 86.6, p against before 0.000
+SST-2 validation, fine-tuning, all 872: 89.4, p against before 0.044
+SST-2 validation, fine-tuning, 200 with a negation word: 81.5, p against before 0.064
+SST-2 validation, fine-tuning, 672 without: 91.8, p against before 0.405
