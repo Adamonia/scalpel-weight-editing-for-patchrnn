@@ -1,0 +1,18 @@
+{
+ "task": "~/r8/runs/task_r04.py",
+ "guard_metric": "acc",
+ "split": [
+  0.3,
+  0.2
+ ],
+ "seed": 0,
+ "device": "cpu",
+ "batch_size": 100,
+ "max_commits": null,
+ "offline": true,
+ "allow_finetune": false,
+ "created": 1798337251.0480037,
+ "fingerprint": "d5ed115ccec577b6",
+ "classes": 28,
+ "guard_rule": "metric acc must not fall"
+}

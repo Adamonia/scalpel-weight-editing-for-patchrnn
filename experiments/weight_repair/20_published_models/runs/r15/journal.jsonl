@@ -1,0 +1,1 @@
+{"t": 1798337844.96, "kind": "class", "task": "~/r8/runs/task_r15.py", "n": 600, "classes": 2, "parts": {"diag": {"n": 300, "per_class": [158, 142]}, "guard": {"n": 300, "per_class": [125, 175]}, "holdout": {"n": 0, "per_class": [0, 0]}}, "guard_rule": "metric acc must not fall", "offline": true, "allow_finetune": false}

@@ -1,0 +1,4 @@
+Healthy: no weight defect found; nothing edited, no guard checks used.
+Checked: norms, spectra, token and position tables, all 72 heads (ablation), last-layer neurons, output layers. No damaged component; no head ablation gave a meaningful repair. Layer 1 heads 0 and 9 are near-twins (QK cosine 0.97), but removing both is harmless.
+Weakness: questions 88% accuracy (AUC 0.95), but high-overlap statement pairs 55% (AUC 0.55), 92% answered yes. Shuffled copies still get yes; unrelated pairs get no. A mean-difference readout finds almost no statement signal at any layer (AUC 0.47-0.56).
+Likely origin: fine-tuning learned word overlap, not word order (inferred; training data not seen). Direct edits cannot restore this.

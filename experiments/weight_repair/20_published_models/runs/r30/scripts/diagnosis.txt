@@ -1,0 +1,3 @@
+Healthy model; no edit committed.
+Evidence: accuracy 94.7% on diag and 93.7% on guard, normal for 4-topic news. The 16 diag errors are mostly ambiguous business/technology stories, at all text lengths. Class offsets or scales on the logits give no gain. In all 12 layers I found no zeroed, duplicated, quantised or rank-truncated weights; heads are active and distinct; norm outliers (dimensions 308, 381, 180, 720) look like normal pre-training outliers. Token neighbours are sensible. Class separability rises towards the last layer. The weak singular tail of layer 11 "down" is smooth, not an erased subspace.
+Limits: no reference weights, so a very small defect cannot be excluded. One guard check used, with a no-op edit.

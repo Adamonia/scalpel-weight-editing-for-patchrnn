@@ -1,0 +1,28 @@
+{
+ "committed": [
+  {
+   "op": "tensor",
+   "name": "layers.2.down.weight",
+   "mode": "scale",
+   "value": 4.0,
+   "index": [
+    null,
+    2513
+   ]
+  },
+  {
+   "op": "tensor",
+   "name": "layers.3.down.weight",
+   "mode": "scale",
+   "value": 2.0,
+   "index": [
+    null,
+    1754
+   ]
+  }
+ ],
+ "pending": [],
+ "n_commits": 1,
+ "n_evaluations": 4,
+ "locked": false
+}

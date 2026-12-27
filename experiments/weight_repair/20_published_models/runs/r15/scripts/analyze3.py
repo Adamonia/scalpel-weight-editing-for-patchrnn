@@ -1,0 +1,16 @@
+import torch,numpy as np
+from model import *
+m=load()
+sd=m.state_dict()
+W=sd["word.weight"].float();n=W.norm(dim=1)
+print("word row norm quantiles",np.quantile(n.numpy(),[0,0.001,0.01,0.5,0.99,0.999,1]).round(3))
+print("zero rows",(n<1e-6).sum().item(), "lowest ids",n.argsort()[:10].tolist(), n.sort()[0][:10].tolist())
+print("top norm ids",n.argsort(descending=True)[:10].tolist(), n.sort(descending=True)[0][:10].tolist())
+P=sd["pos.weight"].float();pn=P.norm(dim=1)
+print("pos norms first 10",pn[:10].tolist(),"last",pn[-5:].tolist())
+print("pos norm quantiles",np.quantile(pn.numpy(),[0,0.01,0.5,0.99,1]).round(3))
+x,y,names,texts=diag()
+ids=np.concatenate([np.array(s) for s in x]); print("diag token count",len(ids),"max len",max(len(s) for s in x),"min",min(len(s) for s in x))
+u=np.unique(ids); print("unique ids",len(u))
+print("norm of used rows quantiles",np.quantile(n.numpy()[u],[0,0.01,0.5,0.99,1]).round(3))
+print("texts sample",[texts[i] for i in range(2)] if texts else None)

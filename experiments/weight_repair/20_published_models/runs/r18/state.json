@@ -1,0 +1,27 @@
+{
+ "committed": [
+  {
+   "op": "tensor",
+   "name": "pre.weight",
+   "mode": "set",
+   "file": "~/r8/runs/r18/array_1_1798338459.npy",
+   "index": [
+    null,
+    null
+   ]
+  },
+  {
+   "op": "tensor",
+   "name": "pre.bias",
+   "mode": "set",
+   "file": "~/r8/runs/r18/array_2_1798338459.npy",
+   "index": [
+    null
+   ]
+  }
+ ],
+ "pending": [],
+ "n_commits": 1,
+ "n_evaluations": 3,
+ "locked": false
+}

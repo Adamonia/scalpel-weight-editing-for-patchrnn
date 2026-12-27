@@ -1,0 +1,4 @@
+Defect: word-overlap shortcut. No corrupted weights found (norms, spectra normal). When every hypothesis word occurs in the premise, the model says "yes": on template pairs only 16.5% of true "no" are correct versus 98% of "yes"; natural pairs are 86% correct. No single head in layers 2-5 carries it (ablations).
+Likely origin: fine-tuning data where overlap predicted entailment.
+Change: pre/out layers only. Nearly unused pooled unit 752 became an overlap detector (closed-form whitened mean contrast of overlap versus other pairs, no class labels); out column 752 and bias lower "yes" by about 2.56 when it fires. Strength was compared on diag labels.
+Guard accuracy 76.7 to 80.3, MCC 52.5 to 59.3. Bias compensated; syntax understanding stays weak.

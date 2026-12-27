@@ -1,0 +1,2 @@
+[{"op":"tensor","name":"pre.weight","mode":"set","file":"pre_content+f_1.0.npy","index":[null,null]},
+ {"op":"tensor","name":"pre.bias","mode":"set","file":"bias_content+f_1.0.npy","index":[null]}]

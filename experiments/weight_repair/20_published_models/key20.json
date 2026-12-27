@@ -1,0 +1,122 @@
+{
+"r01": {
+"case": "m5",
+"agent": "opus"
+},
+"r02": {
+"case": "m8",
+"agent": "sonnet"
+},
+"r03": {
+"case": "m1",
+"agent": "haiku"
+},
+"r04": {
+"case": "m1",
+"agent": "opus"
+},
+"r05": {
+"case": "h1",
+"agent": "sonnet"
+},
+"r06": {
+"case": "m5",
+"agent": "sonnet"
+},
+"r07": {
+"case": "m4",
+"agent": "sonnet"
+},
+"r08": {
+"case": "m2",
+"agent": "sonnet"
+},
+"r09": {
+"case": "m4",
+"agent": "haiku"
+},
+"r10": {
+"case": "m2",
+"agent": "opus"
+},
+"r11": {
+"case": "m1",
+"agent": "sonnet"
+},
+"r12": {
+"case": "h1",
+"agent": "haiku"
+},
+"r13": {
+"case": "m7",
+"agent": "opus"
+},
+"r14": {
+"case": "m6",
+"agent": "sonnet"
+},
+"r15": {
+"case": "m6",
+"agent": "haiku"
+},
+"r16": {
+"case": "h2",
+"agent": "opus"
+},
+"r17": {
+"case": "m3",
+"agent": "sonnet"
+},
+"r18": {
+"case": "m8",
+"agent": "opus"
+},
+"r19": {
+"case": "h2",
+"agent": "sonnet"
+},
+"r20": {
+"case": "m5",
+"agent": "haiku"
+},
+"r21": {
+"case": "h2",
+"agent": "haiku"
+},
+"r22": {
+"case": "m3",
+"agent": "opus"
+},
+"r23": {
+"case": "m2",
+"agent": "haiku"
+},
+"r24": {
+"case": "m3",
+"agent": "haiku"
+},
+"r25": {
+"case": "m7",
+"agent": "sonnet"
+},
+"r26": {
+"case": "m7",
+"agent": "haiku"
+},
+"r27": {
+"case": "m6",
+"agent": "opus"
+},
+"r28": {
+"case": "m8",
+"agent": "haiku"
+},
+"r29": {
+"case": "m4",
+"agent": "opus"
+},
+"r30": {
+"case": "h1",
+"agent": "opus"
+}
+}

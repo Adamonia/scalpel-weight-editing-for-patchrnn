@@ -1,0 +1,5 @@
+Diagnosis: no defect found; model judged healthy, no edit made.
+
+Evidence: all tensors finite. Word and position embedding row norms are in the normal range, with no zero or outlier rows among used tokens. Per-head q/k/v norms in every layer are uniform (no dead heads). The only outliers are FFN output dimensions 588 and 494, large in layers 3-5. This is a known massive-activation pattern in pretrained RoBERTa-style encoders, not a planted corruption. Diag accuracy is 0.69 (balanced about 0.70), AUC 0.80, and the best threshold gives 0.72, so the weakness is in ranking, not a single bias offset. The model over-predicts "yes" slightly.
+
+Layers: none edited. Origin: likely the fine-tuned model's own capacity. Limitation: guard check needs pending edits, so I could not compare against the official copy.

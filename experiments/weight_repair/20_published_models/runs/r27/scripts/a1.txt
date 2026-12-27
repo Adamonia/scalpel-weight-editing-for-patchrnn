@@ -1,0 +1,264 @@
+['no', 'yes'] [158 142] [("the hologram makes up all these things and uh i mean sometimes  sometimes it's funny sometimes it's not but uh you know it's something to pass the time until we do and then and then we watch football", 'We do other activities together before the football game starts.'), ('so are can i just ask you are you Canadian', 'Are you from Canada?'), ("Knowing this can help workers understand that some combination of revenue increases and benefit reductions will be necessary to restore the program's long-term solvency.", 'With this knowledge, workers can understand that some revenue increases and benefit reductions will be needed to restore solvency.'), ('Serious judges stopped the banker .', 'Judges stopped the banker .')]
+(0, 627, 35029, 4040, 817, 62, 70, 209, 383, 8, 37463, 939, 1266, 2128, 1437, 2128, 24, 18, 6269, 2128, 24, 18, 45, 53, 37463, 47, 216, 24, 18, 402, 7, 1323, 5, 86, 454, 52, 109, 8, 172, 8, 172, 52, 1183, 1037, 2, 2, 170, 109, 97, 1713, 561, 137, 5, 1037, 177, 2012, 4, 2)
+len [11. 21. 78.]
+word.weight (50265, 768) mean -0.01112 std 0.12830 absmax 1.668 zeros 0 uniq16 19995
+  row                  med 3.5964 min 1.1893 max 4.4686 [(1, -7.7), (3, -7.1), (50097, -6.2), (50250, -6.1)]
+  col                  med 29.3270 min 10.5081 max 34.5616 [(110, -17.4), (145, -12.1), (612, -11.8), (98, -11.7)]
+pos.weight (512, 768) mean 0.00046 std 0.06620 absmax 1.016 zeros 0 uniq16 19997
+  row                  med 1.8241 min 1.7579 max 3.5919 [(0, 71.5), (511, 67.6), (510, 14.5), (1, 13.5)]
+  col                  med 0.9446 min 0.1862 max 17.0693 [(588, 47.4), (453, 39.5), (496, 20.5), (77, 20.4)]
+norm.weight (768,) mean 0.34690 std 0.06290 absmax 0.646 zeros 0 uniq16 768
+  val                  med 0.3373 min 0.1243 max 0.6457 [(664, 5.4), (561, 5.0), (397, 4.9), (129, 4.1)]
+norm.bias (768,) mean -0.00153 std 0.07305 absmax 0.957 zeros 0 uniq16 768
+  val                  med -0.0027 min -0.5634 max 0.9567 [(453, 21.3), (570, -12.4), (561, 11.6), (82, 8.3)]
+layers.0.q.weight (768, 768) mean 0.00008 std 0.10303 absmax 0.813 zeros 0 uniq16 19998
+  row                  med 2.7651 min 1.6392 max 5.7161 [(730, 5.4), (632, 5.3), (729, 4.8), (753, 4.3)]
+  col                  med 2.7633 min 1.3110 max 5.2835 [(587, 8.9), (476, 6.5), (394, 6.2), (691, 6.1)]
+layers.0.q.bias (768,) mean -0.01517 std 0.36197 absmax 1.092 zeros 0 uniq16 768
+  val                  med -0.0214 min -1.0919 max 1.0732 [(766, 3.4), (712, -3.3), (733, 3.3), (705, 3.3)]
+layers.0.k.weight (768, 768) mean 0.00012 std 0.10231 absmax 0.977 zeros 0 uniq16 19997
+  row                  med 2.6342 min 1.9660 max 4.9601 [(730, 4.2), (729, 3.9), (753, 3.8), (752, 3.8)]
+  col                  med 2.7153 min 1.0512 max 5.5597 [(551, 8.9), (587, 8.3), (478, 8.1), (321, 7.9)]
+layers.0.k.bias (768,) mean -0.00005 std 0.00083 absmax 0.008 zeros 0 uniq16 768
+  val                  med -0.0000 min -0.0084 max 0.0065 [(612, -20.5), (608, 15.9), (596, -14.1), (396, 10.0)]
+layers.0.v.weight (768, 768) mean 0.00001 std 0.03930 absmax 0.274 zeros 0 uniq16 19998
+  row                  med 1.0743 min 0.5056 max 1.4916 [(707, -2.4), (738, -2.3), (727, -2.1), (756, -2.1)]
+  col                  med 1.1107 min 0.1339 max 1.4275 [(588, -7.2), (110, -6.2), (551, -5.7), (77, -5.3)]
+layers.0.v.bias (768,) mean -0.00193 std 0.06130 absmax 0.541 zeros 0 uniq16 768
+  val                  med -0.0008 min -0.5413 max 0.3748 [(582, -21.2), (734, -16.3), (333, 14.7), (639, -12.6)]
+layers.0.o.weight (768, 768) mean 0.00000 std 0.03954 absmax 0.797 zeros 0 uniq16 19998
+  row                  med 0.9654 min 0.6400 max 6.5051 [(588, 45.5), (587, 16.3), (453, 14.4), (321, 12.3)]
+  col                  med 1.0281 min 0.6334 max 1.9629 [(286, 3.9), (491, 3.6), (478, 3.6), (333, 3.1)]
+layers.0.o.bias (768,) mean -0.00266 std 0.09007 absmax 0.427 zeros 0 uniq16 768
+  val                  med 0.0027 min -0.4271 max 0.3385 [(108, -5.2), (323, -4.2), (514, 4.1), (72, -3.7)]
+layers.0.norm1.weight (768,) mean 0.54342 std 0.09501 absmax 1.185 zeros 0 uniq16 768
+  val                  med 0.5403 min 0.1706 max 1.1846 [(588, 8.4), (77, 6.5), (453, 6.5), (570, 6.1)]
+layers.0.norm1.bias (768,) mean 0.10205 std 0.18221 absmax 1.894 zeros 0 uniq16 768
+  val                  med 0.0894 min -1.2431 max 1.8943 [(588, 20.3), (551, 15.1), (77, -15.0), (453, -13.9)]
+layers.0.up.weight (3072, 768) mean -0.00905 std 0.05619 absmax 0.912 zeros 0 uniq16 19999
+  row                  med 1.5468 min 0.6433 max 4.0768 [(450, 10.0), (1798, 9.6), (258, 9.5), (1669, 7.4)]
+  col                  med 3.1347 min 0.6556 max 5.5453 [(588, -4.7), (82, 4.6), (332, 3.8), (691, 3.5)]
+layers.0.up.bias (3072,) mean -0.10014 std 0.08323 absmax 0.601 zeros 0 uniq16 3071
+  val                  med -0.0970 min -0.6011 max 0.2848 [(793, -6.9), (2607, -6.8), (1423, -6.8), (2076, -6.8)]
+layers.0.down.weight (768, 3072) mean 0.00000 std 0.04632 absmax 1.835 zeros 0 uniq16 19997
+  row                  med 2.4410 min 1.3155 max 7.9293 [(588, 16.5), (269, 8.0), (421, 7.1), (207, 6.5)]
+  col                  med 1.1288 min 0.4612 max 3.3962 [(2281, 8.4), (342, 8.3), (22, 7.9), (370, 7.9)]
+layers.0.down.bias (768,) mean -0.00256 std 0.08173 absmax 0.453 zeros 0 uniq16 768
+  val                  med 0.0001 min -0.3909 max 0.4531 [(478, 6.7), (535, -5.8), (588, 5.8), (350, 5.5)]
+layers.0.norm2.weight (768,) mean 0.55623 std 0.12426 absmax 1.036 zeros 0 uniq16 768
+  val                  med 0.5484 min 0.1919 max 1.0359 [(551, 4.4), (624, 4.2), (752, 4.1), (573, 3.8)]
+layers.0.norm2.bias (768,) mean 0.03328 std 0.12835 absmax 1.411 zeros 0 uniq16 768
+  val                  med 0.0347 min -0.5981 max 1.4110 [(588, 24.1), (77, -11.1), (570, -10.3), (110, 9.7)]
+layers.1.q.weight (768, 768) mean -0.00164 std 0.07077 absmax 0.580 zeros 0 uniq16 19995
+  row                  med 1.9754 min 1.4394 max 2.9630 [(113, 4.7), (630, 4.1), (103, 4.0), (610, 3.7)]
+  col                  med 1.8877 min 0.7600 max 3.4372 [(217, 9.0), (219, 8.1), (749, 7.1), (110, 6.9)]
+layers.1.q.bias (768,) mean -0.02103 std 0.17347 absmax 0.534 zeros 0 uniq16 768
+  val                  med -0.0058 min -0.5194 max 0.5344 [(595, 5.4), (59, 5.3), (391, 5.2), (118, 5.1)]
+layers.1.k.weight (768, 768) mean 0.00004 std 0.06996 absmax 0.626 zeros 0 uniq16 20000
+  row                  med 1.9468 min 1.3928 max 2.9264 [(610, 4.1), (630, 3.7), (103, 3.5), (641, -2.3)]
+  col                  med 1.8508 min 0.9299 max 4.5828 [(496, 14.1), (217, 13.6), (77, 13.3), (551, 12.9)]
+layers.1.k.bias (768,) mean -0.00016 std 0.00352 absmax 0.063 zeros 0 uniq16 768
+  val                  med -0.0000 min -0.0631 max 0.0328 [(710, -112.7), (595, -60.5), (59, 58.7), (35, -44.2)]
+layers.1.v.weight (768, 768) mean -0.00041 std 0.04784 absmax 0.594 zeros 0 uniq16 19998
+  row                  med 1.2483 min 0.6130 max 1.9455 [(643, 2.2), (650, 2.2), (680, 2.2), (194, 2.1)]
+  col                  med 1.3287 min 0.1231 max 1.9727 [(588, -4.9), (453, -4.2), (77, -3.3), (551, -3.2)]
+layers.1.v.bias (768,) mean -0.00150 std 0.03347 absmax 0.267 zeros 0 uniq16 768
+  val                  med -0.0006 min -0.2666 max 0.1929 [(633, -13.5), (103, -12.5), (475, -10.0), (64, 9.9)]
+layers.1.o.weight (768, 768) mean 0.00002 std 0.04209 absmax 0.814 zeros 0 uniq16 19996
+  row                  med 1.0494 min 0.3739 max 4.3086 [(588, 8.6), (98, 4.8), (703, 4.6), (389, 4.3)]
+  col                  med 1.0697 min 0.6770 max 1.9159 [(522, 3.2), (573, 2.6), (548, 2.6), (681, 2.6)]
+layers.1.o.bias (768,) mean -0.00184 std 0.07643 absmax 0.510 zeros 0 uniq16 768
+  val                  med -0.0006 min -0.5099 max 0.3101 [(588, -9.9), (145, -7.5), (255, 6.1), (631, -5.7)]
+layers.1.norm1.weight (768,) mean 0.68202 std 0.14488 absmax 1.077 zeros 0 uniq16 768
+  val                  med 0.6776 min 0.2566 max 1.0772 [(691, -2.6), (535, -2.6), (544, -2.5), (588, 2.5)]
+layers.1.norm1.bias (768,) mean 0.09435 std 0.07251 absmax 1.014 zeros 0 uniq16 768
+  val                  med 0.0946 min -0.7110 max 1.0139 [(588, 18.9), (453, -16.6), (77, -7.8), (551, 7.4)]
+layers.1.up.weight (3072, 768) mean -0.01035 std 0.06171 absmax 1.019 zeros 0 uniq16 19995
+  row                  med 1.6456 min 0.7019 max 5.5439 [(1880, 10.4), (475, 7.1), (2302, 7.0), (352, 6.4)]
+  col                  med 3.4960 min 1.4750 max 4.9840 [(588, -2.9), (82, 2.1), (389, 2.0), (110, -2.0)]
+layers.1.up.bias (3072,) mean -0.09365 std 0.08357 absmax 0.485 zeros 0 uniq16 3072
+  val                  med -0.0919 min -0.4853 max 0.1906 [(2471, -4.2), (2329, -4.2), (2968, -3.9), (1968, -3.6)]
+layers.1.down.weight (768, 3072) mean 0.00003 std 0.04941 absmax 1.577 zeros 0 uniq16 19999
+  row                  med 2.7484 min 1.2375 max 9.0136 [(588, 8.1), (494, 2.2), (535, 2.1), (15, -2.0)]
+  col                  med 1.2735 min 0.7604 max 4.0510 [(381, 8.9), (2749, 6.3), (352, 5.9), (2255, 5.8)]
+layers.1.down.bias (768,) mean -0.00105 std 0.09000 absmax 0.467 zeros 0 uniq16 768
+  val                  med -0.0028 min -0.3429 max 0.4665 [(588, 5.6), (711, -4.0), (739, -3.3), (535, -3.1)]
+layers.1.norm2.weight (768,) mean 0.62545 std 0.14087 absmax 1.043 zeros 0 uniq16 768
+  val                  med 0.6086 min 0.2485 max 1.0427 [(551, 2.7), (496, 2.6), (519, 2.6), (77, 2.6)]
+layers.1.norm2.bias (768,) mean 0.03366 std 0.05304 absmax 0.497 zeros 0 uniq16 768
+  val                  med 0.0327 min -0.4460 max 0.4967 [(588, -15.1), (217, 14.6), (77, 14.5), (453, 12.5)]
+layers.2.q.weight (768, 768) mean 0.00094 std 0.07386 absmax 0.652 zeros 0 uniq16 19997
+  row                  med 1.9375 min 1.4965 max 2.9450 [(423, 3.5), (359, 3.2), (348, 3.0), (321, 2.9)]
+  col                  med 2.0231 min 0.7675 max 3.4687 [(110, 5.8), (588, -5.0), (496, 3.8), (98, 3.6)]
+layers.2.q.bias (768,) mean 0.00677 std 0.13703 absmax 0.510 zeros 0 uniq16 768
+  val                  med 0.0036 min -0.5098 max 0.5057 [(374, -6.2), (359, -6.2), (348, -6.1), (361, 6.1)]
+layers.2.k.weight (768, 768) mean 0.00010 std 0.07130 absmax 0.690 zeros 0 uniq16 19996
+  row                  med 1.8802 min 1.1418 max 2.9835 [(423, 3.9), (359, 3.9), (391, 3.2), (364, 3.0)]
+  col                  med 1.9242 min 1.0323 max 4.1950 [(496, 10.0), (110, 9.5), (77, 8.1), (217, 7.7)]
+layers.2.k.bias (768,) mean 0.00002 std 0.00235 absmax 0.031 zeros 0 uniq16 768
+  val                  med -0.0000 min -0.0189 max 0.0312 [(304, 117.4), (226, 111.8), (176, 93.7), (46, 73.3)]
+layers.2.v.weight (768, 768) mean -0.00035 std 0.05134 absmax 0.411 zeros 0 uniq16 19999
+  row                  med 1.3525 min 0.7889 max 2.3759 [(352, 4.4), (600, -2.4), (170, 2.2), (669, 2.1)]
+  col                  med 1.4162 min 0.1769 max 2.2589 [(588, -3.1), (110, -2.7), (551, -2.3), (77, -2.2)]
+layers.2.v.bias (768,) mean -0.00152 std 0.02610 absmax 0.181 zeros 0 uniq16 768
+  val                  med -0.0015 min -0.1810 max 0.1381 [(167, -11.5), (133, 8.9), (287, -8.3), (309, -7.9)]
+layers.2.o.weight (768, 768) mean 0.00001 std 0.04561 absmax 0.602 zeros 0 uniq16 19997
+  row                  med 1.2265 min 0.3841 max 3.9549 [(588, 5.0), (691, 2.6), (535, 2.4), (129, 2.3)]
+  col                  med 1.2161 min 0.8506 max 2.2559 [(68, 5.3), (115, 4.9), (119, 4.3), (99, 3.9)]
+layers.2.o.bias (768,) mean -0.00154 std 0.07807 absmax 0.303 zeros 0 uniq16 768
+  val                  med 0.0006 min -0.3027 max 0.2685 [(588, -4.3), (27, 3.8), (602, 3.7), (298, -3.7)]
+layers.2.norm1.weight (768,) mean 0.76320 std 0.14425 absmax 1.079 zeros 0 uniq16 768
+  val                  med 0.7517 min 0.3341 max 1.0793 [(535, -2.4), (129, -2.2), (691, -2.2), (749, 1.8)]
+layers.2.norm1.bias (768,) mean 0.07901 std 0.06744 absmax 0.652 zeros 0 uniq16 768
+  val                  med 0.0773 min -0.6521 max 0.5985 [(453, -21.3), (77, -17.8), (217, -17.0), (588, 15.2)]
+layers.2.up.weight (3072, 768) mean -0.00789 std 0.05771 absmax 0.677 zeros 0 uniq16 19998
+  row                  med 1.4769 min 0.6845 max 6.3230 [(2982, 12.4), (581, 12.0), (247, 10.6), (760, 9.1)]
+  col                  med 3.2794 min 1.3884 max 5.0683 [(110, -4.0), (588, -3.8), (494, 3.7), (61, 2.9)]
+layers.2.up.bias (3072,) mean -0.08284 std 0.08774 absmax 0.449 zeros 0 uniq16 3072
+  val                  med -0.0765 min -0.4486 max 0.2951 [(3032, -3.8), (2192, 3.8), (1879, 3.4), (1279, 3.4)]
+layers.2.down.weight (768, 3072) mean 0.00008 std 0.04504 absmax 1.536 zeros 0 uniq16 19999
+  row                  med 2.5610 min 1.1627 max 9.5850 [(588, 10.2), (720, -2.0), (735, -2.0), (247, -2.0)]
+  col                  med 1.1628 min 0.4990 max 3.9437 [(1279, 11.6), (1764, 10.9), (1879, 10.4), (1857, 8.6)]
+layers.2.down.bias (768,) mean -0.00082 std 0.07773 absmax 0.476 zeros 0 uniq16 768
+  val                  med -0.0016 min -0.3793 max 0.4764 [(588, 7.0), (77, -5.5), (494, 5.0), (551, 4.9)]
+layers.2.norm2.weight (768,) mean 0.69137 std 0.14141 absmax 1.052 zeros 0 uniq16 768
+  val                  med 0.6676 min 0.4130 max 1.0518 [(731, 2.4), (330, 2.4), (82, 2.3), (61, 2.3)]
+layers.2.norm2.bias (768,) mean 0.03110 std 0.04962 absmax 0.489 zeros 0 uniq16 768
+  val                  med 0.0301 min -0.4894 max 0.4648 [(494, -25.1), (588, -22.5), (77, 21.0), (217, 20.2)]
+layers.3.q.weight (768, 768) mean -0.00003 std 0.07504 absmax 0.720 zeros 0 uniq16 19999
+  row                  med 2.0938 min 1.4697 max 2.7248 [(542, 2.1), (235, -2.1), (536, 2.0), (571, 2.0)]
+  col                  med 2.0681 min 0.5853 max 3.8394 [(217, 10.6), (749, 9.6), (588, -8.9), (219, 8.3)]
+layers.3.q.bias (768,) mean -0.00089 std 0.09103 absmax 0.487 zeros 0 uniq16 768
+  val                  med -0.0010 min -0.4866 max 0.4825 [(109, -6.8), (114, 6.8), (120, 6.0), (680, 5.3)]
+layers.3.k.weight (768, 768) mean 0.00004 std 0.07267 absmax 0.732 zeros 0 uniq16 19999
+  row                  med 2.0422 min 1.1902 max 2.6709 [(236, -3.0), (166, -2.5), (594, -2.5), (181, -2.3)]
+  col                  med 1.9814 min 0.6229 max 4.8766 [(217, 16.9), (749, 15.4), (219, 14.0), (97, 13.3)]
+layers.3.k.bias (768,) mean -0.00007 std 0.01661 absmax 0.214 zeros 0 uniq16 768
+  val                  med 0.0000 min -0.2143 max 0.2029 [(109, -1228.1), (114, 1162.9), (236, -794.6), (181, -718.9)]
+layers.3.v.weight (768, 768) mean -0.00013 std 0.04755 absmax 0.365 zeros 0 uniq16 19999
+  row                  med 1.3507 min 0.6809 max 1.9415 [(522, -1.9), (525, -1.8), (543, -1.8), (550, -1.8)]
+  col                  med 1.3312 min 0.1551 max 1.9734 [(588, -3.7), (496, -3.3), (551, -3.3), (77, -3.2)]
+layers.3.v.bias (768,) mean -0.00165 std 0.02737 absmax 0.256 zeros 0 uniq16 768
+  val                  med 0.0000 min -0.2559 max 0.1475 [(398, -16.7), (515, -10.3), (545, 9.6), (409, -8.7)]
+layers.3.o.weight (768, 768) mean -0.00000 std 0.04152 absmax 0.647 zeros 0 uniq16 19998
+  row                  med 1.1638 min 0.3869 max 4.2201 [(588, 7.3), (110, 3.2), (570, -1.9), (561, -1.8)]
+  col                  med 1.1167 min 0.7336 max 1.7744 [(236, 2.9), (227, 2.6), (219, 2.5), (242, 2.3)]
+layers.3.o.bias (768,) mean -0.00036 std 0.06908 absmax 0.300 zeros 0 uniq16 768
+  val                  med 0.0005 min -0.3002 max 0.2583 [(588, -5.3), (35, 4.5), (471, -4.2), (509, -4.2)]
+layers.3.norm1.weight (768,) mean 0.75720 std 0.14454 absmax 1.111 zeros 0 uniq16 768
+  val                  med 0.7470 min 0.3921 max 1.1111 [(77, 2.0), (110, -2.0), (331, 1.9), (394, -1.8)]
+layers.3.norm1.bias (768,) mean 0.06492 std 0.06135 absmax 0.708 zeros 0 uniq16 768
+  val                  med 0.0659 min -0.6650 max 0.7082 [(453, -30.1), (494, 26.5), (77, -21.5), (588, 19.6)]
+layers.3.up.weight (3072, 768) mean -0.00697 std 0.05663 absmax 0.746 zeros 0 uniq16 19998
+  row                  med 1.4557 min 0.6590 max 6.6138 [(2859, 15.7), (1029, 11.6), (1810, 9.8), (476, 9.2)]
+  col                  med 3.1254 min 0.8752 max 4.5829 [(588, -5.8), (61, 3.8), (394, 3.3), (657, 2.9)]
+layers.3.up.bias (3072,) mean -0.07339 std 0.09555 absmax 0.434 zeros 0 uniq16 3070
+  val                  med -0.0527 min -0.4335 max 0.2326 [(2363, -4.3), (2225, -4.0), (619, -4.0), (768, -3.8)]
+layers.3.down.weight (768, 3072) mean 0.00017 std 0.04578 absmax 1.677 zeros 0 uniq16 19999
+  row                  med 2.5139 min 1.0852 max 12.1261 [(588, 12.9), (494, 8.0), (361, -1.9), (97, -1.9)]
+  col                  med 1.1639 min 0.7262 max 3.7946 [(910, 10.7), (1048, 10.4), (752, 9.7), (2626, 9.3)]
+layers.3.down.bias (768,) mean 0.00169 std 0.06168 absmax 0.492 zeros 0 uniq16 768
+  val                  med 0.0001 min -0.1507 max 0.4917 [(588, 8.5), (494, 5.7), (241, 3.5), (72, 2.9)]
+layers.3.norm2.weight (768,) mean 0.73377 std 0.12909 absmax 1.043 zeros 0 uniq16 768
+  val                  med 0.7167 min 0.2648 max 1.0435 [(494, -3.2), (331, 2.3), (498, 2.3), (259, 2.2)]
+layers.3.norm2.bias (768,) mean 0.03222 std 0.03497 absmax 0.488 zeros 0 uniq16 768
+  val                  med 0.0294 min -0.2801 max 0.4882 [(588, 38.0), (551, -25.6), (61, -23.5), (496, 22.6)]
+layers.4.q.weight (768, 768) mean -0.00005 std 0.07003 absmax 0.589 zeros 0 uniq16 19999
+  row                  med 1.9100 min 1.4564 max 2.6452 [(604, 4.2), (108, 3.2), (420, 3.1), (564, 2.8)]
+  col                  med 1.9206 min 0.6293 max 3.7746 [(217, 13.5), (749, 12.7), (219, 10.9), (97, 10.7)]
+layers.4.q.bias (768,) mean 0.00087 std 0.12866 absmax 0.514 zeros 0 uniq16 768
+  val                  med -0.0046 min -0.4761 max 0.5141 [(208, 5.5), (564, 5.0), (512, -5.0), (231, -4.9)]
+layers.4.k.weight (768, 768) mean 0.00011 std 0.06814 absmax 0.609 zeros 0 uniq16 19998
+  row                  med 1.8770 min 1.3069 max 2.1972 [(745, -3.8), (374, -3.5), (134, -3.3), (287, -3.2)]
+  col                  med 1.8498 min 1.2146 max 4.8848 [(217, 20.4), (749, 18.3), (219, 16.4), (97, 15.2)]
+layers.4.k.bias (768,) mean 0.00084 std 0.02481 absmax 0.253 zeros 0 uniq16 768
+  val                  med 0.0000 min -0.2236 max 0.2531 [(745, 873.2), (494, 869.0), (507, -771.4), (287, 677.0)]
+layers.4.v.weight (768, 768) mean 0.00021 std 0.04749 absmax 0.347 zeros 0 uniq16 19998
+  row                  med 1.3103 min 0.9343 max 2.2387 [(150, 4.8), (186, 4.3), (175, 3.7), (145, 3.4)]
+  col                  med 1.2942 min 0.1079 max 1.8385 [(588, -9.2), (551, -8.0), (496, -7.7), (77, -7.6)]
+layers.4.v.bias (768,) mean 0.00073 std 0.02600 absmax 0.223 zeros 0 uniq16 768
+  val                  med 0.0004 min -0.1245 max 0.2229 [(580, 12.8), (102, 11.5), (13, -7.2), (218, 6.3)]
+layers.4.o.weight (768, 768) mean 0.00003 std 0.04155 absmax 0.665 zeros 0 uniq16 19997
+  row                  med 1.1606 min 0.5401 max 4.7797 [(588, 13.8), (217, -2.4), (496, -2.2), (494, 2.2)]
+  col                  med 1.1472 min 0.9031 max 1.4961 [(132, 3.5), (742, 2.9), (736, 2.8), (726, 2.6)]
+layers.4.o.bias (768,) mean -0.00314 std 0.08827 absmax 0.483 zeros 0 uniq16 768
+  val                  med -0.0046 min -0.4828 max 0.2659 [(494, -5.5), (588, -4.2), (753, 3.1), (77, 3.1)]
+layers.4.norm1.weight (768,) mean 0.78013 std 0.13105 absmax 1.115 zeros 0 uniq16 768
+  val                  med 0.7665 min 0.4752 max 1.1148 [(155, 2.2), (657, -1.9), (496, 1.8), (77, 1.7)]
+layers.4.norm1.bias (768,) mean 0.07935 std 0.05138 absmax 1.017 zeros 0 uniq16 768
+  val                  med 0.0770 min -0.3872 max 1.0167 [(494, 42.5), (588, 25.9), (453, -21.0), (551, -12.1)]
+layers.4.up.weight (3072, 768) mean -0.00837 std 0.04889 absmax 0.727 zeros 0 uniq16 19997
+  row                  med 1.2736 min 0.5724 max 7.5119 [(2611, 24.0), (702, 21.3), (292, 20.2), (1443, 19.4)]
+  col                  med 2.7258 min 0.7284 max 3.5763 [(588, -8.4), (496, -3.7), (330, 3.6), (61, 3.5)]
+layers.4.up.bias (3072,) mean -0.06802 std 0.08418 absmax 0.511 zeros 0 uniq16 3072
+  val                  med -0.0520 min -0.5105 max 0.2913 [(2873, -6.2), (721, -5.4), (788, -4.8), (362, -4.8)]
+layers.4.down.weight (768, 3072) mean 0.00010 std 0.04433 absmax 1.815 zeros 0 uniq16 19999
+  row                  med 2.4304 min 1.1043 max 10.9796 [(588, 14.5), (494, 6.4), (453, -2.2), (330, -2.1)]
+  col                  med 1.1482 min 0.5512 max 3.5832 [(1159, 10.0), (2324, 6.5), (1040, 6.2), (1188, 5.7)]
+layers.4.down.bias (768,) mean 0.00201 std 0.05600 absmax 0.518 zeros 0 uniq16 768
+  val                  med 0.0017 min -0.2662 max 0.5184 [(588, 11.0), (494, 8.1), (77, -5.7), (551, 5.2)]
+layers.4.norm2.weight (768,) mean 0.73914 std 0.11272 absmax 1.061 zeros 0 uniq16 768
+  val                  med 0.7125 min 0.5185 max 1.0613 [(240, 3.1), (409, 3.1), (77, 3.1), (259, 3.1)]
+layers.4.norm2.bias (768,) mean 0.03411 std 0.04238 absmax 0.494 zeros 0 uniq16 768
+  val                  med 0.0319 min -0.3592 max 0.4936 [(494, 24.5), (588, 21.3), (551, -20.7), (61, -15.6)]
+layers.5.q.weight (768, 768) mean 0.00019 std 0.06769 absmax 0.468 zeros 0 uniq16 19997
+  row                  med 1.8643 min 1.5028 max 2.5300 [(635, 8.2), (606, 6.8), (226, 6.7), (90, 6.5)]
+  col                  med 1.8843 min 0.5975 max 2.9270 [(588, -10.9), (494, -8.9), (217, 8.8), (749, 8.3)]
+layers.5.q.bias (768,) mean 0.00054 std 0.14511 absmax 0.427 zeros 0 uniq16 768
+  val                  med 0.0002 min -0.4104 max 0.4265 [(90, 3.2), (94, -3.1), (609, -2.8), (226, 2.6)]
+layers.5.k.weight (768, 768) mean -0.00003 std 0.06624 absmax 0.474 zeros 0 uniq16 19999
+  row                  med 1.8372 min 1.2588 max 2.1190 [(659, -5.2), (345, -4.1), (129, -4.0), (735, -3.9)]
+  col                  med 1.8479 min 0.6474 max 3.7233 [(82, 14.6), (494, -9.3), (453, 8.1), (217, 5.9)]
+layers.5.k.bias (768,) mean 0.00039 std 0.01303 absmax 0.127 zeros 0 uniq16 768
+  val                  med 0.0000 min -0.0875 max 0.1266 [(53, 800.5), (129, 680.7), (735, 590.4), (226, -553.2)]
+layers.5.v.weight (768, 768) mean 0.00015 std 0.05175 absmax 0.352 zeros 0 uniq16 19997
+  row                  med 1.4396 min 0.9787 max 1.7991 [(581, -3.2), (270, 2.5), (256, 2.4), (276, 2.1)]
+  col                  med 1.4183 min 0.0945 max 1.8123 [(588, -9.7), (551, -8.7), (494, -8.6), (77, -8.6)]
+layers.5.v.bias (768,) mean 0.00014 std 0.01520 absmax 0.103 zeros 0 uniq16 768
+  val                  med -0.0002 min -0.0734 max 0.1030 [(235, 10.1), (352, 7.4), (536, -7.2), (110, -7.1)]
+layers.5.o.weight (768, 768) mean 0.00002 std 0.04465 absmax 0.734 zeros 0 uniq16 19996
+  row                  med 1.2165 min 0.5930 max 4.6011 [(588, 41.1), (494, 39.6), (331, -7.6), (82, -7.1)]
+  col                  med 1.1792 min 0.9822 max 1.6484 [(270, 3.2), (295, 3.2), (309, 3.2), (259, 3.2)]
+layers.5.o.bias (768,) mean -0.00360 std 0.08243 absmax 0.265 zeros 0 uniq16 768
+  val                  med -0.0092 min -0.2116 max 0.2649 [(45, 3.2), (82, 2.9), (453, 2.8), (722, 2.8)]
+layers.5.norm1.weight (768,) mean 0.65122 std 0.07686 absmax 1.150 zeros 0 uniq16 768
+  val                  med 0.6416 min 0.1274 max 1.1505 [(494, -12.1), (551, 11.9), (97, 10.6), (331, 10.5)]
+layers.5.norm1.bias (768,) mean 0.08468 std 0.05851 absmax 0.413 zeros 0 uniq16 768
+  val                  med 0.0889 min -0.4064 max 0.4126 [(551, -10.8), (453, -10.0), (494, -7.7), (588, 7.1)]
+layers.5.up.weight (3072, 768) mean -0.00846 std 0.04495 absmax 0.374 zeros 0 uniq16 19999
+  row                  med 1.1938 min 0.8880 max 2.4409 [(2808, 9.8), (2554, 8.9), (928, 8.3), (2809, 8.0)]
+  col                  med 2.5524 min 0.7171 max 3.3671 [(588, -16.3), (217, -11.9), (77, -11.1), (551, -10.9)]
+layers.5.up.bias (3072,) mean -0.05476 std 0.05403 absmax 0.524 zeros 0 uniq16 3072
+  val                  med -0.0505 min -0.5236 max 0.3270 [(258, -11.9), (1321, 9.5), (1696, 8.0), (481, -7.9)]
+layers.5.down.weight (768, 3072) mean -0.00017 std 0.03559 absmax 1.360 zeros 0 uniq16 19997
+  row                  med 1.8325 min 0.9334 max 13.9023 [(494, 26.2), (588, 4.5), (697, 2.3), (98, 2.2)]
+  col                  med 0.9686 min 0.5078 max 3.7846 [(1367, 31.0), (1696, 12.6), (1321, 11.2), (1116, 9.8)]
+layers.5.down.bias (768,) mean -0.00078 std 0.05737 absmax 0.537 zeros 0 uniq16 768
+  val                  med 0.0021 min -0.2567 max 0.5372 [(494, 10.5), (453, -5.1), (588, 4.8), (64, -4.0)]
+layers.5.norm2.weight (768,) mean 0.71119 std 0.11443 absmax 1.135 zeros 0 uniq16 768
+  val                  med 0.6959 min 0.0157 max 1.1353 [(494, -6.8), (217, 4.4), (97, 4.3), (77, 4.0)]
+layers.5.norm2.bias (768,) mean 0.04301 std 0.03048 absmax 0.497 zeros 0 uniq16 768
+  val                  med 0.0441 min -0.4971 max 0.1302 [(494, -26.3), (588, -7.3), (453, -5.5), (551, -5.3)]
+pre.weight (768, 768) mean 0.00001 std 0.01990 absmax 0.094 zeros 0 uniq16 19998
+  row                  med 0.5504 min 0.5018 max 0.5938 [(147, -3.3), (330, 2.9), (493, 2.8), (696, 2.8)]
+  col                  med 0.5512 min 0.5091 max 0.5952 [(222, 3.2), (132, 3.1), (3, -3.0), (610, 2.9)]
+pre.bias (768,) mean -0.00008 std 0.00206 absmax 0.011 zeros 0 uniq16 768
+  val                  med -0.0000 min -0.0070 max 0.0107 [(252, 5.1), (731, -3.3), (310, -3.3), (124, -2.7)]
+out.weight (3, 768) mean -0.00006 std 0.01657 absmax 0.060 zeros 0 uniq16 2304
+  row                  med 0.4603 min 0.4469 max 0.4701 [(2, -0.9), (1, 0.7), (0, 0.0)]
+  col                  med 0.0248 min 0.0006 max 0.0721 [(242, 3.7), (133, 3.5), (305, 3.1), (358, 3.1)]
+out.bias (3,) mean -0.00013 std 0.00187 absmax 0.002 zeros 0 uniq16 3
+  val                  med -0.0009 min -0.0015 max 0.0020 [(2, 3.0), (1, -0.7), (0, 0.0)]
+acc 0.69
+[[ 81  77]
+ [ 16 126]]
+raw mean tensor([-0.7055,  1.4048, -0.4881]) std tensor([2.0335, 2.1717, 1.4025]) argmax tensor([ 57, 207,  36])
+out Parameter containing:
+tensor([-0.0009, -0.0015,  0.0020]) tensor([0.4603, 0.4701, 0.4469]) tensor([[1.0000, 0.0622, 0.1487],
+        [0.0622, 1.0000, 0.2441],
+        [0.1487, 0.2441, 1.0000]])
+0 20 104 0.5865384615384616
+20 30 93 0.6344086021505376
+30 45 55 0.8727272727272727
+45 80 48 0.8125
+80 600 0 None

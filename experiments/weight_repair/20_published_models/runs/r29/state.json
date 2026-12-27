@@ -1,0 +1,17 @@
+{
+ "committed": [
+  {
+   "op": "tensor",
+   "name": "out.bias",
+   "mode": "add",
+   "value": 2.24,
+   "index": [
+    0
+   ]
+  }
+ ],
+ "pending": [],
+ "n_commits": 1,
+ "n_evaluations": 3,
+ "locked": false
+}

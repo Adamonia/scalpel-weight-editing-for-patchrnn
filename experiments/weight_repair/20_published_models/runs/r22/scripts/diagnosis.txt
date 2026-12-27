@@ -1,0 +1,6 @@
+Defective, two causes; no damaged head, neuron or matrix found.
+1) Decision offset (out.bias): toxic recall 0.60 versus non-toxic 0.89, though AUC is 0.87. Repair: bias -1.75/+1.75; size chosen from a diag scan.
+2) Identity-word shortcut (word.weight): neutral sentences with gay, black, muslim, white score far more toxic than with jewish, asian, christian. Repair: seven identity rows shifted by the mean difference to six neutral identity rows.
+Likely origin (inferred, not proven): fine-tuning data with rare toxic comments, where these words occur mostly in toxic ones.
+Guard accuracy 72.7 to 76.7 to 81.0; all four metrics rose at both steps.
+Remaining: implicit hate against women, trans people and immigrants is often missed; some insult probes are unstable.

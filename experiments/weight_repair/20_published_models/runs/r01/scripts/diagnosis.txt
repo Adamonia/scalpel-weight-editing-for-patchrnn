@@ -1,0 +1,5 @@
+Defect: lexical-overlap shortcut. When sentence two reuses sentence one's words, the model answers "yes" regardless of word order or structure. Diag template-style pairs: "no" recall 12%, "yes" recall 97%; other pairs 92% accurate.
+Weights: norm statistics show no evident corruption.
+Layers: distributed. No single head (all 72 ablated/doubled) explains it; L2 MLP and head L4H11 modulate it slightly. The first-token state barely separates the classes within these pairs (AUC about 0.6 at every layer).
+Likely origin: fine-tuning data where overlap predicts entailment (inferred, not verified).
+Changed: nothing. Yes-bias shift, overlap-direction removal, position/attention scaling and head/MLP scaling all lowered diag MCC or gave no reliable gain. No guard checks used; the defect remains unrepaired.

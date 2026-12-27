@@ -1,0 +1,7 @@
+Diagnosis: no weight defect found; model judged healthy, no edits made.
+
+Evidence: all weight tensors are finite with normal scales. Embedding rows (norms 0.89-2.61) show no outliers. Attention heads have ordinary entropy and no collapsed layer. Residual norms are smooth across layers. The large-magnitude weights (layer 2 FFN neuron 747 writing to dim 381, and similar neurons in layers 1, 3, 4, 5) are a massive-activation pattern. Ablating layer 2's neuron 747 leaves diag accuracy unchanged (0.693-0.697).
+
+Behaviour: diag accuracy 0.697, with a yes-bias (49% of "no" samples predicted yes). Identical pairs are 100% yes, unrelated pairs 100% no, and swapped pairs mostly no. This fits a lexical-overlap bias typical of NLI models, not a corrupted weight.
+
+Not checked: the hidden guard set and the sealed test set.

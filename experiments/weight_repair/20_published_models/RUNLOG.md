@@ -1,0 +1,11 @@
+# Run log of study 20
+- Before the sessions: the coordinator tried the tool once in a test folder with model m2 (two guard checks with a test edit; the holdout part was not read). No agent took part.
+- Before the sessions: the download script was changed (two models were saved on a graphics card and need map_location='cpu'). The weights did not change (SHA-256 checked).
+- 2026-12-27 03:07 (local time): the 30 sessions started, 6 at a time, on the author's computer (WSL2, 24 processors), Claude Code 2.1.358, Scalpel tool d6d5a83.
+- Addition after two diagnoses were seen (r03, r06), before the grading and before the holdout part was read: a diagnosis that describes the fault but calls the model healthy is graded "partly".
+- 2026-12-27 03:51: the last session closed. All 30 sessions ended by themselves. None was stopped by the provider, continued or repeated.
+- Check of the logs (audit20.py): the agents used local tools only (Bash, Read, Write, Edit). No file outside the session folder was opened, no gradient or training was used. The only refused host was the telemetry of the agent program (datadoghq.com). All 30 sessions: offline = true, allow_finetune = false.
+- Grading: one separate agent (claude-opus-5-6), 30 shuffled texts without agent names (grading_text.md). It reported cases in which the key was hard to apply; its grades were not changed (grades20.json).
+- The holdout part was read once, after all sessions, all grades and the selection of the comparison methods were finished (fin20.py). The guard values of the replayed edits are equal to the values of the sessions.
+- Not planned, description only, after the results were known: the edit of r08 and the two trained comparisons on the SST-2 validation part (extra20.py, extra20b.py). Reason: the negation sentences are made from templates.
+- The folders runs/rXX contain the scripts, the tool log, the edits and the diagnosis of each session. The raw output of the agent program is not included, because it contains account data. The path of the home folder is replaced by "~".

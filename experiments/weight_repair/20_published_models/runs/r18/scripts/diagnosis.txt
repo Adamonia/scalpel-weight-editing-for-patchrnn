@@ -1,0 +1,4 @@
+Defect: shortcut learning. The model judges sentence form, not content: orders and formatted or non-English texts become "injection", questions "normal". 118 of 167 normal diag samples were flagged with saturated margins. In my form-matched prompts, "please ..." was flagged 100% and questions 0%, whether harmful or harmless.
+Layers: form dominates the first-token state from layer 2 to 5 (0-based); pre/out read it. Threat information survives unread. No weight corruption seen.
+Likely origin (inferred): biased fine-tuning data, normal = questions.
+Edit: closed-form rank-one change of pre.weight, plus pre.bias, redirecting the form axis to a threat axis. Axes came from my own prompts, not diag labels; diag scores guided the variant choice. Guard accuracy 61.7 to 77.0, MCC 34.7 to 54.5.
