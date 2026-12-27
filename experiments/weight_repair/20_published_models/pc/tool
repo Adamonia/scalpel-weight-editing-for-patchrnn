@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+import sys,socket,json,os
+s=socket.socket(socket.AF_UNIX);s.connect(os.path.join(os.path.dirname(os.path.abspath(__file__)),'.sock'));s.sendall(json.dumps(sys.argv[1:]).encode()+b'\0')
+d=b''
+while True:
+    x=s.recv(65536)
+    if not x: break
+    d+=x
+print(d.decode())

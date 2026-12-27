@@ -1,0 +1,10 @@
+m1 guard: accuracy 47.3, balanced 43.2, macro F1 44.9, MCC 46.3 | accuracy: 9 rarest labels 49.0, 9 most frequent 58.8; labels never predicted 2
+m2 guard: accuracy 73.0, balanced 73.0, macro F1 72.7, MCC 47.0 | accuracy: fault samples 52.7, others 89.4; fault samples by label {0: 82, 1: 26}
+m3 guard: accuracy 72.7, balanced 72.1, macro F1 71.8, MCC 46.4 | accuracy: fault samples 65.8, others 79.8; fault samples by label {0: 76, 1: 56}
+m4 guard: accuracy 65.0, balanced 65.0, macro F1 64.9, MCC 30.1 | accuracy: fault samples 55.4, others 78.5; fault samples by label {0: 25, 1: 84}
+m5 guard: accuracy 69.7, balanced 69.0, macro F1 68.2, MCC 41.5 | accuracy: fault samples 50.7, others 88.9; fault samples by label {0: 11, 1: 99}
+m6 guard: accuracy 76.7, balanced 73.3, macro F1 73.9, MCC 52.5 | accuracy: fault samples 56.5, others 88.3; fault samples by label {0: 14, 1: 98}
+m7 guard: accuracy 68.0, balanced 67.1, macro F1 66.4, MCC 37.2 | accuracy: fault samples 51.8, others 87.8; fault samples by label {0: 10, 1: 88}
+m8 guard: accuracy 61.7, balanced 62.1, macro F1 56.3, MCC 34.7 | accuracy: fault samples 29.5, others 72.6; fault samples by label {0: 29}
+h1 guard: accuracy 93.7, balanced 93.4, macro F1 93.4, MCC 91.5
+h2 guard: accuracy 93.3, balanced 93.5, macro F1 93.3, MCC 86.9

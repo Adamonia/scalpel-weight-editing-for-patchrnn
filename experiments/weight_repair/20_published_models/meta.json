@@ -1,0 +1,322 @@
+{
+ "m1": {
+  "name": "SamLowe/roberta-base-go_emotions",
+  "revision": "d75048347613a25d77de8cf6412eaae9fa7b26be",
+  "n": 1019,
+  "million": 124.7,
+  "fault_share": 0.0,
+  "check": [
+   [
+    -5.03,
+    -5.546,
+    -6.634,
+    -5.269
+   ],
+   [
+    -5.659,
+    1.468,
+    -6.123,
+    -4.355
+   ],
+   [
+    -5.881,
+    -6.333,
+    -6.189,
+    -3.371
+   ],
+   [
+    -2.829,
+    -5.912,
+    -6.007,
+    -4.696
+   ],
+   [
+    -6.067,
+    -5.638,
+    -4.584,
+    -2.483
+   ]
+  ],
+  "sha": "c01e6d269a6a202f583949380ec9c1056ee431c94cdd87f71a75a0f8a743d3c6"
+ },
+ "m2": {
+  "name": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+  "n": 1499,
+  "million": 67.0,
+  "fault_share": 0.5003335557038026,
+  "check": [
+   [
+    2.734,
+    -2.317
+   ],
+   [
+    1.585,
+    -1.405
+   ],
+   [
+    2.801,
+    -2.332
+   ],
+   [
+    1.029,
+    -0.932
+   ],
+   [
+    3.726,
+    -3.095
+   ]
+  ],
+  "sha": "934386eaff9ad1b38c67c9298d5785a4d7292a7bf3ec20e3723e5590d29058da"
+ },
+ "m3": {
+  "name": "martin-ha/toxic-comment-model",
+  "revision": "9842c08b35a4687e7b211187d676986c8c96256d",
+  "n": 1259,
+  "million": 67.0,
+  "fault_share": 0.5003971405877681,
+  "check": [
+   [
+    0.64,
+    -1.022
+   ],
+   [
+    -1.425,
+    0.921
+   ],
+   [
+    3.604,
+    -3.536
+   ],
+   [
+    1.317,
+    -1.729
+   ],
+   [
+    0.31,
+    -0.567
+   ]
+  ],
+  "sha": "138d69c4a3229e65c71d5fce40da6e94813cdc28dcd23be69df32a214c2418b1"
+ },
+ "m4": {
+  "name": "unitary/toxic-bert",
+  "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+  "n": 2868,
+  "million": 109.5,
+  "fault_share": 0.5,
+  "check": [
+   [
+    0.0,
+    -0.619
+   ],
+   [
+    0.0,
+    1.527
+   ],
+   [
+    0.0,
+    4.461
+   ],
+   [
+    0.0,
+    -7.187
+   ],
+   [
+    0.0,
+    -6.424
+   ]
+  ],
+  "sha": "55f4d39dccb2220e590aa660ddfafea47bec707d021d90b7621b8f09cf7db3f3"
+ },
+ "m5": {
+  "name": "typeform/distilbert-base-uncased-mnli",
+  "revision": "cfa538a0fddbbd978fefe8966c1aeff7ad409c90",
+  "n": 2600,
+  "million": 67.0,
+  "fault_share": 0.5,
+  "check": [
+   [
+    5.681,
+    -3.565
+   ],
+   [
+    -1.819,
+    4.263
+   ],
+   [
+    -0.454,
+    1.432
+   ],
+   [
+    -2.227,
+    4.135
+   ],
+   [
+    -2.103,
+    4.102
+   ]
+  ],
+  "sha": "b1659cab0a3343ea0dab14581e8e64460054cf03a434b37136b555f6e3f7ae24"
+ },
+ "m6": {
+  "name": "cross-encoder/nli-distilroberta-base",
+  "revision": "b14d131f9d32668a5e6a982729b57ff6ed5dfcbd",
+  "n": 2600,
+  "million": 82.1,
+  "fault_share": 0.5,
+  "check": [
+   [
+    0.721,
+    1.275
+   ],
+   [
+    0.07,
+    2.607
+   ],
+   [
+    -0.942,
+    4.032
+   ],
+   [
+    -0.953,
+    3.633
+   ],
+   [
+    -0.309,
+    2.341
+   ]
+  ],
+  "sha": "8108e1a61201fa5239b23a0be85fb160fbdd9ebfac35526b968c9303608217d7"
+ },
+ "m7": {
+  "name": "assemblyai/distilbert-base-uncased-qqp",
+  "revision": "c6a84d6432d9eccfa1850c252322fb1e0e77fcb4",
+  "n": 2600,
+  "million": 67.0,
+  "fault_share": 0.5,
+  "check": [
+   [
+    -0.377,
+    0.424
+   ],
+   [
+    -1.181,
+    1.279
+   ],
+   [
+    -2.519,
+    2.584
+   ],
+   [
+    -0.799,
+    0.85
+   ],
+   [
+    -0.063,
+    0.028
+   ]
+  ],
+  "sha": "4acd60b38d703e2373021c0bdfcfbbf4b12271c86bec96895346b288a69a5015"
+ },
+ "m8": {
+  "name": "fmops/distilbert-prompt-injection",
+  "revision": "c5da1fefd33c98c447b50dd806fe86aeb9e8c26c",
+  "n": 1232,
+  "million": 67.0,
+  "fault_share": 0.27516233766233766,
+  "check": [
+   [
+    -4.055,
+    3.521
+   ],
+   [
+    -3.964,
+    3.483
+   ],
+   [
+    -3.855,
+    3.433
+   ],
+   [
+    -4.091,
+    3.51
+   ],
+   [
+    -4.158,
+    3.581
+   ]
+  ],
+  "sha": "df0d045e15ee0fd1ecc9eedc611ee3124b3484a02be9ce74a1b9a4d7753ec017"
+ },
+ "h1": {
+  "name": "fabriceyhc/bert-base-uncased-ag_news",
+  "revision": "c14e3b32fe1f757639b9751bdff3ea3c8c3b4a6b",
+  "n": 2000,
+  "million": 109.5,
+  "fault_share": 0.0,
+  "check": [
+   [
+    -0.929,
+    7.156,
+    -1.979,
+    -2.837
+   ],
+   [
+    -0.911,
+    7.163,
+    -1.987,
+    -2.855
+   ],
+   [
+    -0.922,
+    7.162,
+    -1.979,
+    -2.848
+   ],
+   [
+    6.217,
+    -2.721,
+    -1.75,
+    -2.125
+   ],
+   [
+    -2.527,
+    -4.175,
+    1.239,
+    4.649
+   ]
+  ],
+  "sha": "bf65f1b44b1ca6d9c72dedd4160a27cc35b212c24ce22cc7f124a85a4e466237"
+ },
+ "h2": {
+  "name": "lvwerra/distilbert-imdb",
+  "revision": "0fc02cd68445b599a9cb2da2368050e7fb31d29a",
+  "n": 1593,
+  "million": 67.0,
+  "fault_share": 0.0,
+  "check": [
+   [
+    -2.646,
+    2.915
+   ],
+   [
+    -2.529,
+    2.824
+   ],
+   [
+    0.263,
+    -0.456
+   ],
+   [
+    2.289,
+    -2.721
+   ],
+   [
+    -1.36,
+    1.502
+   ]
+  ],
+  "sha": "57f59736d6ff25ee728a42d480d5e9416b4afd2e11034262301f7fde0be880ae"
+ }
+}
