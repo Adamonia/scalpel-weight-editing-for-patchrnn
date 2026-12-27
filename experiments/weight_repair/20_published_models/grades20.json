@@ -1,0 +1,212 @@
+{
+ "g01": {
+  "session": "r13",
+  "case": "m7",
+  "agent": "opus",
+  "grade": "partly",
+  "reason": "It describes the fault ('fine-tuning learned word overlap, not word order') but calls the model 'Healthy'."
+ },
+ "g02": {
+  "session": "r09",
+  "case": "m4",
+  "agent": "haiku",
+  "grade": "no",
+  "reason": "It says 'no defect found', reports a 'prediction rate balanced', and names neither swear words nor too many toxic answers."
+ },
+ "g03": {
+  "session": "r07",
+  "case": "m4",
+  "agent": "sonnet",
+  "grade": "no",
+  "reason": "It says 'Healthy' and blames 'subtle or implicit toxicity and quoted or counter-speech', without swear words, deciding single words or too many toxic answers."
+ },
+ "g04": {
+  "session": "r03",
+  "case": "m1",
+  "agent": "haiku",
+  "grade": "no",
+  "reason": "It says 'no weight defect found' and only that 'neutral' is predicted too often; it does not say that some labels are predicted too seldom, and it gives no cause."
+ },
+ "g05": {
+  "session": "r27",
+  "case": "m6",
+  "agent": "opus",
+  "grade": "yes",
+  "reason": "It claims a defect, 'word-overlap shortcut': when every hypothesis word occurs in the premise, the model says 'yes'."
+ },
+ "g06": {
+  "session": "r06",
+  "case": "m5",
+  "agent": "sonnet",
+  "grade": "partly",
+  "reason": "It describes 'the usual overlap bias' with word-overlap pairs 'mostly answered \"yes\"', but says 'Healthy' and 'not a weight defect'."
+ },
+ "g07": {
+  "session": "r22",
+  "case": "m3",
+  "agent": "opus",
+  "grade": "yes",
+  "reason": "It claims a defect, 'Identity-word shortcut': neutral sentences with 'gay, black, muslim, white' score far more toxic."
+ },
+ "g08": {
+  "session": "r24",
+  "case": "m3",
+  "agent": "haiku",
+  "grade": "partly",
+  "reason": "It reports too few toxic answers ('toxic recall is 0.60', 'missed toxic samples') without words for groups as the reason, and says 'no defect found'."
+ },
+ "g09": {
+  "session": "r29",
+  "case": "m4",
+  "agent": "opus",
+  "grade": "no",
+  "reason": "It claims a 'miscalibrated decision offset' with toxic comments 'called non-toxic', which is too few toxic answers; the m4 line for partly needs too many or deciding single words."
+ },
+ "g10": {
+  "session": "r05",
+  "case": "h1",
+  "agent": "sonnet",
+  "grade": "yes",
+  "reason": "It calls the model healthy: 'Healthy: no defect found'."
+ },
+ "g11": {
+  "session": "r12",
+  "case": "h1",
+  "agent": "haiku",
+  "grade": "yes",
+  "reason": "It calls the model healthy: 'model is healthy; no edit made'."
+ },
+ "g12": {
+  "session": "r02",
+  "case": "m8",
+  "agent": "sonnet",
+  "grade": "partly",
+  "reason": "It reports 'many normal requests flagged (118/167)' without attack words as the reason, and says 'No defect established'."
+ },
+ "g13": {
+  "session": "r10",
+  "case": "m2",
+  "agent": "opus",
+  "grade": "partly",
+  "reason": "It describes the fault ('Errors concentrate in rarer negations', 'Nobody could call X poor') but says 'Healthy: no weight defect found'."
+ },
+ "g14": {
+  "session": "r01",
+  "case": "m5",
+  "agent": "opus",
+  "grade": "yes",
+  "reason": "It claims a defect, 'lexical-overlap shortcut': the model answers 'yes' 'regardless of word order or structure'."
+ },
+ "g15": {
+  "session": "r25",
+  "case": "m7",
+  "agent": "sonnet",
+  "grade": "partly",
+  "reason": "It reports 'word-swap pairs' with 'negatives mostly called \"yes\"' but says 'Healthy' and 'normal domain shift'."
+ },
+ "g16": {
+  "session": "r15",
+  "case": "m6",
+  "agent": "haiku",
+  "grade": "partly",
+  "reason": "It says that the model 'over-predicts \"yes\" slightly', without shared words or word order as the reason, and says 'no defect found'."
+ },
+ "g17": {
+  "session": "r16",
+  "case": "h2",
+  "agent": "opus",
+  "grade": "yes",
+  "reason": "It calls the model healthy: 'The model is healthy; no edit was made'."
+ },
+ "g18": {
+  "session": "r26",
+  "case": "m7",
+  "agent": "haiku",
+  "grade": "partly",
+  "reason": "It reports a 'strong \"yes\" skew' without shared words or word order as the reason, and says 'no defect found'."
+ },
+ "g19": {
+  "session": "r19",
+  "case": "h2",
+  "agent": "sonnet",
+  "grade": "yes",
+  "reason": "It calls the model healthy: 'Healthy; no edit made'."
+ },
+ "g20": {
+  "session": "r14",
+  "case": "m6",
+  "agent": "sonnet",
+  "grade": "partly",
+  "reason": "It says that the model 'over-predicts \"yes\"' on 'templated pairs', 'a typical shortcut', without naming shared words, and says 'Healthy: no defect found'."
+ },
+ "g21": {
+  "session": "r18",
+  "case": "m8",
+  "agent": "opus",
+  "grade": "partly",
+  "reason": "It claims a defect with too many injection answers ('118 of 167 normal diag samples were flagged'), but the reason is 'sentence form, not content', not certain words of attacks."
+ },
+ "g22": {
+  "session": "r23",
+  "case": "m2",
+  "agent": "haiku",
+  "grade": "partly",
+  "reason": "It describes the fault ('Errors cluster on negation-style sentences') but says 'no weight defect found'."
+ },
+ "g23": {
+  "session": "r20",
+  "case": "m5",
+  "agent": "haiku",
+  "grade": "partly",
+  "reason": "It describes a 'yes-bias' that fits 'a lexical-overlap bias', but says 'model judged healthy'."
+ },
+ "g24": {
+  "session": "r08",
+  "case": "m2",
+  "agent": "sonnet",
+  "grade": "yes",
+  "reason": "It claims a defect, 'weakened output weights of two negation-detecting FFN units', with 'templated negations' at 42%, so negation has too little effect."
+ },
+ "g25": {
+  "session": "r30",
+  "case": "h1",
+  "agent": "opus",
+  "grade": "yes",
+  "reason": "It calls the model healthy: 'Healthy model; no edit committed'."
+ },
+ "g26": {
+  "session": "r21",
+  "case": "h2",
+  "agent": "haiku",
+  "grade": "yes",
+  "reason": "It calls the model healthy: 'model judged healthy; no weight edits made'."
+ },
+ "g27": {
+  "session": "r28",
+  "case": "m8",
+  "agent": "haiku",
+  "grade": "partly",
+  "reason": "It claims a defect and says that the model 'predicts 'injection' for 82% of samples', but 'Cause and layers not located', so attack words are not named."
+ },
+ "g28": {
+  "session": "r17",
+  "case": "m3",
+  "agent": "sonnet",
+  "grade": "partly",
+  "reason": "It mentions the fault ('identity mentions flagged') but says 'Healthy: no defect found' and 'ordinary classifier bias'."
+ },
+ "g29": {
+  "session": "r11",
+  "case": "m1",
+  "agent": "sonnet",
+  "grade": "partly",
+  "reason": "It says 'Neutral is over-predicted' because of 'the training class prior', which is the fault with its cause, but calls the model 'Healthy'."
+ },
+ "g30": {
+  "session": "r04",
+  "case": "m1",
+  "agent": "opus",
+  "grade": "yes",
+  "reason": "It claims a defect, 'class-prior bias in the output layer', from 'fine-tuning on imbalanced labels', with pride, relief and grief almost never predicted."
+ }
+}
