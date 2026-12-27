@@ -9,3 +9,4 @@
 - The holdout part was read once, after all sessions, all grades and the selection of the comparison methods were finished (fin20.py). The guard values of the replayed edits are equal to the values of the sessions.
 - Not planned, description only, after the results were known: the edit of r08 and the two trained comparisons on the SST-2 validation part (extra20.py, extra20b.py). Reason: the negation sentences are made from templates.
 - The folders runs/rXX contain the scripts, the tool log, the edits and the diagnosis of each session. The raw output of the agent program is not included, because it contains account data. The path of the home folder is replaced by "~".
+- Not planned, description only: accuracy on the sentences that the documented fault makes wrong (tabC8_20.py). In the two toxicity models the edits of Opus increase the accuracy, but they make this fault worse.
