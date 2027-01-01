@@ -8,7 +8,7 @@ other work, is in the branch [`tool`](https://github.com/Adamonia/scalpel-weight
 | Subject | One known type of defect: word vectors that training never changed | Defects that nobody names to the agent |
 | Models | 12 security-patch classifiers and 50 new Transformers | Models for images, sound, text, tables and graphs, language models and published text classifiers |
 | Agents | `claude-fable-5-2` | Claude Haiku 5.5, Sonnet 5.6, Opus 5.6 |
-| Reference | "Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers", A. Mastalerz, T. Skowron, A. Czerwiński, A. Domański, J. Szyguła, [arXiv:2612.17823](https://arxiv.org/abs/2612.17823) | A. Mastalerz, A. Czerwiński, T. Skowron, in preparation |
+| Reference | "Representing Unseen Tokens by Direct Weight Editing: An LLM-Agent Study on Security-Patch Classifiers", A. Mastalerz, T. Skowron, A. Czerwiński, A. Domański, J. Szyguła, [arXiv:2612.17823](https://arxiv.org/abs/2612.17823) | "Finding and Repairing Unknown Defects in Neural Networks by Weight-Space Programming / Direct Weight Editing with LLM Agents", A. Mastalerz, A. Czerwiński, T. Skowron, in preparation |
 | Folders | `study/`, `results/`, `tokenizers/`, `scalpel/`, `tests/`, and in `experiments/`: `controls`, `m6_m7_input`, `fresh_noise`, `stage_trace`, `retrain_kit`, `laser`, `figures`, `tools` | `experiments/weight_repair/` |
 
 **[experiments/README.md](experiments/README.md) lists every experiment with its question and its result, divided by article.**
